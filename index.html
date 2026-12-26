@@ -1514,10 +1514,9 @@
 
     <script>
         // ============================================================
-        // GANTI NOMOR WA DI BAWAH INI (AWALAN 62 TANPA + / SPASI)
-        // Contoh: "6281234567890"
+        // NOMOR WHATSAPP AKTIF: 085237379538 -> format wa.me 6285237379538
         // ============================================================
-        const NOMOR_WA = "6281234567890";
+        const NOMOR_WA = "6285237379538";
 
         document.getElementById("tahun").innerText = new Date().getFullYear();
 
@@ -1654,7 +1653,7 @@
 
 Mohon konfirmasi stok dan ongkirnya ya. Terima kasih! 🌿✨`;
 
-            const url = `https://wa.me/${085237379538}?text=${encodeURIComponent(pesan)}`;
+            const url = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
             window.open(url, "_blank");
         }
 
