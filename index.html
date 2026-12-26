@@ -21,7 +21,6 @@
             --gold-dark: #c28d28;
             --gold-light: #fff3d1;
             --cream-box: #fcf5e3;
-            --logo-bg: #fcfbf2;
             --text-dark: #1c2a22;
             --text-muted: #4b5e54;
             --white: #ffffff;
@@ -105,27 +104,31 @@
         }
         .logo:active { transform: scale(0.96); }
 
-        /* Bingkai Logo Baru (SVG Daun N + Tetesan Air) */
+        /* LOGO TANPA BACKGROUND LINGKARAN */
         .logo-icon {
-            width: 36px;
-            height: 36px;
-            background: var(--logo-bg);
-            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid var(--gold);
-            overflow: hidden;
             flex-shrink: 0;
-            box-shadow: 0 0 10px rgba(243, 198, 99, 0.35);
+            overflow: visible;
         }
+        .logo-icon img.logo-real-img,
         .logo-icon svg {
-            width: 90%;
-            height: 90%;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: transparent;
+            filter: drop-shadow(0 2px 8px rgba(243, 198, 99, 0.55)) brightness(1.12);
             transition: transform 0.4s var(--ease-smooth);
         }
+        .logo:hover .logo-icon img.logo-real-img,
         .logo:hover .logo-icon svg {
-            transform: scale(1.1) rotate(-5deg);
+            transform: scale(1.08) rotate(-4deg);
         }
 
         .nav-links {
@@ -193,7 +196,7 @@
             background: rgba(243, 198, 99, 0.28);
         }
 
-        /* MOBILE MENU DRAWER (SMOOTH TRANSITION) */
+        /* MOBILE MENU DRAWER */
         .mobile-menu {
             position: fixed;
             top: 72px;
@@ -251,7 +254,7 @@
             justify-content: center;
         }
 
-        /* ================= MAIN & PAGE VIEW ANIMATION ================= */
+        /* ================= MAIN & PAGE VIEW ================= */
         main {
             margin-top: 72px;
             flex: 1;
@@ -266,17 +269,10 @@
         }
 
         @keyframes pageEnter {
-            from {
-                opacity: 0;
-                transform: translateY(14px) scale(0.992);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            from { opacity: 0; transform: translateY(14px) scale(0.992); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* Scroll Reveal Elements */
         .reveal {
             opacity: 0;
             transform: translateY(18px);
@@ -291,7 +287,7 @@
         .delay-3 { transition-delay: 0.24s; }
         .delay-4 { transition-delay: 0.32s; }
 
-        /* ================= HERO (BERANDA) ================= */
+        /* ================= HERO (BERANDA / SLIDER) ================= */
         .hero {
             position: relative;
             background: radial-gradient(circle at 50% 35%, rgba(246, 211, 101, 0.3) 0%, rgba(20, 92, 56, 0.68) 42%, var(--green-deep) 76%, var(--bg-dark) 100%);
@@ -369,30 +365,33 @@
             margin-top: -2px;
         }
 
-        /* Badge Logo Utama di Hero */
+        /* LOGO HERO / SLIDER TANPA BACKGROUND LINGKARAN */
         .hero-logo-badge {
-            width: 84px;
-            height: 84px;
-            margin: 0.6rem auto 0.7rem;
-            background: var(--logo-bg);
-            border-radius: 50%;
+            width: 124px;
+            height: 124px;
+            margin: 0.5rem auto 0.6rem;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 3px solid var(--gold);
-            box-shadow: 0 0 28px rgba(243, 198, 99, 0.55);
-            overflow: hidden;
-            animation: floatLogo 3.4s ease-in-out infinite;
+            overflow: visible;
+            animation: floatLogo 3.6s ease-in-out infinite;
             position: relative;
             z-index: 2;
         }
+        .hero-logo-badge img.logo-real-img,
         .hero-logo-badge svg {
-            width: 92%;
-            height: 92%;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: transparent;
+            filter: drop-shadow(0 4px 16px rgba(255, 235, 140, 0.65)) brightness(1.15);
         }
         @keyframes floatLogo {
-            0%, 100% { transform: translateY(0); box-shadow: 0 0 24px rgba(243, 198, 99, 0.45); }
-            50% { transform: translateY(-6px); box-shadow: 0 6px 32px rgba(243, 198, 99, 0.75); }
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
         }
 
         .hero h1 {
@@ -521,7 +520,7 @@
             margin: 0.3rem auto 0;
         }
 
-        /* ================= MENU GRID DI BERANDA ================= */
+        /* ================= MENU GRID ================= */
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -644,9 +643,7 @@
             width: 100%;
             transition: transform 0.45s var(--ease-smooth);
         }
-        .shape-card:hover .soap-stage svg {
-            transform: scale(1.05);
-        }
+        .shape-card:hover .soap-stage svg { transform: scale(1.05); }
 
         .shape-card h3 {
             font-family: 'Playfair Display', serif;
@@ -1059,20 +1056,21 @@
             border-top: 2px solid var(--gold);
         }
         .footer-logo-box {
-            width: 44px;
-            height: 44px;
+            width: 56px;
+            height: 56px;
             margin: 0 auto 0.4rem;
-            border-radius: 50%;
-            background: var(--logo-bg);
-            border: 2px solid var(--gold);
-            overflow: hidden;
+            background: transparent !important;
+            border: none !important;
             display: flex;
             align-items: center;
             justify-content: center;
         }
+        .footer-logo-box img.logo-real-img,
         .footer-logo-box svg {
-            width: 90%;
-            height: 90%;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 8px rgba(243, 198, 99, 0.45)) brightness(1.12);
         }
         footer .footer-brand {
             font-family: 'Cinzel', serif;
@@ -1103,120 +1101,53 @@
             transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s;
             animation: waPulse 2.5s infinite;
         }
-        .float-wa:hover {
-            transform: scale(1.1);
-        }
+        .float-wa:hover { transform: scale(1.1); }
         @keyframes waPulse {
             0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55), 0 5px 16px rgba(0,0,0,0.35); }
             70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0), 0 5px 16px rgba(0,0,0,0.35); }
         }
         .float-wa span { display: none; }
 
-        /* ================= RESPONSIVE TABLET & HP ================= */
+        /* ================= RESPONSIVE ================= */
         @media (max-width: 820px) {
-            .nav-links, .btn-nav-wa {
-                display: none;
-            }
-            .hamburger {
-                display: flex;
-            }
+            .nav-links, .btn-nav-wa { display: none; }
+            .hamburger { display: flex; }
         }
 
         @media (max-width: 640px) {
-            .hero {
-                padding: 1.5rem 4% 1.7rem;
-            }
-            .corner-firework {
-                width: 90px;
-                height: 90px;
-            }
-            .hero-logo-badge {
-                width: 68px;
-                height: 68px;
-            }
-            .menu-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 0.75rem;
-            }
-            .menu-card {
-                padding: 0.9rem 0.65rem;
-                border-radius: 14px;
-            }
-            .menu-card-icon {
-                width: 38px;
-                height: 38px;
-                font-size: 1rem;
-                margin-bottom: 0.45rem;
-            }
+            .hero { padding: 1.5rem 4% 1.7rem; }
+            .corner-firework { width: 90px; height: 90px; }
+            .hero-logo-badge { width: 96px; height: 96px; }
+            .logo-icon { width: 36px; height: 36px; }
+
+            .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+            .menu-card { padding: 0.9rem 0.65rem; border-radius: 14px; }
+            .menu-card-icon { width: 38px; height: 38px; font-size: 1rem; margin-bottom: 0.45rem; }
             .menu-card h3 { font-size: 0.88rem; }
             .menu-card p { font-size: 0.7rem; margin-bottom: 0.5rem; }
             .menu-card span.link-text { font-size: 0.7rem; }
 
-            .shape-grid,
-            .price-cards-wrap {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-            .soap-stage {
-                min-height: 150px;
-            }
-            .soap-stage svg {
-                max-height: 150px;
-            }
+            .shape-grid, .price-cards-wrap { grid-template-columns: 1fr; gap: 1rem; }
+            .soap-stage { min-height: 150px; }
+            .soap-stage svg { max-height: 150px; }
 
-            .grid-4 {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 0.7rem;
-            }
-            .manfaat-card {
-                padding: 0.85rem 0.7rem;
-            }
-            .manfaat-icon {
-                width: 34px;
-                height: 34px;
-                font-size: 0.95rem;
-                margin-bottom: 0.45rem;
-            }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+            .manfaat-card { padding: 0.85rem 0.7rem; }
+            .manfaat-icon { width: 34px; height: 34px; font-size: 0.95rem; margin-bottom: 0.45rem; }
             .manfaat-card h3 { font-size: 0.8rem; }
             .manfaat-card p { font-size: 0.7rem; }
 
-            .bahan-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 0.6rem;
-            }
-            .bahan-pill {
-                padding: 0.6rem 0.4rem;
-            }
+            .bahan-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+            .bahan-pill { padding: 0.6rem 0.4rem; }
 
-            .variant-radio-grid,
-            .qty-row {
-                grid-template-columns: 1fr;
-                gap: 0.55rem;
-            }
-            .order-wrapper {
-                padding: 1rem 0.75rem;
-                border-radius: 16px;
-            }
-            .steps-indicator {
-                gap: 0.3rem;
-            }
-            .step-badge {
-                font-size: 0.64rem;
-                padding: 0.32rem 0.15rem;
-            }
-            .receipt-box {
-                padding: 0.75rem 0.8rem;
-            }
-            .receipt-row {
-                font-size: 0.72rem;
-            }
-            .receipt-total {
-                font-size: 0.86rem;
-            }
-            .btn-wa-big {
-                font-size: 0.82rem;
-                padding: 0.72rem 0.8rem;
-            }
+            .variant-radio-grid, .qty-row { grid-template-columns: 1fr; gap: 0.55rem; }
+            .order-wrapper { padding: 1rem 0.75rem; border-radius: 16px; }
+            .steps-indicator { gap: 0.3rem; }
+            .step-badge { font-size: 0.64rem; padding: 0.32rem 0.15rem; }
+            .receipt-box { padding: 0.75rem 0.8rem; }
+            .receipt-row { font-size: 0.72rem; }
+            .receipt-total { font-size: 0.86rem; }
+            .btn-wa-big { font-size: 0.82rem; padding: 0.72rem 0.8rem; }
         }
     </style>
 </head>
@@ -1240,44 +1171,45 @@
     <nav>
         <a class="logo" onclick="bukaHalaman('beranda')">
             <div class="logo-icon">
-                <!-- LOGO BARU: Daun Hijau + Huruf N + 3 Tetesan Air (SVG Langsung) -->
-                <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <!-- Gambar Logo Asli (otomatis dihapus background kremnya oleh Canvas JS) -->
+                <img class="logo-real-img" alt="Logo Sabun Noni" style="display:none;">
+                <!-- Cadangan SVG Logo Huruf N Daun & 3 Tetesan Air jika gambar belum di-upload -->
+                <svg class="logo-fallback-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                        <linearGradient id="gNav1" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#b5e61d"/><stop offset="50%" stop-color="#4ea72e"/><stop offset="100%" stop-color="#0b4619"/>
+                        <linearGradient id="ln1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#b8f025"/><stop offset="45%" stop-color="#47a928"/><stop offset="100%" stop-color="#0a4517"/>
                         </linearGradient>
-                        <linearGradient id="gNav2" x1="100%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#c6f432"/><stop offset="55%" stop-color="#3c9d2b"/><stop offset="100%" stop-color="#0d4a1b"/>
+                        <linearGradient id="ln2" x1="100%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#d2ff38"/><stop offset="50%" stop-color="#3f9f23"/><stop offset="100%" stop-color="#083d14"/>
                         </linearGradient>
-                        <radialGradient id="dropNav" cx="35%" cy="30%" r="70%">
-                            <stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#b8f542"/><stop offset="100%" stop-color="#1b6b27"/>
+                        <radialGradient id="ldrop" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#b8f542"/><stop offset="100%" stop-color="#14631f"/>
                         </radialGradient>
                     </defs>
-                    <!-- Lingkaran Luar Atas & Bawah -->
-                    <path d="M24 58 C24 20,68 12,88 30 C72 20,42 26,35 56 Z" fill="url(#gNav1)"/>
-                    <path d="M96 62 C96 100,52 108,32 90 C48 100,78 94,85 64 Z" fill="url(#gNav2)"/>
-                    <!-- Batang Huruf N -->
-                    <path d="M39 44 C44 56,44 72,38 82 L52 78 L52 42 Z" fill="#0d4a1b"/>
-                    <path d="M68 40 L68 78 L83 70 C80 58,80 48,68 40 Z" fill="#0d4a1b"/>
-                    <!-- Daun Miring Membentuk N -->
-                    <path d="M28 38 C46 32,62 48,80 68 C88 77,94 78,102 72 C90 88,68 86,52 68 C40 54,32 46,28 38 Z" fill="url(#gNav1)"/>
+                    <!-- Lengkung Atas & Bawah -->
+                    <path d="M28 72 C26 26,76 12,108 34 C82 22,48 30,38 68 Z" fill="url(#ln1)"/>
+                    <path d="M132 88 C134 134,84 148,52 126 C78 138,112 130,122 92 Z" fill="url(#ln2)"/>
+                    <!-- Tiang Kiri & Kanan Huruf N -->
+                    <path d="M52 54 C58 68,58 92,50 108 L68 102 L68 52 Z" fill="#0b4a1b"/>
+                    <path d="M92 52 L92 104 L112 94 C108 78,108 64,92 52 Z" fill="#0b4a1b"/>
+                    <!-- Daun Diagonal Huruf N -->
+                    <path d="M36 48 C62 38,86 58,112 88 C122 100,130 102,142 94 C125 116,94 114,70 88 C54 70,42 58,36 48 Z" fill="url(#ln1)"/>
                     <!-- Daun Kanan Atas -->
-                    <path d="M66 44 C68 22,86 12,104 16 C106 34,94 52,74 56 C75 50,73 47,66 44 Z" fill="url(#gNav2)"/>
+                    <path d="M88 56 C92 26,116 14,140 20 C142 44,126 66,98 72 C100 64,96 60,88 56 Z" fill="url(#ln2)"/>
                     <!-- Gelombang Daun Kiri Bawah -->
-                    <path d="M22 74 C36 62,56 66,74 84 C60 92,38 94,26 82 Z" fill="url(#gNav1)"/>
-                    <!-- Tetesan Air -->
-                    <circle cx="86" cy="30" r="3.6" fill="url(#dropNav)"/>
-                    <circle cx="78" cy="40" r="4.2" fill="url(#dropNav)"/>
-                    <circle cx="46" cy="75" r="4.2" fill="url(#dropNav)"/>
-                    <!-- Kilau Bintang -->
-                    <path d="M22 54 L25 59 L30 62 L25 65 L22 70 L19 65 L14 62 L19 59 Z" fill="#74c624"/>
-                    <path d="M92 78 L94.5 82 L98.5 84.5 L94.5 87 L92 91 L89.5 87 L85.5 84.5 L89.5 82 Z" fill="#5cb81e"/>
+                    <path d="M28 98 C48 82,76 88,100 112 C80 124,48 126,34 108 Z" fill="url(#ln1)"/>
+                    <!-- 3 Tetesan Air -->
+                    <circle cx="116" cy="38" r="5" fill="url(#ldrop)"/>
+                    <circle cx="104" cy="52" r="6" fill="url(#ldrop)"/>
+                    <circle cx="62" cy="100" r="6" fill="url(#ldrop)"/>
+                    <!-- Bintang 4 Sudut -->
+                    <path d="M30 72 L34 78 L41 82 L34 86 L30 93 L26 86 L19 82 L26 78 Z" fill="#7cd126"/>
+                    <path d="M126 106 L129 111 L134 114 L129 117 L126 123 L123 117 L118 114 L123 111 Z" fill="#5cb81e"/>
                 </svg>
             </div>
             SABUN NONI
         </a>
 
-        <!-- Menu Desktop -->
         <ul class="nav-links">
             <li><a data-page="beranda" onclick="bukaHalaman('beranda')" class="active">Beranda</a></li>
             <li><a data-page="bentuk" onclick="bukaHalaman('bentuk')">Bentuk Sabun</a></li>
@@ -1290,7 +1222,6 @@
             <i class="fa-brands fa-whatsapp"></i> Pesan WA
         </a>
 
-        <!-- Tombol Hamburger HP -->
         <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()" aria-label="Menu">
             <i class="fa-solid fa-bars" id="hamburgerIcon"></i>
         </button>
@@ -1334,32 +1265,33 @@
                     <div class="ribbon-sub">SPESIAL AWAL TAHUN</div>
                 </div>
 
-                <!-- Logo Baru di Tengah Hero -->
+                <!-- LOGO SLIDER / HERO TANPA BACKGROUND LINGKARAN -->
                 <div class="hero-logo-badge">
-                    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                    <img class="logo-real-img" alt="Logo Eco Enzyme Noni" style="display:none;">
+                    <svg class="logo-fallback-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <linearGradient id="gHero1" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#b5e61d"/><stop offset="50%" stop-color="#4ea72e"/><stop offset="100%" stop-color="#0b4619"/>
+                            <linearGradient id="lh1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#b8f025"/><stop offset="45%" stop-color="#47a928"/><stop offset="100%" stop-color="#0a4517"/>
                             </linearGradient>
-                            <linearGradient id="gHero2" x1="100%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#c6f432"/><stop offset="55%" stop-color="#3c9d2b"/><stop offset="100%" stop-color="#0d4a1b"/>
+                            <linearGradient id="lh2" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#d2ff38"/><stop offset="50%" stop-color="#3f9f23"/><stop offset="100%" stop-color="#083d14"/>
                             </linearGradient>
-                            <radialGradient id="dropHero" cx="35%" cy="30%" r="70%">
-                                <stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#b8f542"/><stop offset="100%" stop-color="#1b6b27"/>
+                            <radialGradient id="ldropH" cx="35%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#b8f542"/><stop offset="100%" stop-color="#14631f"/>
                             </radialGradient>
                         </defs>
-                        <path d="M24 58 C24 20,68 12,88 30 C72 20,42 26,35 56 Z" fill="url(#gHero1)"/>
-                        <path d="M96 62 C96 100,52 108,32 90 C48 100,78 94,85 64 Z" fill="url(#gHero2)"/>
-                        <path d="M39 44 C44 56,44 72,38 82 L52 78 L52 42 Z" fill="#0d4a1b"/>
-                        <path d="M68 40 L68 78 L83 70 C80 58,80 48,68 40 Z" fill="#0d4a1b"/>
-                        <path d="M28 38 C46 32,62 48,80 68 C88 77,94 78,102 72 C90 88,68 86,52 68 C40 54,32 46,28 38 Z" fill="url(#gHero1)"/>
-                        <path d="M66 44 C68 22,86 12,104 16 C106 34,94 52,74 56 C75 50,73 47,66 44 Z" fill="url(#gHero2)"/>
-                        <path d="M22 74 C36 62,56 66,74 84 C60 92,38 94,26 82 Z" fill="url(#gHero1)"/>
-                        <circle cx="86" cy="30" r="3.6" fill="url(#dropHero)"/>
-                        <circle cx="78" cy="40" r="4.2" fill="url(#dropHero)"/>
-                        <circle cx="46" cy="75" r="4.2" fill="url(#dropHero)"/>
-                        <path d="M22 54 L25 59 L30 62 L25 65 L22 70 L19 65 L14 62 L19 59 Z" fill="#74c624"/>
-                        <path d="M92 78 L94.5 82 L98.5 84.5 L94.5 87 L92 91 L89.5 87 L85.5 84.5 L89.5 82 Z" fill="#5cb81e"/>
+                        <path d="M28 72 C26 26,76 12,108 34 C82 22,48 30,38 68 Z" fill="url(#lh1)"/>
+                        <path d="M132 88 C134 134,84 148,52 126 C78 138,112 130,122 92 Z" fill="url(#lh2)"/>
+                        <path d="M52 54 C58 68,58 92,50 108 L68 102 L68 52 Z" fill="#0b4a1b"/>
+                        <path d="M92 52 L92 104 L112 94 C108 78,108 64,92 52 Z" fill="#0b4a1b"/>
+                        <path d="M36 48 C62 38,86 58,112 88 C122 100,130 102,142 94 C125 116,94 114,70 88 C54 70,42 58,36 48 Z" fill="url(#lh1)"/>
+                        <path d="M88 56 C92 26,116 14,140 20 C142 44,126 66,98 72 C100 64,96 60,88 56 Z" fill="url(#lh2)"/>
+                        <path d="M28 98 C48 82,76 88,100 112 C80 124,48 126,34 108 Z" fill="url(#lh1)"/>
+                        <circle cx="116" cy="38" r="5" fill="url(#ldropH)"/>
+                        <circle cx="104" cy="52" r="6" fill="url(#ldropH)"/>
+                        <circle cx="62" cy="100" r="6" fill="url(#ldropH)"/>
+                        <path d="M30 72 L34 78 L41 82 L34 86 L30 93 L26 86 L19 82 L26 78 Z" fill="#7cd126"/>
+                        <path d="M126 106 L129 111 L134 114 L129 117 L126 123 L123 117 L118 114 L123 111 Z" fill="#5cb81e"/>
                     </svg>
                 </div>
 
@@ -1765,30 +1697,31 @@
     <!-- FOOTER -->
     <footer>
         <div class="footer-logo-box">
-            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <img class="logo-real-img" alt="Logo Sabun Noni" style="display:none;">
+            <svg class="logo-fallback-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                    <linearGradient id="gFoot1" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#b5e61d"/><stop offset="50%" stop-color="#4ea72e"/><stop offset="100%" stop-color="#0b4619"/>
+                    <linearGradient id="lf1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#b8f025"/><stop offset="45%" stop-color="#47a928"/><stop offset="100%" stop-color="#0a4517"/>
                     </linearGradient>
-                    <linearGradient id="gFoot2" x1="100%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#c6f432"/><stop offset="55%" stop-color="#3c9d2b"/><stop offset="100%" stop-color="#0d4a1b"/>
+                    <linearGradient id="lf2" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#d2ff38"/><stop offset="50%" stop-color="#3f9f23"/><stop offset="100%" stop-color="#083d14"/>
                     </linearGradient>
-                    <radialGradient id="dropFoot" cx="35%" cy="30%" r="70%">
-                        <stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#b8f542"/><stop offset="100%" stop-color="#1b6b27"/>
+                    <radialGradient id="ldropF" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#b8f542"/><stop offset="100%" stop-color="#14631f"/>
                     </radialGradient>
                 </defs>
-                <path d="M24 58 C24 20,68 12,88 30 C72 20,42 26,35 56 Z" fill="url(#gFoot1)"/>
-                <path d="M96 62 C96 100,52 108,32 90 C48 100,78 94,85 64 Z" fill="url(#gFoot2)"/>
-                <path d="M39 44 C44 56,44 72,38 82 L52 78 L52 42 Z" fill="#0d4a1b"/>
-                <path d="M68 40 L68 78 L83 70 C80 58,80 48,68 40 Z" fill="#0d4a1b"/>
-                <path d="M28 38 C46 32,62 48,80 68 C88 77,94 78,102 72 C90 88,68 86,52 68 C40 54,32 46,28 38 Z" fill="url(#gFoot1)"/>
-                <path d="M66 44 C68 22,86 12,104 16 C106 34,94 52,74 56 C75 50,73 47,66 44 Z" fill="url(#gFoot2)"/>
-                <path d="M22 74 C36 62,56 66,74 84 C60 92,38 94,26 82 Z" fill="url(#gFoot1)"/>
-                <circle cx="86" cy="30" r="3.6" fill="url(#dropFoot)"/>
-                <circle cx="78" cy="40" r="4.2" fill="url(#dropFoot)"/>
-                <circle cx="46" cy="75" r="4.2" fill="url(#dropFoot)"/>
-                <path d="M22 54 L25 59 L30 62 L25 65 L22 70 L19 65 L14 62 L19 59 Z" fill="#74c624"/>
-                <path d="M92 78 L94.5 82 L98.5 84.5 L94.5 87 L92 91 L89.5 87 L85.5 84.5 L89.5 82 Z" fill="#5cb81e"/>
+                <path d="M28 72 C26 26,76 12,108 34 C82 22,48 30,38 68 Z" fill="url(#lf1)"/>
+                <path d="M132 88 C134 134,84 148,52 126 C78 138,112 130,122 92 Z" fill="url(#lf2)"/>
+                <path d="M52 54 C58 68,58 92,50 108 L68 102 L68 52 Z" fill="#0b4a1b"/>
+                <path d="M92 52 L92 104 L112 94 C108 78,108 64,92 52 Z" fill="#0b4a1b"/>
+                <path d="M36 48 C62 38,86 58,112 88 C122 100,130 102,142 94 C125 116,94 114,70 88 C54 70,42 58,36 48 Z" fill="url(#lf1)"/>
+                <path d="M88 56 C92 26,116 14,140 20 C142 44,126 66,98 72 C100 64,96 60,88 56 Z" fill="url(#lf2)"/>
+                <path d="M28 98 C48 82,76 88,100 112 C80 124,48 126,34 108 Z" fill="url(#lf1)"/>
+                <circle cx="116" cy="38" r="5" fill="url(#ldropF)"/>
+                <circle cx="104" cy="52" r="6" fill="url(#ldropF)"/>
+                <circle cx="62" cy="100" r="6" fill="url(#ldropF)"/>
+                <path d="M30 72 L34 78 L41 82 L34 86 L30 93 L26 86 L19 82 L26 78 Z" fill="#7cd126"/>
+                <path d="M126 106 L129 111 L134 114 L129 117 L126 123 L123 117 L118 114 L123 111 Z" fill="#5cb81e"/>
             </svg>
         </div>
         <div class="footer-brand">SABUN NONI</div>
@@ -1814,6 +1747,124 @@
         document.getElementById("floatWA").href = `https://wa.me/${NOMOR_WA}?text=${pesanUmum}`;
         document.getElementById("linkReseller").href = `https://wa.me/${NOMOR_WA}?text=${pesanReseller}`;
 
+        // ============================================================
+        // AUTO LOAD LOGO ASLI + HAPUS BACKGROUND KREM/PUTIH MENJADI TRANSPARAN
+        // Mencoba file: logo.png, logo.jpg, logo.jpeg, logo.webp
+        // ============================================================
+        const kandidatLogo = ["logo.png", "logo.jpg", "logo.jpeg", "logo.webp", "Logo.png", "Logo.jpg"];
+        let indexKandidat = 0;
+
+        function muatDanHapusBackgroundLogo() {
+            if (indexKandidat >= kandidatLogo.length) return;
+            const src = kandidatLogo[indexKandidat++];
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+
+            img.onload = function () {
+                try {
+                    // Perkecil ke maks 400px untuk proses cepat & ringan
+                    const maxSize = 400;
+                    const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+                    const w = Math.round(img.width * scale);
+                    const h = Math.round(img.height * scale);
+
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    const imgData = ctx.getImageData(0, 0, w, h);
+                    const data = imgData.data;
+
+                    // Flood-fill dari semua pinggir gambar untuk menghapus background krem/putih
+                    const visited = new Uint8Array(w * h);
+                    const queue = [];
+
+                    function isBg(r, g, b) {
+                        const max = Math.max(r, g, b);
+                        const min = Math.min(r, g, b);
+                        const sat = max - min;
+                        // Background krem/putih: terang & saturasi rendah
+                        return (r > 205 && g > 205 && b > 185 && sat < 50);
+                    }
+
+                    // Masukkan seluruh piksel tepi ke antrean
+                    for (let x = 0; x < w; x++) {
+                        queue.push(x, 0);
+                        queue.push(x, h - 1);
+                    }
+                    for (let y = 0; y < h; y++) {
+                        queue.push(0, y);
+                        queue.push(w - 1, y);
+                    }
+
+                    while (queue.length > 0) {
+                        const py = queue.pop();
+                        const px = queue.pop();
+                        const idx = py * w + px;
+                        if (px < 0 || px >= w || py < 0 || py >= h || visited[idx]) continue;
+                        visited[idx] = 1;
+
+                        const p = idx * 4;
+                        const r = data[p], g = data[p + 1], b = data[p + 2], a = data[p + 3];
+                        if (a < 10 || isBg(r, g, b)) {
+                            data[p + 3] = 0; // Transparan penuh
+                            if (px + 1 < w) queue.push(px + 1, py);
+                            if (px - 1 >= 0) queue.push(px - 1, py);
+                            if (py + 1 < h) queue.push(px, py + 1);
+                            if (py - 1 >= 0) queue.push(px, py - 1);
+                        }
+                    }
+
+                    // Haluskan tepi transparan (anti-alias sederhana)
+                    for (let i = 0; i < visited.length; i++) {
+                        const p = i * 4;
+                        if (data[p + 3] > 0) {
+                            const r = data[p], g = data[p + 1], b = data[p + 2];
+                            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+                            if (r > 195 && g > 195 && b > 175 && (max - min) < 55) {
+                                data[p + 3] = Math.min(data[p + 3], 140);
+                            }
+                        }
+                    }
+
+                    ctx.putImageData(imgData, 0, 0);
+                    const transparentDataUrl = canvas.toDataURL("image/png");
+
+                    // Pasang ke semua logo di Navbar, Hero, Footer
+                    document.querySelectorAll(".logo-real-img").forEach(elImg => {
+                        elImg.src = transparentDataUrl;
+                        elImg.style.display = "block";
+                    });
+                    document.querySelectorAll(".logo-fallback-svg").forEach(elSvg => {
+                        elSvg.style.display = "none";
+                    });
+                } catch (err) {
+                    // Jika canvas gagal, pakai gambar langsung dengan blend mode
+                    document.querySelectorAll(".logo-real-img").forEach(elImg => {
+                        elImg.src = src;
+                        elImg.style.display = "block";
+                    });
+                    document.querySelectorAll(".logo-fallback-svg").forEach(elSvg => {
+                        elSvg.style.display = "none";
+                    });
+                }
+            };
+
+            img.onerror = function () {
+                // Coba kandidat nama file berikutnya
+                muatDanHapusBackgroundLogo();
+            };
+
+            img.src = src;
+        }
+
+        muatDanHapusBackgroundLogo();
+
+        // ============================================================
+        // NAVIGASI & INTERAKSI
+        // ============================================================
         function toggleMenu() {
             const menu = document.getElementById("mobileMenu");
             const icon = document.getElementById("hamburgerIcon");
