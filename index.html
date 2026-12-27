@@ -740,7 +740,7 @@
 
     <main>
         <!-- =========================================================
-             HALAMAN 1: BERANDA (TANPA JELAJAHI HALAMAN)
+             HALAMAN 1: BERANDA
         ========================================================== -->
         <section id="page-beranda" class="page-view active">
             <header class="hero">
@@ -1332,19 +1332,24 @@
 
     <script>
         // ============================================================
-        // KONFIGURASI WHATSAPP
+        // NOMOR WHATSAPP
         // ============================================================
         const NOMOR_WA = "6285237379538";
 
         // ============================================================
-        // KONFIGURASI SUPABASE (GANTI DENGAN MILIK PROJECT ANDA)
+        // KONFIGURASI SUPABASE
+        // URL sudah sesuai project Anda: ghqcvhphaqjfsdrbymte
+        // PENTING: Salin Publishable Key LENGKAP (sb_publishable_...)
+        // dari Supabase -> Settings -> API Keys -> Publishable key
         // ============================================================
         const SUPABASE_URL = "https://ghqcvhphaqfjsdrbymte.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_C-wDW3963P1EF76Rzh0Eiw_ZLGVGc1j";
 
         let supabaseClient = null;
-        if (window.supabase && SUPABASE_URL && SUPABASE_URL.indexOf("MASUKKAN_") === -1) {
+        if (window.supabase && !SUPABASE_ANON_KEY.includes("GANTI_DENGAN")) {
             supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        } else {
+            console.warn("Supabase belum aktif: isi SUPABASE_ANON_KEY dengan Publishable Key lengkap.");
         }
 
         document.getElementById("tahun").innerText = new Date().getFullYear();
@@ -1355,7 +1360,7 @@
         document.getElementById("linkReseller").href = `https://wa.me/${NOMOR_WA}?text=${pesanReseller}`;
 
         // ============================================================
-        // VISITOR LOG TRACKER (SILENT / TIDAK TAMPIL DI LAYAR USER)
+        // VISITOR LOG TRACKER KE SUPABASE (TIDAK TAMPIL DI LAYAR USER)
         // ============================================================
         function getVisitorId() {
             let vid = localStorage.getItem("sabun_noni_visitor_id");
@@ -1399,18 +1404,23 @@
                         city: d.city || null,
                         region: d.region || null,
                         country: d.country_name || null,
-                        latitude: d.latitude || null,
-                        longitude: d.longitude || null,
+                        latitude: typeof d.latitude === "number" ? d.latitude : null,
+                        longitude: typeof d.longitude === "number" ? d.longitude : null,
                         timezone: d.timezone || null,
                         isp: d.org || null
                     };
                 }
-            } catch (e) {}
+            } catch (e) {
+                console.warn("Info lokasi gagal diambil:", e);
+            }
             return {};
         }
 
         async function catatVisitorLog(halaman) {
-            if (!supabaseClient) return;
+            if (!supabaseClient) {
+                console.warn("Supabase belum terhubung. Pastikan SUPABASE_ANON_KEY sudah diisi key lengkap.");
+                return;
+            }
             try {
                 const info = deteksiPerangkat();
                 const lokasi = await ambilInfoLokasi();
@@ -1436,19 +1446,22 @@
                 };
 
                 const { error } = await supabaseClient.from("visitor_logs").insert(payload);
-                if (error) console.warn("Supabase log note:", error.message);
+                if (error) {
+                    console.error("Gagal simpan visitor log:", error.message);
+                } else {
+                    console.log("Visitor log berhasil dicatat ke Supabase:", payload);
+                }
             } catch (err) {
-                console.warn("Visitor tracker silent skip:", err);
+                console.error("Error tracker:", err);
             }
         }
 
-        // Panggil sekali saat halaman pertama dimuat
         window.addEventListener("load", () => {
             catatVisitorLog("beranda");
         });
 
         // ============================================================
-        // FALLBACK BANNER1.PNG & BANNER2.PNG
+        // FALLBACK GAMBAR BANNER1 & BANNER2
         // ============================================================
         function cobaFallbackGambar(imgEl) {
             const listStr = imgEl.getAttribute("data-fallback-list") || "";
@@ -1470,7 +1483,7 @@
         }
 
         // ============================================================
-        // AUTO LOAD LOGO ASLI (logo.png) + HAPUS BACKGROUND + FAVICON
+        // AUTO LOAD LOGO ASLI + TRANSPARAN + FAVICON
         // ============================================================
         const kandidatLogo = [
             "logo.png?v=2026",
@@ -1608,7 +1621,6 @@
                 }
             }
 
-            // Catat perpindahan halaman ke Supabase jika berbeda dari sebelumnya
             if (namaHalaman !== halamanTerakhir) {
                 halamanTerakhir = namaHalaman;
                 catatVisitorLog(namaHalaman);
