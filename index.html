@@ -200,7 +200,7 @@
         }
 
         .mobile-menu.open {
-            max-height: 380px;
+            max-height: 340px;
             opacity: 1;
             padding: 0.65rem 4% 1rem;
             pointer-events: auto;
@@ -263,7 +263,7 @@
         .delay-5 { transition-delay: 0.40s; }
         .delay-6 { transition-delay: 0.48s; }
 
-        /* ================= BERANDA: HERO UPGRADED ================= */
+        /* ================= BERANDA: HERO ================= */
         .hero {
             position: relative;
             background: 
@@ -275,21 +275,10 @@
             border-bottom: 2.5px solid var(--gold);
         }
 
-        /* Bintang emas melayang */
-        .sparkles {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
+        .sparkles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
         .sparkle {
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            background: var(--gold);
-            border-radius: 50%;
-            opacity: 0.65;
-            box-shadow: 0 0 10px #ffe599;
+            position: absolute; width: 6px; height: 6px; background: var(--gold);
+            border-radius: 50%; opacity: 0.65; box-shadow: 0 0 10px #ffe599;
             animation: floatSparkle 4s infinite ease-in-out alternate;
         }
         .sparkle:nth-child(1) { top: 15%; left: 12%; animation-delay: 0s; }
@@ -302,7 +291,6 @@
         }
 
         .newyear-ribbon-wrap { display: inline-block; margin-bottom: 0.65rem; position: relative; z-index: 2; }
-
         .ribbon-top {
             background: linear-gradient(180deg, #e02222 0%, #960e0e 100%);
             color: var(--gold-light);
@@ -342,23 +330,14 @@
         }
 
         .hero-logo-badge {
-            width: 112px;
-            height: 112px;
-            margin: 0.4rem auto 0.5rem;
-            background: transparent !important;
-            border: none !important;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: floatLogo 3.6s ease-in-out infinite;
-            position: relative;
-            z-index: 2;
+            width: 112px; height: 112px; margin: 0.4rem auto 0.5rem;
+            background: transparent !important; border: none !important;
+            display: flex; align-items: center; justify-content: center;
+            animation: floatLogo 3.6s ease-in-out infinite; position: relative; z-index: 2;
         }
         .hero-logo-badge img.logo-real-img,
         .hero-logo-badge svg {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
+            width: 100%; height: 100%; object-fit: contain;
             filter: drop-shadow(0 6px 18px rgba(255, 235, 140, 0.75)) brightness(1.15);
         }
         @keyframes floatLogo {
@@ -371,91 +350,55 @@
             font-size: clamp(1.5rem, 5.5vw, 2.75rem);
             text-shadow: 0 3px 14px rgba(0,0,0,0.45);
             line-height: 1.18;
-            position: relative;
-            z-index: 2;
+            position: relative; z-index: 2;
         }
-
         .hero .subtitle {
-            font-family: 'Playfair Display', serif;
-            font-style: italic;
+            font-family: 'Playfair Display', serif; font-style: italic;
             font-size: clamp(0.82rem, 2.6vw, 1.12rem);
-            color: var(--gold-light);
-            margin-bottom: 0.75rem;
-            position: relative;
-            z-index: 2;
+            color: var(--gold-light); margin-bottom: 0.75rem;
+            position: relative; z-index: 2;
         }
-
         .hero p.desc {
-            max-width: 580px;
-            margin: 0 auto 1.2rem;
-            font-size: clamp(0.78rem, 2.4vw, 0.92rem);
-            color: #e6f2eb;
-            position: relative;
-            z-index: 2;
+            max-width: 580px; margin: 0 auto 1.2rem;
+            font-size: clamp(0.78rem, 2.4vw, 0.92rem); color: #e6f2eb;
+            position: relative; z-index: 2;
         }
 
-        /* Trust Pills di Hero */
         .hero-trust-row {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-bottom: 1.3rem;
-            position: relative;
-            z-index: 2;
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 0.45rem;
+            margin-bottom: 1.3rem; position: relative; z-index: 2;
         }
         .trust-pill {
             background: rgba(6, 36, 20, 0.72);
             border: 1px solid rgba(243, 198, 99, 0.65);
             color: var(--gold-light);
-            padding: 0.25rem 0.75rem;
-            border-radius: 50px;
-            font-size: 0.72rem;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+            padding: 0.25rem 0.75rem; border-radius: 50px;
+            font-size: 0.72rem; font-weight: 500;
+            display: inline-flex; align-items: center; gap: 5px;
         }
         .trust-pill i { color: var(--gold); }
 
         .hero-cta-group {
-            display: flex;
-            justify-content: center;
-            gap: 0.65rem;
-            flex-wrap: wrap;
-            position: relative;
-            z-index: 2;
+            display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap;
+            position: relative; z-index: 2;
         }
 
         .btn-gold {
             background: linear-gradient(135deg, #f9d876 0%, #d49c2a 100%);
-            color: #1a1200;
-            padding: 0.65rem 1.35rem;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.82rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            cursor: pointer;
-            border: none;
-            box-shadow: 0 5px 18px rgba(243, 198, 99, 0.4);
+            color: #1a1200; padding: 0.65rem 1.35rem; border-radius: 50px;
+            font-weight: 700; font-size: 0.82rem;
+            display: inline-flex; align-items: center; gap: 7px;
+            cursor: pointer; border: none; box-shadow: 0 5px 18px rgba(243, 198, 99, 0.4);
             transition: transform 0.25s ease;
         }
         .btn-gold:hover { transform: translateY(-2px); }
 
         .btn-red-outline {
             background: linear-gradient(180deg, #d61f1f 0%, #8f0f0f 100%);
-            color: var(--white);
-            padding: 0.65rem 1.35rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.82rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            border: 1.5px solid var(--gold);
-            cursor: pointer;
+            color: var(--white); padding: 0.65rem 1.35rem; border-radius: 50px;
+            font-weight: 600; font-size: 0.82rem;
+            display: inline-flex; align-items: center; gap: 7px;
+            border: 1.5px solid var(--gold); cursor: pointer;
             box-shadow: 0 5px 16px rgba(158, 20, 20, 0.35);
             transition: transform 0.25s ease;
         }
@@ -467,11 +410,8 @@
             color: var(--gold-light);
             border-top: 1.5px solid var(--gold);
             border-bottom: 1.5px solid var(--gold);
-            padding: 0.55rem 4%;
-            text-align: center;
-            font-size: clamp(0.72rem, 2.2vw, 0.85rem);
-            font-weight: 600;
-            letter-spacing: 0.3px;
+            padding: 0.55rem 4%; text-align: center;
+            font-size: clamp(0.72rem, 2.2vw, 0.85rem); font-weight: 600;
         }
         .promo-strip i { color: var(--gold); margin: 0 5px; }
 
@@ -480,99 +420,121 @@
         .section-cream { background: #fffdf7; padding: 2.4rem 4%; }
         .section-dark-deco {
             background: linear-gradient(180deg, #0b3d24 0%, #072a18 100%);
-            color: var(--white);
-            padding: 2.4rem 4%;
-            border-top: 2px solid var(--gold);
-            border-bottom: 2px solid var(--gold);
+            color: var(--white); padding: 2.4rem 4%;
+            border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
         }
         .container { max-width: 1050px; margin: 0 auto; }
 
         .section-header { text-align: center; margin-bottom: 1.6rem; }
         .section-header .kicker {
-            display: inline-block;
-            background: var(--green-deep);
-            color: var(--gold);
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            padding: 0.24rem 0.9rem;
-            border-radius: 50px;
-            margin-bottom: 0.4rem;
+            display: inline-block; background: var(--green-deep); color: var(--gold);
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 1.2px;
+            text-transform: uppercase; padding: 0.24rem 0.9rem;
+            border-radius: 50px; margin-bottom: 0.4rem;
         }
         .section-header h2 {
             font-family: 'Playfair Display', serif;
             font-size: clamp(1.3rem, 4vw, 2.1rem);
-            color: var(--green-deep);
-            line-height: 1.25;
+            color: var(--green-deep); line-height: 1.25;
         }
         .section-dark-deco .section-header h2 { color: var(--gold); }
         .section-header p {
             color: var(--text-muted);
             font-size: clamp(0.78rem, 2.3vw, 0.92rem);
-            max-width: 560px;
-            margin: 0.35rem auto 0;
+            max-width: 560px; margin: 0.35rem auto 0;
         }
         .section-dark-deco .section-header p { color: #d5e6dc; }
 
-        /* ================= BERANDA: SPOTLIGHT PRODUK ================= */
-        .spotlight-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.3rem;
-            margin-bottom: 1rem;
-        }
-        .spotlight-card {
+        /* ================= BERANDA: BENTUK SABUN (BANNER 16:9) ================= */
+        .shape-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+        .shape-card {
             background: var(--white);
             border-radius: 18px;
-            overflow: hidden;
-            border: 2px solid #e4dac0;
-            box-shadow: 0 10px 26px rgba(11, 61, 36, 0.09);
-            transition: transform 0.3s var(--ease-smooth);
-            cursor: pointer;
+            padding: 1.1rem;
+            border: 1.5px solid #e5dec9;
+            box-shadow: 0 10px 24px rgba(11, 61, 36, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s;
         }
-        .spotlight-card:hover { transform: translateY(-4px); border-color: var(--green-mid); }
-        .spotlight-img-wrap {
+        .shape-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(11, 61, 36, 0.14);
+        }
+        .shape-card.big-highlight { border-color: var(--gold-dark); }
+
+        .shape-tag {
+            display: inline-block; font-size: 0.68rem; font-weight: 700;
+            padding: 0.2rem 0.7rem; border-radius: 50px;
+            margin-bottom: 0.45rem; text-transform: uppercase;
+        }
+        .tag-reguler { background: #e3f2e8; color: var(--green-deep); }
+        .tag-big { background: #fde8e8; color: var(--red-bright); }
+
+        .soap-stage {
             width: 100%;
             aspect-ratio: 16 / 9;
+            border-radius: 14px;
+            margin: 0.7rem 0;
+            border: 2px solid var(--gold);
             overflow: hidden;
-            background: #0b3d24;
+            background: radial-gradient(circle, #f5e7be 0%, #c9ae72 60%, #1b4d31 100%);
             position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        .spotlight-img-wrap img {
+        .soap-stage img.banner-img {
             width: 100%; height: 100%; object-fit: cover; display: block;
-            transition: transform 0.45s ease;
+            transition: transform 0.45s var(--ease-smooth);
         }
-        .spotlight-card:hover .spotlight-img-wrap img { transform: scale(1.05); }
-        .spotlight-badge {
-            position: absolute;
-            top: 10px; left: 10px;
-            background: rgba(11, 61, 36, 0.92);
-            color: var(--gold);
-            border: 1px solid var(--gold);
-            font-size: 0.68rem;
-            font-weight: 700;
-            padding: 0.2rem 0.65rem;
-            border-radius: 50px;
-        }
-        .spotlight-body { padding: 0.95rem 1rem; }
-        .spotlight-body h3 {
-            font-family: 'Playfair Display', serif;
+        .shape-card:hover .soap-stage img.banner-img { transform: scale(1.04); }
+
+        /* Fallback tampilan rapi jika gambar gagal total */
+        .soap-fallback {
+            display: none;
+            width: 100%; height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 40%, #f4e6bc 0%, #cbb176 55%, #15492e 100%);
             color: var(--green-deep);
-            font-size: 1.05rem;
+            text-align: center;
+            padding: 0.8rem;
+        }
+        .soap-fallback i {
+            font-size: 2rem;
+            color: var(--green-deep);
+            margin-bottom: 0.3rem;
+        }
+        .soap-fallback strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+        }
+        .soap-fallback small {
+            font-size: 0.72rem;
+            color: #2b4638;
+        }
+
+        .shape-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 2.5vw, 1.22rem);
+            color: var(--green-deep);
             margin-bottom: 0.25rem;
         }
-        .spotlight-body p { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.6rem; }
-        .spotlight-price-row {
-            display: flex; justify-content: space-between; align-items: center;
-            border-top: 1px dashed #ddd3b8; padding-top: 0.55rem;
+        .shape-card p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+        .shape-specs {
+            list-style: none;
+            background: #faf6ea;
+            padding: 0.7rem 0.8rem;
+            border-radius: 10px;
+            font-size: 0.76rem;
+            margin-bottom: 0.8rem;
+            border-left: 3px solid var(--gold-dark);
         }
-        .spotlight-price-row span.price {
-            font-weight: 700; color: var(--red-ribbon); font-size: 0.92rem;
-        }
-        .spotlight-price-row span.cta-mini {
-            font-size: 0.74rem; font-weight: 700; color: var(--green-deep);
-        }
+        .shape-specs li { margin-bottom: 0.28rem; display: flex; gap: 6px; }
+        .shape-specs li:last-child { margin-bottom: 0; }
 
         /* ================= BERANDA: 4 KARTU MENU MEWAH ================= */
         .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
@@ -607,7 +569,6 @@
             background: linear-gradient(135deg, #e6f4ea, #d2ebd9);
             color: var(--green-deep);
             display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
-            box-shadow: inset 0 0 0 1px rgba(20,92,56,0.15);
         }
         .menu-card h3 { font-family: 'Playfair Display', serif; font-size: 1.02rem; color: var(--green-deep); margin-bottom: 0.3rem; }
         .menu-card p { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem; line-height: 1.42; }
@@ -712,7 +673,7 @@
             border-radius: 50px;
         }
 
-        /* ================= BAHAN ALAMI DETAIL (4 KARTU BESAR) ================= */
+        /* ================= BAHAN ALAMI DETAIL ================= */
         .ingredients-detail-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -753,7 +714,7 @@
             line-height: 1.5;
         }
 
-        /* ================= TABEL PERBANDINGAN COLD PROCESS ================= */
+        /* ================= TABEL PERBANDINGAN ================= */
         .compare-box {
             background: var(--white);
             border-radius: 18px;
@@ -816,60 +777,6 @@
         }
         .use-step h4 { color: var(--green-deep); font-size: 0.92rem; margin-bottom: 0.25rem; }
         .use-step p { font-size: 0.76rem; color: var(--text-muted); }
-
-        /* ================= SHOWCASE BENTUK SABUN (BANNER 16:9) ================= */
-        .shape-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
-        .shape-card {
-            background: var(--white);
-            border-radius: 18px;
-            padding: 1.1rem;
-            border: 1.5px solid #e5dec9;
-            box-shadow: 0 10px 24px rgba(11, 61, 36, 0.08);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .shape-card.big-highlight { border-color: var(--gold-dark); }
-        .shape-tag {
-            display: inline-block; font-size: 0.68rem; font-weight: 700;
-            padding: 0.2rem 0.7rem; border-radius: 50px; margin-bottom: 0.45rem; text-transform: uppercase;
-        }
-        .tag-reguler { background: #e3f2e8; color: var(--green-deep); }
-        .tag-big { background: #fde8e8; color: var(--red-bright); }
-
-        .soap-stage {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border-radius: 14px;
-            margin: 0.7rem 0;
-            border: 2px solid var(--gold);
-            overflow: hidden;
-            background: #0b3d24;
-        }
-        .soap-stage img.banner-img {
-            width: 100%; height: 100%; object-fit: cover; display: block;
-            transition: transform 0.45s var(--ease-smooth);
-        }
-        .shape-card:hover .soap-stage img.banner-img { transform: scale(1.04); }
-
-        .shape-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(0.98rem, 2.5vw, 1.2rem);
-            color: var(--green-deep);
-            margin-bottom: 0.25rem;
-        }
-        .shape-card p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.6rem; }
-        .shape-specs {
-            list-style: none;
-            background: #faf6ea;
-            padding: 0.7rem 0.8rem;
-            border-radius: 10px;
-            font-size: 0.76rem;
-            margin-bottom: 0.8rem;
-            border-left: 3px solid var(--gold-dark);
-        }
-        .shape-specs li { margin-bottom: 0.28rem; display: flex; gap: 6px; }
-        .shape-specs li:last-child { margin-bottom: 0; }
 
         /* ================= KATALOG HARGA ================= */
         .price-cards-wrap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
@@ -1001,9 +908,7 @@
             .menu-card h3 { font-size: 0.88rem; }
             .menu-card p { font-size: 0.7rem; margin-bottom: 0.5rem; }
 
-            .spotlight-grid { grid-template-columns: 1fr; gap: 0.9rem; }
             .why-grid { grid-template-columns: 1fr; gap: 0.75rem; }
-
             .benefit-grid-6 { grid-template-columns: 1fr; gap: 0.85rem; }
             .benefit-detail-card { padding: 1rem 0.9rem; }
             .benefit-detail-card p { font-size: 0.78rem; }
@@ -1013,7 +918,6 @@
             .ingredient-badge { width: 42px; height: 42px; font-size: 1.1rem; }
 
             .steps-use-grid { grid-template-columns: 1fr; gap: 0.65rem; }
-
             .shape-grid, .price-cards-wrap { grid-template-columns: 1fr; gap: 1rem; }
             .variant-radio-grid, .qty-row { grid-template-columns: 1fr; gap: 0.55rem; }
             .order-wrapper { padding: 1rem 0.75rem; }
@@ -1036,7 +940,7 @@
         </svg>
     </div>
 
-    <!-- NAVBAR -->
+    <!-- NAVBAR (HANYA 4 MENU: BERANDA, MANFAAT, HARGA PROMO, PESAN) -->
     <nav>
         <a class="logo" onclick="bukaHalaman('beranda')">
             <div class="logo-icon">
@@ -1070,7 +974,6 @@
 
         <ul class="nav-links">
             <li><a data-page="beranda" onclick="bukaHalaman('beranda')" class="active">Beranda</a></li>
-            <li><a data-page="bentuk" onclick="bukaHalaman('bentuk')">Bentuk Sabun</a></li>
             <li><a data-page="manfaat" onclick="bukaHalaman('manfaat')">Manfaat</a></li>
             <li><a data-page="harga" onclick="bukaHalaman('harga')">Harga Promo</a></li>
             <li><a data-page="pesan" onclick="bukaHalaman('pesan')">Pesan</a></li>
@@ -1085,10 +988,9 @@
         </button>
     </nav>
 
-    <!-- MOBILE MENU -->
+    <!-- MOBILE MENU (4 MENU SAJA) -->
     <div class="mobile-menu" id="mobileMenu">
         <a data-page="beranda" onclick="bukaHalaman('beranda')" class="active"><i class="fa-solid fa-house"></i> Beranda</a>
-        <a data-page="bentuk" onclick="bukaHalaman('bentuk')"><i class="fa-solid fa-shapes"></i> Bentuk Sabun</a>
         <a data-page="manfaat" onclick="bukaHalaman('manfaat')"><i class="fa-solid fa-spa"></i> Manfaat & Bahan</a>
         <a data-page="harga" onclick="bukaHalaman('harga')"><i class="fa-solid fa-tags"></i> Harga Promo</a>
         <a data-page="pesan" onclick="bukaHalaman('pesan')"><i class="fa-brands fa-whatsapp"></i> Halaman Pesan</a>
@@ -1097,7 +999,7 @@
 
     <main>
         <!-- =========================================================
-             HALAMAN 1: BERANDA (DESAIN BARU LEBIH MENARIK)
+             HALAMAN 1: BERANDA (BERISI BENTUK SABUN BANNER1 & BANNER2)
         ========================================================== -->
         <section id="page-beranda" class="page-view active">
             <header class="hero">
@@ -1169,50 +1071,88 @@
                 <i class="fa-solid fa-bolt"></i>
             </div>
 
-            <!-- SPOTLIGHT PRODUK (BANNER 16:9) -->
+            <!-- BENTUK & VARIAN SABUN LANGSUNG DI BERANDA (BANNER1 & BANNER2 16:9) -->
             <div class="section-light">
                 <div class="container">
                     <div class="section-header reveal">
-                        <span class="kicker">Produk Unggulan</span>
-                        <h2>Pilih Bentuk Sabun Sesuai Kebutuhan</h2>
-                        <p>Dua varian dengan bentuk khas masing-masing, dibuat alami lewat metode cold-process.</p>
+                        <span class="kicker">Bentuk & Varian Sabun</span>
+                        <h2>2 Pilihan Bentuk Sabun Asli</h2>
+                        <p>Perhatikan perbedaan bentuk fisik Reguler (bulat klasik) dan Big Size (ukiran 3 buah Noni) sebelum memesan.</p>
                     </div>
 
-                    <div class="spotlight-grid">
-                        <div class="spotlight-card reveal delay-1" onclick="bukaHalaman('bentuk')">
-                            <div class="spotlight-img-wrap">
-                                <span class="spotlight-badge">Varian Reguler</span>
-                                <img src="banner1.png" alt="Sabun Noni Reguler">
-                            </div>
-                            <div class="spotlight-body">
+                    <div class="shape-grid">
+                        <!-- VARIAN REGULER: banner1.png -->
+                        <div class="shape-card reveal delay-1">
+                            <div>
+                                <span class="shape-tag tag-reguler"><i class="fa-solid fa-circle"></i> Varian Reguler</span>
                                 <h3>Eco Enzyme Noni — Reguler</h3>
-                                <p>Bentuk bulat klasik dengan bintik serat alami. Pas untuk pemakaian pribadi sehari-hari.</p>
-                                <div class="spotlight-price-row">
-                                    <span class="price">Rp 9.500 / pcs</span>
-                                    <span class="cta-mini">Lihat Detail →</span>
+                                <p>Bentuk <strong>bulat klasik</strong> dengan bintik serat alami, dikemas kotak kertas kraft berjendela transparan & pita hijau NONI.</p>
+                            </div>
+
+                            <div class="soap-stage">
+                                <img
+                                    src="banner1.png?v=2026"
+                                    alt="Eco Enzyme Noni Reguler"
+                                    class="banner-img"
+                                    data-fallback-list="banner1.png?v=2027,./banner1.png,banner1.jpg,https://cdn.jsdelivr.net/gh/hoseaaa07/Sabun-Noni@main/banner1.png,https://raw.githubusercontent.com/hoseaaa07/Sabun-Noni/main/banner1.png"
+                                    onerror="cobaFallbackGambar(this)"
+                                >
+                                <div class="soap-fallback">
+                                    <i class="fa-solid fa-soap"></i>
+                                    <strong>Eco Enzyme Noni — Reguler</strong>
+                                    <small>Sabun bulat klasik dengan bintik serat alami</small>
                                 </div>
                             </div>
+
+                            <ul class="shape-specs">
+                                <li><i class="fa-solid fa-shapes"></i> <span><strong>Bentuk:</strong> Bulat klasik dengan bintik serat alami</span></li>
+                                <li><i class="fa-solid fa-box-open"></i> <span><strong>Kemasan:</strong> Box kertas kraft + jendela transparan & label hijau NONI</span></li>
+                                <li><i class="fa-solid fa-user"></i> <span><strong>Cocok untuk:</strong> Pemakaian pribadi sehari-hari</span></li>
+                            </ul>
+
+                            <button onclick="bukaHalaman('pesan', 'Reguler')" class="btn-poster-order">
+                                <i class="fa-brands fa-whatsapp"></i> Pesan Varian Reguler
+                            </button>
                         </div>
 
-                        <div class="spotlight-card reveal delay-2" onclick="bukaHalaman('bentuk')">
-                            <div class="spotlight-img-wrap">
-                                <span class="spotlight-badge" style="background:#9e1414; color:#fff3d1;">Best Seller • Big Size</span>
-                                <img src="banner2.png" alt="Sabun Noni Big Size">
-                            </div>
-                            <div class="spotlight-body">
+                        <!-- VARIAN BIG SIZE: banner2.png -->
+                        <div class="shape-card big-highlight reveal delay-2">
+                            <div>
+                                <span class="shape-tag tag-big"><i class="fa-solid fa-star"></i> Ukuran Besar • Best Seller</span>
                                 <h3>Eco Enzyme Noni — Big Size</h3>
-                                <p>Ukuran lebih besar & tebal dengan ukiran timbul 3 buah Noni & daun. Lebih awet untuk keluarga.</p>
-                                <div class="spotlight-price-row">
-                                    <span class="price">Rp 13.500 / pcs</span>
-                                    <span class="cta-mini">Lihat Detail →</span>
+                                <p>Ukuran lebih besar dengan <strong>ukiran timbul 3 buah Noni & daun</strong> persis seperti aslinya. Lebih awet & hemat!</p>
+                            </div>
+
+                            <div class="soap-stage">
+                                <img
+                                    src="banner2.png?v=2026"
+                                    alt="Eco Enzyme Noni Big Size"
+                                    class="banner-img"
+                                    data-fallback-list="banner2.png?v=2027,./banner2.png,./banner2.png?v=2,banner2.jpg,banner2.jpeg,banner2.webp,Banner2.png,banner%202.png,https://cdn.jsdelivr.net/gh/hoseaaa07/Sabun-Noni@main/banner2.png,https://raw.githubusercontent.com/hoseaaa07/Sabun-Noni/main/banner2.png"
+                                    onerror="cobaFallbackGambar(this)"
+                                >
+                                <div class="soap-fallback">
+                                    <i class="fa-solid fa-soap"></i>
+                                    <strong>Eco Enzyme Noni — Big Size</strong>
+                                    <small>Ukiran timbul 3 buah Noni & daun</small>
                                 </div>
                             </div>
+
+                            <ul class="shape-specs">
+                                <li><i class="fa-solid fa-shapes"></i> <span><strong>Bentuk:</strong> Ukuran besar dengan ukiran timbul 3 buah Noni & daun</span></li>
+                                <li><i class="fa-solid fa-box-open"></i> <span><strong>Kemasan:</strong> Box kertas kraft + jendela transparan & label hijau NONI</span></li>
+                                <li><i class="fa-solid fa-users"></i> <span><strong>Cocok untuk:</strong> Pemakaian rutin seluruh keluarga (lebih awet)</span></li>
+                            </ul>
+
+                            <button onclick="bukaHalaman('pesan', 'Big Size')" class="btn-poster-order">
+                                <i class="fa-brands fa-whatsapp"></i> Pesan Varian Big Size
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- NAVIGASI MENU UTAMA -->
+            <!-- NAVIGASI MENU UTAMA (3 KARTU: MANFAAT, HARGA, PESAN) -->
             <div class="section-cream">
                 <div class="container">
                     <div class="section-header reveal">
@@ -1221,17 +1161,8 @@
                         <p>Setiap menu tampil sendiri agar ringkas, fokus, dan mudah dipahami di HP.</p>
                     </div>
 
-                    <div class="menu-grid">
-                        <div onclick="bukaHalaman('bentuk')" class="menu-card reveal delay-1">
-                            <div>
-                                <div class="menu-card-icon"><i class="fa-solid fa-shapes"></i></div>
-                                <h3>Bentuk Sabun</h3>
-                                <p>Perbedaan fisik Reguler bulat klasik vs Big Size ukiran 3 buah Noni.</p>
-                            </div>
-                            <span class="link-text">Buka →</span>
-                        </div>
-
-                        <div onclick="bukaHalaman('manfaat')" class="menu-card reveal delay-2">
+                    <div class="menu-grid" style="grid-template-columns: repeat(3, 1fr);">
+                        <div onclick="bukaHalaman('manfaat')" class="menu-card reveal delay-1">
                             <div>
                                 <div class="menu-card-icon"><i class="fa-solid fa-spa"></i></div>
                                 <h3>Manfaat & Bahan</h3>
@@ -1240,7 +1171,7 @@
                             <span class="link-text">Buka →</span>
                         </div>
 
-                        <div onclick="bukaHalaman('harga')" class="menu-card reveal delay-3">
+                        <div onclick="bukaHalaman('harga')" class="menu-card reveal delay-2">
                             <div>
                                 <div class="menu-card-icon"><i class="fa-solid fa-tags"></i></div>
                                 <h3>Harga Promo</h3>
@@ -1249,7 +1180,7 @@
                             <span class="link-text">Buka →</span>
                         </div>
 
-                        <div onclick="bukaHalaman('pesan')" class="menu-card reveal delay-4">
+                        <div onclick="bukaHalaman('pesan')" class="menu-card reveal delay-3">
                             <div>
                                 <div class="menu-card-icon"><i class="fa-brands fa-whatsapp"></i></div>
                                 <h3>Halaman Pesan</h3>
@@ -1310,73 +1241,9 @@
         </section>
 
         <!-- =========================================================
-             HALAMAN 2: BENTUK SABUN (BANNER1.PNG & BANNER2.PNG 16:9)
-        ========================================================== -->
-        <section id="page-bentuk" class="page-view">
-            <div class="section-light">
-                <div class="container">
-                    <div class="section-header reveal">
-                        <span class="kicker">Bentuk Sabun</span>
-                        <h2>2 Pilihan Bentuk & Varian</h2>
-                        <p>Bentuk fisik sabun sesuai aslinya: Reguler bulat klasik & Big Size ukiran 3 buah Noni.</p>
-                    </div>
-
-                    <div class="shape-grid">
-                        <!-- VARIAN REGULER: banner1.png -->
-                        <div class="shape-card reveal delay-1">
-                            <div>
-                                <span class="shape-tag tag-reguler"><i class="fa-solid fa-circle"></i> Varian Reguler</span>
-                                <h3>Eco Enzyme Noni — Reguler</h3>
-                                <p>Bentuk <strong>bulat klasik</strong> dengan bintik serat alami, dikemas kotak kertas kraft berjendela transparan & pita hijau NONI.</p>
-                            </div>
-
-                            <div class="soap-stage">
-                                <img src="banner1.png" alt="Eco Enzyme Noni Reguler" class="banner-img">
-                            </div>
-
-                            <ul class="shape-specs">
-                                <li><i class="fa-solid fa-shapes"></i> <span><strong>Bentuk:</strong> Bulat klasik dengan bintik serat alami</span></li>
-                                <li><i class="fa-solid fa-box-open"></i> <span><strong>Kemasan:</strong> Box kertas kraft + jendela transparan & label hijau NONI</span></li>
-                                <li><i class="fa-solid fa-user"></i> <span><strong>Cocok untuk:</strong> Pemakaian pribadi sehari-hari</span></li>
-                            </ul>
-
-                            <button onclick="bukaHalaman('pesan', 'Reguler')" class="btn-poster-order">
-                                <i class="fa-brands fa-whatsapp"></i> Pesan Varian Reguler
-                            </button>
-                        </div>
-
-                        <!-- VARIAN BIG SIZE: banner2.png -->
-                        <div class="shape-card big-highlight reveal delay-2">
-                            <div>
-                                <span class="shape-tag tag-big"><i class="fa-solid fa-star"></i> Ukuran Besar • Best Seller</span>
-                                <h3>Eco Enzyme Noni — Big Size</h3>
-                                <p>Ukuran lebih besar dengan <strong>ukiran timbul 3 buah Noni & daun</strong> persis seperti aslinya. Lebih awet & hemat!</p>
-                            </div>
-
-                            <div class="soap-stage">
-                                <img src="banner2.png" alt="Eco Enzyme Noni Big Size" class="banner-img">
-                            </div>
-
-                            <ul class="shape-specs">
-                                <li><i class="fa-solid fa-shapes"></i> <span><strong>Bentuk:</strong> Ukuran besar dengan ukiran timbul 3 buah Noni & daun</span></li>
-                                <li><i class="fa-solid fa-box-open"></i> <span><strong>Kemasan:</strong> Box kertas kraft + jendela transparan & label hijau NONI</span></li>
-                                <li><i class="fa-solid fa-users"></i> <span><strong>Cocok untuk:</strong> Pemakaian rutin seluruh keluarga (lebih awet)</span></li>
-                            </ul>
-
-                            <button onclick="bukaHalaman('pesan', 'Big Size')" class="btn-poster-order">
-                                <i class="fa-brands fa-whatsapp"></i> Pesan Varian Big Size
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             HALAMAN 3: MANFAAT & BAHAN (DETAIL, LENGKAP & MENARIK)
+             HALAMAN 2: MANFAAT & BAHAN (DETAIL, LENGKAP & MENARIK)
         ========================================================== -->
         <section id="page-manfaat" class="page-view">
-            <!-- Bagian 1: 6 Manfaat Utama -->
             <div class="section-cream">
                 <div class="container">
                     <div class="section-header reveal">
@@ -1386,7 +1253,6 @@
                     </div>
 
                     <div class="benefit-grid-6">
-                        <!-- 1 -->
                         <div class="benefit-detail-card reveal delay-1">
                             <span class="benefit-num">01</span>
                             <div class="benefit-icon-box"><i class="fa-solid fa-droplet"></i></div>
@@ -1395,7 +1261,6 @@
                             <span class="benefit-tag">Hidrasi Alami</span>
                         </div>
 
-                        <!-- 2 -->
                         <div class="benefit-detail-card reveal delay-2">
                             <span class="benefit-num">02</span>
                             <div class="benefit-icon-box"><i class="fa-solid fa-spa"></i></div>
@@ -1404,7 +1269,6 @@
                             <span class="benefit-tag">Nutrisi Noni & Kelor</span>
                         </div>
 
-                        <!-- 3 -->
                         <div class="benefit-detail-card reveal delay-3">
                             <span class="benefit-num">03</span>
                             <div class="benefit-icon-box"><i class="fa-solid fa-flask-vial"></i></div>
@@ -1413,7 +1277,6 @@
                             <span class="benefit-tag">Pembersihan Lembut</span>
                         </div>
 
-                        <!-- 4 -->
                         <div class="benefit-detail-card reveal delay-4">
                             <span class="benefit-num">04</span>
                             <div class="benefit-icon-box"><i class="fa-solid fa-feather-pointed"></i></div>
@@ -1422,7 +1285,6 @@
                             <span class="benefit-tag">Ramah Kulit Sensitif</span>
                         </div>
 
-                        <!-- 5 -->
                         <div class="benefit-detail-card reveal delay-5">
                             <span class="benefit-num">05</span>
                             <div class="benefit-icon-box"><i class="fa-solid fa-shield-heart"></i></div>
@@ -1431,7 +1293,6 @@
                             <span class="benefit-tag">Aman Harian</span>
                         </div>
 
-                        <!-- 6 -->
                         <div class="benefit-detail-card reveal delay-6">
                             <span class="benefit-num">06</span>
                             <div class="benefit-icon-box"><i class="fa-solid fa-seedling"></i></div>
@@ -1443,7 +1304,6 @@
                 </div>
             </div>
 
-            <!-- Bagian 2: 4 Bahan Alami Detail -->
             <div class="section-dark-deco">
                 <div class="container">
                     <div class="section-header reveal">
@@ -1488,7 +1348,6 @@
                 </div>
             </div>
 
-            <!-- Bagian 3: Tabel Perbandingan & Cara Pakai -->
             <div class="section-light">
                 <div class="container">
                     <div class="compare-box reveal">
@@ -1526,7 +1385,6 @@
                         </table>
                     </div>
 
-                    <!-- 3 Langkah Pemakaian -->
                     <div class="section-header reveal" style="margin-top: 2rem; margin-bottom: 0.5rem;">
                         <span class="kicker">Tips Pemakaian</span>
                         <h2>Cara Pakai Agar Hasil Maksimal</h2>
@@ -1550,7 +1408,6 @@
                         </div>
                     </div>
 
-                    <!-- CTA bawah halaman manfaat -->
                     <div class="cta-banner reveal" style="margin-top: 1.8rem;">
                         <h3>Ingin Kulit Lebih Lembut & Terawat Alami?</h3>
                         <p>Pesan varian Reguler atau Big Size sekarang dengan harga Promo Tahun Baru.</p>
@@ -1568,7 +1425,7 @@
         </section>
 
         <!-- =========================================================
-             HALAMAN 4: DAFTAR HARGA PROMO
+             HALAMAN 3: DAFTAR HARGA PROMO
         ========================================================== -->
         <section id="page-harga" class="page-view">
             <div class="section-light">
@@ -1635,7 +1492,7 @@
         </section>
 
         <!-- =========================================================
-             HALAMAN 5: PESAN SAJA
+             HALAMAN 4: PESAN SAJA
         ========================================================== -->
         <section id="page-pesan" class="page-view">
             <div class="section-cream">
@@ -1779,13 +1636,45 @@
         document.getElementById("floatWA").href = `https://wa.me/${NOMOR_WA}?text=${pesanUmum}`;
         document.getElementById("linkReseller").href = `https://wa.me/${NOMOR_WA}?text=${pesanReseller}`;
 
-        // Auto load logo.png transparan jika ada di hosting
-        const kandidatLogo = ["logo.png", "logo.jpg", "logo.jpeg", "logo.webp"];
+        // ============================================================
+        // FALLBACK BANNER1.PNG & BANNER2.PNG (ANTI GAGAL MUAT / BROKEN)
+        // ============================================================
+        function cobaFallbackGambar(imgEl) {
+            const listStr = imgEl.getAttribute("data-fallback-list") || "";
+            const list = listStr.split(",").map(s => s.trim()).filter(Boolean);
+
+            if (!imgEl.dataset.fallbackIndex) {
+                imgEl.dataset.fallbackIndex = "0";
+            }
+
+            let idx = parseInt(imgEl.dataset.fallbackIndex);
+            if (idx < list.length) {
+                imgEl.src = list[idx];
+                imgEl.dataset.fallbackIndex = idx + 1;
+            } else {
+                // Jika semua URL gagal, sembunyikan img & tampilkan fallback rapi
+                imgEl.style.display = "none";
+                const fb = imgEl.parentElement.querySelector(".soap-fallback");
+                if (fb) fb.style.display = "flex";
+            }
+        }
+
+        // ============================================================
+        // AUTO LOAD LOGO ASLI (logo.png) + HAPUS BACKGROUND + FAVICON
+        // ============================================================
+        const kandidatLogo = [
+            "logo.png?v=2026",
+            "logo.jpg?v=2026",
+            "logo.jpeg?v=2026",
+            "logo.webp?v=2026",
+            "https://cdn.jsdelivr.net/gh/hoseaaa07/Sabun-Noni@main/logo.png",
+            "https://raw.githubusercontent.com/hoseaaa07/Sabun-Noni/main/logo.png"
+        ];
         let indexKandidat = 0;
 
         function muatDanHapusBackgroundLogo() {
             if (indexKandidat >= kandidatLogo.length) return;
-            const src = kandidatLogo[indexKandidat++] + "?v=2026";
+            const src = kandidatLogo[indexKandidat++];
             const img = new Image();
             img.crossOrigin = "anonymous";
 
