@@ -51,7 +51,7 @@
             font-family: 'Poppins', sans-serif;
             background-color: var(--bg-dark);
             color: var(--text-dark);
-            line-height: 1.5;
+            line-height: 1.55;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -140,6 +140,7 @@
             padding: 0.28rem 0.65rem;
             border-radius: 8px;
             cursor: pointer;
+            transition: all 0.25s ease;
         }
 
         .nav-links a:hover,
@@ -199,7 +200,7 @@
         }
 
         .mobile-menu.open {
-            max-height: 360px;
+            max-height: 380px;
             opacity: 1;
             padding: 0.65rem 4% 1rem;
             pointer-events: auto;
@@ -259,33 +260,72 @@
         .delay-2 { transition-delay: 0.16s; }
         .delay-3 { transition-delay: 0.24s; }
         .delay-4 { transition-delay: 0.32s; }
+        .delay-5 { transition-delay: 0.40s; }
+        .delay-6 { transition-delay: 0.48s; }
 
-        /* ================= HERO ================= */
+        /* ================= BERANDA: HERO UPGRADED ================= */
         .hero {
             position: relative;
-            background: radial-gradient(circle at 50% 35%, rgba(246, 211, 101, 0.3) 0%, rgba(20, 92, 56, 0.68) 42%, var(--green-deep) 76%, var(--bg-dark) 100%);
-            padding: 2.2rem 4% 2.5rem;
+            background: 
+                radial-gradient(circle at 50% 28%, rgba(246, 211, 101, 0.36) 0%, rgba(25, 112, 68, 0.72) 38%, var(--green-deep) 72%, var(--bg-dark) 100%);
+            padding: 2.4rem 4% 2.8rem;
             text-align: center;
             color: var(--white);
             overflow: hidden;
-            border-bottom: 2px solid var(--gold);
+            border-bottom: 2.5px solid var(--gold);
+        }
+
+        /* Bintang emas melayang */
+        .sparkles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.65;
+            box-shadow: 0 0 10px #ffe599;
+            animation: floatSparkle 4s infinite ease-in-out alternate;
+        }
+        .sparkle:nth-child(1) { top: 15%; left: 12%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 25%; right: 14%; animation-delay: 0.7s; width: 8px; height: 8px; }
+        .sparkle:nth-child(3) { bottom: 20%; left: 18%; animation-delay: 1.4s; }
+        .sparkle:nth-child(4) { bottom: 28%; right: 18%; animation-delay: 2.1s; width: 5px; height: 5px; }
+        @keyframes floatSparkle {
+            0% { transform: translateY(0) scale(0.8); opacity: 0.35; }
+            100% { transform: translateY(-14px) scale(1.3); opacity: 0.95; }
         }
 
         .newyear-ribbon-wrap { display: inline-block; margin-bottom: 0.65rem; position: relative; z-index: 2; }
 
         .ribbon-top {
-            background: linear-gradient(180deg, #d61f1f 0%, #960e0e 100%);
+            background: linear-gradient(180deg, #e02222 0%, #960e0e 100%);
             color: var(--gold-light);
             font-family: 'Cinzel', serif;
             font-size: clamp(0.95rem, 3.8vw, 1.45rem);
             font-weight: 800;
-            padding: 0.3rem 1.2rem;
+            padding: 0.32rem 1.25rem;
             border-radius: 7px;
             border: 2px solid var(--gold);
             box-shadow: 0 6px 16px rgba(0,0,0,0.45);
             letter-spacing: 1px;
             display: inline-block;
+            position: relative;
+            overflow: hidden;
         }
+        .ribbon-top::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -120%; width: 60%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer { 0% { left: -120%; } 60%, 100% { left: 140%; } }
 
         .ribbon-sub {
             background: var(--green-mid);
@@ -302,22 +342,24 @@
         }
 
         .hero-logo-badge {
-            width: 120px;
-            height: 120px;
-            margin: 0.5rem auto 0.6rem;
+            width: 112px;
+            height: 112px;
+            margin: 0.4rem auto 0.5rem;
             background: transparent !important;
             border: none !important;
             display: flex;
             align-items: center;
             justify-content: center;
             animation: floatLogo 3.6s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
         }
         .hero-logo-badge img.logo-real-img,
         .hero-logo-badge svg {
             width: 100%;
             height: 100%;
             object-fit: contain;
-            filter: drop-shadow(0 4px 16px rgba(255, 235, 140, 0.65)) brightness(1.15);
+            filter: drop-shadow(0 6px 18px rgba(255, 235, 140, 0.75)) brightness(1.15);
         }
         @keyframes floatLogo {
             0%, 100% { transform: translateY(0); }
@@ -326,37 +368,69 @@
 
         .hero h1 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.45rem, 5.5vw, 2.7rem);
-            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
-            line-height: 1.2;
+            font-size: clamp(1.5rem, 5.5vw, 2.75rem);
+            text-shadow: 0 3px 14px rgba(0,0,0,0.45);
+            line-height: 1.18;
+            position: relative;
+            z-index: 2;
         }
 
         .hero .subtitle {
             font-family: 'Playfair Display', serif;
             font-style: italic;
-            font-size: clamp(0.8rem, 2.6vw, 1.1rem);
+            font-size: clamp(0.82rem, 2.6vw, 1.12rem);
             color: var(--gold-light);
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.75rem;
+            position: relative;
+            z-index: 2;
         }
 
         .hero p.desc {
-            max-width: 560px;
-            margin: 0 auto 1.1rem;
+            max-width: 580px;
+            margin: 0 auto 1.2rem;
             font-size: clamp(0.78rem, 2.4vw, 0.92rem);
-            color: #e4f0e8;
+            color: #e6f2eb;
+            position: relative;
+            z-index: 2;
         }
+
+        /* Trust Pills di Hero */
+        .hero-trust-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.3rem;
+            position: relative;
+            z-index: 2;
+        }
+        .trust-pill {
+            background: rgba(6, 36, 20, 0.72);
+            border: 1px solid rgba(243, 198, 99, 0.65);
+            color: var(--gold-light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .trust-pill i { color: var(--gold); }
 
         .hero-cta-group {
             display: flex;
             justify-content: center;
-            gap: 0.6rem;
+            gap: 0.65rem;
             flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
         }
 
         .btn-gold {
             background: linear-gradient(135deg, #f9d876 0%, #d49c2a 100%);
             color: #1a1200;
-            padding: 0.62rem 1.25rem;
+            padding: 0.65rem 1.35rem;
             border-radius: 50px;
             font-weight: 700;
             font-size: 0.82rem;
@@ -365,12 +439,15 @@
             gap: 7px;
             cursor: pointer;
             border: none;
+            box-shadow: 0 5px 18px rgba(243, 198, 99, 0.4);
+            transition: transform 0.25s ease;
         }
+        .btn-gold:hover { transform: translateY(-2px); }
 
         .btn-red-outline {
-            background: linear-gradient(180deg, #c91818 0%, #8f0f0f 100%);
+            background: linear-gradient(180deg, #d61f1f 0%, #8f0f0f 100%);
             color: var(--white);
-            padding: 0.62rem 1.25rem;
+            padding: 0.65rem 1.35rem;
             border-radius: 50px;
             font-weight: 600;
             font-size: 0.82rem;
@@ -379,14 +456,38 @@
             gap: 7px;
             border: 1.5px solid var(--gold);
             cursor: pointer;
+            box-shadow: 0 5px 16px rgba(158, 20, 20, 0.35);
+            transition: transform 0.25s ease;
         }
+        .btn-red-outline:hover { transform: translateY(-2px); }
 
-        /* ================= SECTION ================= */
-        .section-light { background: #f7f4eb; padding: 2rem 4%; min-height: 65vh; }
-        .section-cream { background: #fffdf7; padding: 2rem 4%; min-height: 65vh; }
+        /* ================= PROMO TICKER STRIP ================= */
+        .promo-strip {
+            background: linear-gradient(90deg, #8f0f0f 0%, #c91818 50%, #8f0f0f 100%);
+            color: var(--gold-light);
+            border-top: 1.5px solid var(--gold);
+            border-bottom: 1.5px solid var(--gold);
+            padding: 0.55rem 4%;
+            text-align: center;
+            font-size: clamp(0.72rem, 2.2vw, 0.85rem);
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+        .promo-strip i { color: var(--gold); margin: 0 5px; }
+
+        /* ================= SECTION UMUM ================= */
+        .section-light { background: #f7f4eb; padding: 2.4rem 4%; }
+        .section-cream { background: #fffdf7; padding: 2.4rem 4%; }
+        .section-dark-deco {
+            background: linear-gradient(180deg, #0b3d24 0%, #072a18 100%);
+            color: var(--white);
+            padding: 2.4rem 4%;
+            border-top: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+        }
         .container { max-width: 1050px; margin: 0 auto; }
 
-        .section-header { text-align: center; margin-bottom: 1.4rem; }
+        .section-header { text-align: center; margin-bottom: 1.6rem; }
         .section-header .kicker {
             display: inline-block;
             background: var(--green-deep);
@@ -395,47 +496,326 @@
             font-weight: 700;
             letter-spacing: 1.2px;
             text-transform: uppercase;
-            padding: 0.22rem 0.85rem;
+            padding: 0.24rem 0.9rem;
             border-radius: 50px;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.4rem;
         }
         .section-header h2 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.25rem, 4vw, 2rem);
+            font-size: clamp(1.3rem, 4vw, 2.1rem);
             color: var(--green-deep);
             line-height: 1.25;
         }
+        .section-dark-deco .section-header h2 { color: var(--gold); }
         .section-header p {
             color: var(--text-muted);
-            font-size: clamp(0.76rem, 2.3vw, 0.9rem);
-            max-width: 520px;
-            margin: 0.3rem auto 0;
+            font-size: clamp(0.78rem, 2.3vw, 0.92rem);
+            max-width: 560px;
+            margin: 0.35rem auto 0;
+        }
+        .section-dark-deco .section-header p { color: #d5e6dc; }
+
+        /* ================= BERANDA: SPOTLIGHT PRODUK ================= */
+        .spotlight-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        .spotlight-card {
+            background: var(--white);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid #e4dac0;
+            box-shadow: 0 10px 26px rgba(11, 61, 36, 0.09);
+            transition: transform 0.3s var(--ease-smooth);
+            cursor: pointer;
+        }
+        .spotlight-card:hover { transform: translateY(-4px); border-color: var(--green-mid); }
+        .spotlight-img-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #0b3d24;
+            position: relative;
+        }
+        .spotlight-img-wrap img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform 0.45s ease;
+        }
+        .spotlight-card:hover .spotlight-img-wrap img { transform: scale(1.05); }
+        .spotlight-badge {
+            position: absolute;
+            top: 10px; left: 10px;
+            background: rgba(11, 61, 36, 0.92);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 0.2rem 0.65rem;
+            border-radius: 50px;
+        }
+        .spotlight-body { padding: 0.95rem 1rem; }
+        .spotlight-body h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green-deep);
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+        }
+        .spotlight-body p { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+        .spotlight-price-row {
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px dashed #ddd3b8; padding-top: 0.55rem;
+        }
+        .spotlight-price-row span.price {
+            font-weight: 700; color: var(--red-ribbon); font-size: 0.92rem;
+        }
+        .spotlight-price-row span.cta-mini {
+            font-size: 0.74rem; font-weight: 700; color: var(--green-deep);
         }
 
-        /* ================= MENU GRID ================= */
+        /* ================= BERANDA: 4 KARTU MENU MEWAH ================= */
         .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
         .menu-card {
             background: var(--white);
-            border-radius: 16px;
-            padding: 1.2rem 0.9rem;
+            border-radius: 18px;
+            padding: 1.25rem 0.95rem;
             text-align: center;
             border: 1.5px solid #e6dec8;
-            box-shadow: 0 8px 20px rgba(11,61,36,0.06);
-            transition: transform 0.3s var(--ease-smooth);
+            box-shadow: 0 8px 22px rgba(11,61,36,0.07);
+            transition: transform 0.3s var(--ease-smooth), border-color 0.25s, box-shadow 0.3s;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             cursor: pointer;
+            position: relative;
+            overflow: hidden;
         }
-        .menu-card:hover { transform: translateY(-5px); border-color: var(--green-mid); }
+        .menu-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--green-mid), var(--gold));
+        }
+        .menu-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--green-mid);
+            box-shadow: 0 16px 30px rgba(11,61,36,0.14);
+        }
         .menu-card-icon {
-            width: 44px; height: 44px; margin: 0 auto 0.65rem; border-radius: 12px;
-            background: #e6f4ea; color: var(--green-deep);
-            display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+            width: 48px; height: 48px; margin: 0 auto 0.7rem; border-radius: 14px;
+            background: linear-gradient(135deg, #e6f4ea, #d2ebd9);
+            color: var(--green-deep);
+            display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+            box-shadow: inset 0 0 0 1px rgba(20,92,56,0.15);
         }
-        .menu-card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--green-deep); margin-bottom: 0.3rem; }
-        .menu-card p { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.7rem; }
-        .menu-card span.link-text { color: var(--red-ribbon); font-weight: 700; font-size: 0.76rem; }
+        .menu-card h3 { font-family: 'Playfair Display', serif; font-size: 1.02rem; color: var(--green-deep); margin-bottom: 0.3rem; }
+        .menu-card p { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem; line-height: 1.42; }
+        .menu-card span.link-text {
+            color: var(--red-ribbon); font-weight: 700; font-size: 0.76rem;
+            display: inline-block; padding: 0.25rem 0.7rem; background: #fdf0f0; border-radius: 50px;
+        }
+
+        /* ================= BERANDA: 3 KEUNGGULAN ================= */
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .why-card {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(243, 198, 99, 0.35);
+            border-radius: 16px;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            transition: transform 0.25s ease, background 0.25s;
+        }
+        .why-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.12); }
+        .why-icon {
+            width: 46px; height: 46px; margin: 0 auto 0.65rem; border-radius: 50%;
+            background: rgba(243, 198, 99, 0.18); color: var(--gold);
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+            border: 1px solid var(--gold);
+        }
+        .why-card h3 { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 1rem; margin-bottom: 0.3rem; }
+        .why-card p { font-size: 0.78rem; color: #d5e6dc; line-height: 1.45; }
+
+        /* ================= BANNER CTA BAWAH ================= */
+        .cta-banner {
+            background: linear-gradient(135deg, #9e1414 0%, #c91818 55%, #7d0d0d 100%);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 1.5rem 1.2rem;
+            text-align: center;
+            color: var(--white);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+        }
+        .cta-banner h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.15rem, 3.5vw, 1.6rem);
+            color: var(--gold-light);
+            margin-bottom: 0.35rem;
+        }
+        .cta-banner p { font-size: 0.82rem; color: #ffe8e8; margin-bottom: 1rem; }
+        .cta-banner-btns { display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap; }
+
+        /* ================= HALAMAN MANFAAT: DETAIL & MENARIK ================= */
+        .benefit-grid-6 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+            margin-bottom: 2rem;
+        }
+        .benefit-detail-card {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 1.3rem 1.15rem;
+            box-shadow: 0 8px 22px rgba(11, 61, 36, 0.07);
+            border: 1px solid #e6dec8;
+            border-top: 4px solid var(--green-mid);
+            position: relative;
+            transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s;
+        }
+        .benefit-detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 28px rgba(11, 61, 36, 0.13);
+        }
+        .benefit-num {
+            position: absolute;
+            top: 12px; right: 14px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: rgba(20, 92, 56, 0.14);
+        }
+        .benefit-icon-box {
+            width: 46px; height: 46px; border-radius: 12px;
+            background: #e6f4ea; color: var(--green-deep);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; margin-bottom: 0.75rem;
+        }
+        .benefit-detail-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--green-deep);
+            margin-bottom: 0.45rem;
+        }
+        .benefit-detail-card p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.58;
+        }
+        .benefit-tag {
+            display: inline-block;
+            margin-top: 0.65rem;
+            background: #f4efe0;
+            color: var(--green-deep);
+            font-size: 0.69rem;
+            font-weight: 600;
+            padding: 0.2rem 0.65rem;
+            border-radius: 50px;
+        }
+
+        /* ================= BAHAN ALAMI DETAIL (4 KARTU BESAR) ================= */
+        .ingredients-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+            margin-top: 1.4rem;
+        }
+        .ingredient-card {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(243, 198, 99, 0.4);
+            border-radius: 18px;
+            padding: 1.25rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: transform 0.25s ease, background 0.25s;
+        }
+        .ingredient-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.12);
+        }
+        .ingredient-badge {
+            width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+            background: linear-gradient(135deg, rgba(243,198,99,0.25), rgba(243,198,99,0.08));
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.35rem;
+        }
+        .ingredient-info h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-light);
+            font-size: 1.02rem;
+            margin-bottom: 0.3rem;
+        }
+        .ingredient-info p {
+            font-size: 0.8rem;
+            color: #d5e6dc;
+            line-height: 1.5;
+        }
+
+        /* ================= TABEL PERBANDINGAN COLD PROCESS ================= */
+        .compare-box {
+            background: var(--white);
+            border-radius: 18px;
+            padding: 1.3rem;
+            border: 1.5px solid #e4dac0;
+            box-shadow: 0 10px 24px rgba(11, 61, 36, 0.07);
+            margin-top: 1.6rem;
+            overflow-x: auto;
+        }
+        .compare-box h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--green-deep);
+            font-size: 1.15rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            min-width: 480px;
+        }
+        .compare-table th, .compare-table td {
+            padding: 0.7rem 0.85rem;
+            border-bottom: 1px solid #ece4cf;
+            text-align: left;
+        }
+        .compare-table th {
+            background: var(--green-deep);
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+        .compare-table tr:nth-child(even) td { background: #faf6ea; }
+        .compare-table td.good { color: var(--green-mid); font-weight: 700; }
+        .compare-table td.bad { color: #888; }
+
+        /* ================= 3 LANGKAH PEMAKAIAN ================= */
+        .steps-use-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.3rem;
+        }
+        .use-step {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.15rem;
+            text-align: center;
+            border: 1px solid #e6dec8;
+        }
+        .use-step-num {
+            width: 34px; height: 34px;
+            margin: 0 auto 0.55rem;
+            border-radius: 50%;
+            background: var(--green-deep);
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .use-step h4 { color: var(--green-deep); font-size: 0.92rem; margin-bottom: 0.25rem; }
+        .use-step p { font-size: 0.76rem; color: var(--text-muted); }
 
         /* ================= SHOWCASE BENTUK SABUN (BANNER 16:9) ================= */
         .shape-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
@@ -457,7 +837,6 @@
         .tag-reguler { background: #e3f2e8; color: var(--green-deep); }
         .tag-big { background: #fde8e8; color: var(--red-bright); }
 
-        /* KOTAK GAMBAR 16:9 */
         .soap-stage {
             width: 100%;
             aspect-ratio: 16 / 9;
@@ -466,20 +845,12 @@
             border: 2px solid var(--gold);
             overflow: hidden;
             background: #0b3d24;
-            position: relative;
         }
-
         .soap-stage img.banner-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+            width: 100%; height: 100%; object-fit: cover; display: block;
             transition: transform 0.45s var(--ease-smooth);
         }
-
-        .shape-card:hover .soap-stage img.banner-img {
-            transform: scale(1.04);
-        }
+        .shape-card:hover .soap-stage img.banner-img { transform: scale(1.04); }
 
         .shape-card h3 {
             font-family: 'Playfair Display', serif;
@@ -499,34 +870,6 @@
         }
         .shape-specs li { margin-bottom: 0.28rem; display: flex; gap: 6px; }
         .shape-specs li:last-child { margin-bottom: 0; }
-
-        /* ================= MANFAAT & BAHAN ================= */
-        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-        .manfaat-card {
-            background: var(--white); padding: 1.1rem 0.9rem; border-radius: 14px;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.05); border-top: 3px solid var(--green-mid);
-        }
-        .manfaat-icon {
-            width: 40px; height: 40px; border-radius: 10px; background: #e6f4ea; color: var(--green-deep);
-            display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 0.65rem;
-        }
-        .manfaat-card h3 { font-size: 0.9rem; color: var(--green-deep); margin-bottom: 0.25rem; }
-        .manfaat-card p { font-size: 0.76rem; color: var(--text-muted); }
-
-        .bahan-strip {
-            margin-top: 1.6rem;
-            background: linear-gradient(135deg, var(--green-deep) 0%, #125233 100%);
-            border-radius: 16px; padding: 1.3rem 1rem; color: var(--white); border: 1.5px solid var(--gold);
-        }
-        .bahan-strip h3 { text-align: center; font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.1rem; margin-bottom: 1rem; }
-        .bahan-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; }
-        .bahan-pill {
-            background: rgba(255,255,255,0.08); border: 1px solid rgba(243,198,99,0.35);
-            padding: 0.75rem 0.5rem; border-radius: 12px; text-align: center;
-        }
-        .bahan-pill i { font-size: 1.2rem; color: var(--gold); margin-bottom: 0.25rem; }
-        .bahan-pill h4 { font-size: 0.82rem; margin-bottom: 0.15rem; }
-        .bahan-pill p { font-size: 0.7rem; color: #d5e6dc; }
 
         /* ================= KATALOG HARGA ================= */
         .price-cards-wrap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
@@ -640,23 +983,38 @@
             z-index: 999; border: 2px solid var(--white); cursor: pointer;
         }
 
+        /* ================= RESPONSIVE HP ================= */
         @media (max-width: 820px) {
             .nav-links, .btn-nav-wa { display: none; }
             .hamburger { display: flex; }
+            .benefit-grid-6 { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 640px) {
             .hero { padding: 1.5rem 4% 1.7rem; }
-            .hero-logo-badge { width: 92px; height: 92px; }
+            .hero-logo-badge { width: 88px; height: 88px; }
             .logo-icon { width: 36px; height: 36px; }
+
             .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-            .menu-card { padding: 0.9rem 0.65rem; border-radius: 14px; }
+            .menu-card { padding: 0.95rem 0.7rem; border-radius: 14px; }
             .menu-card-icon { width: 38px; height: 38px; font-size: 1rem; margin-bottom: 0.45rem; }
             .menu-card h3 { font-size: 0.88rem; }
             .menu-card p { font-size: 0.7rem; margin-bottom: 0.5rem; }
+
+            .spotlight-grid { grid-template-columns: 1fr; gap: 0.9rem; }
+            .why-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+
+            .benefit-grid-6 { grid-template-columns: 1fr; gap: 0.85rem; }
+            .benefit-detail-card { padding: 1rem 0.9rem; }
+            .benefit-detail-card p { font-size: 0.78rem; }
+
+            .ingredients-detail-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+            .ingredient-card { padding: 0.95rem; gap: 0.75rem; }
+            .ingredient-badge { width: 42px; height: 42px; font-size: 1.1rem; }
+
+            .steps-use-grid { grid-template-columns: 1fr; gap: 0.65rem; }
+
             .shape-grid, .price-cards-wrap { grid-template-columns: 1fr; gap: 1rem; }
-            .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
-            .bahan-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
             .variant-radio-grid, .qty-row { grid-template-columns: 1fr; gap: 0.55rem; }
             .order-wrapper { padding: 1rem 0.75rem; }
         }
@@ -738,9 +1096,18 @@
     </div>
 
     <main>
-        <!-- ================= HALAMAN 1: BERANDA ================= -->
+        <!-- =========================================================
+             HALAMAN 1: BERANDA (DESAIN BARU LEBIH MENARIK)
+        ========================================================== -->
         <section id="page-beranda" class="page-view active">
             <header class="hero">
+                <div class="sparkles">
+                    <span class="sparkle"></span>
+                    <span class="sparkle"></span>
+                    <span class="sparkle"></span>
+                    <span class="sparkle"></span>
+                </div>
+
                 <div class="newyear-ribbon-wrap reveal visible">
                     <div class="ribbon-top">PROMO TAHUN BARU</div><br>
                     <div class="ribbon-sub">SPESIAL AWAL TAHUN</div>
@@ -776,25 +1143,82 @@
                 <h1>ECO ENZYME NONI</h1>
                 <div class="subtitle">Sabun Alami • Cold Process Soap Bar</div>
                 <p class="desc">
-                    Awali tahun baru dengan kulit lebih terawat secara alami! Perpaduan Ecoenzyme, Mengkudu, Daun Kelor & Coconut Oil yang lembut, melembapkan, dan bebas bahan kimia berbahaya.
+                    Awali tahun baru dengan kulit lebih terawat secara alami! Perpaduan Ecoenzyme, Buah Mengkudu, Daun Kelor & Coconut Oil yang lembut, melembapkan, dan bebas bahan kimia berbahaya.
                 </p>
+
+                <div class="hero-trust-row">
+                    <span class="trust-pill"><i class="fa-solid fa-leaf"></i> 100% Bahan Alami</span>
+                    <span class="trust-pill"><i class="fa-solid fa-flask"></i> Cold-Process</span>
+                    <span class="trust-pill"><i class="fa-solid fa-shield-heart"></i> Aman Keluarga</span>
+                </div>
 
                 <div class="hero-cta-group">
                     <button onclick="bukaHalaman('harga')" class="btn-gold">
                         <i class="fa-solid fa-fire"></i> Lihat Harga Promo
                     </button>
                     <button onclick="bukaHalaman('pesan')" class="btn-red-outline">
-                        <i class="fa-brands fa-whatsapp"></i> Halaman Pesan
+                        <i class="fa-brands fa-whatsapp"></i> Pesan Sekarang
                     </button>
                 </div>
             </header>
 
+            <!-- STRIP PROMO -->
+            <div class="promo-strip">
+                <i class="fa-solid fa-bolt"></i>
+                PROMO AWAL TAHUN: Reguler mulai <strong>Rp 8.000/pcs</strong> (beli &gt;10 pcs) • Big Size <strong>Rp 13.500/pcs</strong> (Hemat Rp 1.500)
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <!-- SPOTLIGHT PRODUK (BANNER 16:9) -->
             <div class="section-light">
                 <div class="container">
                     <div class="section-header reveal">
-                        <span class="kicker">Navigasi Menu</span>
-                        <h2>Pilih Halaman yang Ingin Dibuka</h2>
-                        <p>Setiap menu tampil sendiri agar ringkas dan mudah dipahami di HP.</p>
+                        <span class="kicker">Produk Unggulan</span>
+                        <h2>Pilih Bentuk Sabun Sesuai Kebutuhan</h2>
+                        <p>Dua varian dengan bentuk khas masing-masing, dibuat alami lewat metode cold-process.</p>
+                    </div>
+
+                    <div class="spotlight-grid">
+                        <div class="spotlight-card reveal delay-1" onclick="bukaHalaman('bentuk')">
+                            <div class="spotlight-img-wrap">
+                                <span class="spotlight-badge">Varian Reguler</span>
+                                <img src="banner1.png" alt="Sabun Noni Reguler">
+                            </div>
+                            <div class="spotlight-body">
+                                <h3>Eco Enzyme Noni — Reguler</h3>
+                                <p>Bentuk bulat klasik dengan bintik serat alami. Pas untuk pemakaian pribadi sehari-hari.</p>
+                                <div class="spotlight-price-row">
+                                    <span class="price">Rp 9.500 / pcs</span>
+                                    <span class="cta-mini">Lihat Detail →</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="spotlight-card reveal delay-2" onclick="bukaHalaman('bentuk')">
+                            <div class="spotlight-img-wrap">
+                                <span class="spotlight-badge" style="background:#9e1414; color:#fff3d1;">Best Seller • Big Size</span>
+                                <img src="banner2.png" alt="Sabun Noni Big Size">
+                            </div>
+                            <div class="spotlight-body">
+                                <h3>Eco Enzyme Noni — Big Size</h3>
+                                <p>Ukuran lebih besar & tebal dengan ukiran timbul 3 buah Noni & daun. Lebih awet untuk keluarga.</p>
+                                <div class="spotlight-price-row">
+                                    <span class="price">Rp 13.500 / pcs</span>
+                                    <span class="cta-mini">Lihat Detail →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NAVIGASI MENU UTAMA -->
+            <div class="section-cream">
+                <div class="container">
+                    <div class="section-header reveal">
+                        <span class="kicker">Jelajahi Halaman</span>
+                        <h2>Pilih Menu yang Ingin Dibuka</h2>
+                        <p>Setiap menu tampil sendiri agar ringkas, fokus, dan mudah dipahami di HP.</p>
                     </div>
 
                     <div class="menu-grid">
@@ -802,7 +1226,7 @@
                             <div>
                                 <div class="menu-card-icon"><i class="fa-solid fa-shapes"></i></div>
                                 <h3>Bentuk Sabun</h3>
-                                <p>Reguler bulat klasik vs Big Size ukiran 3 buah Noni.</p>
+                                <p>Perbedaan fisik Reguler bulat klasik vs Big Size ukiran 3 buah Noni.</p>
                             </div>
                             <span class="link-text">Buka →</span>
                         </div>
@@ -810,8 +1234,8 @@
                         <div onclick="bukaHalaman('manfaat')" class="menu-card reveal delay-2">
                             <div>
                                 <div class="menu-card-icon"><i class="fa-solid fa-spa"></i></div>
-                                <h3>Manfaat</h3>
-                                <p>4 khasiat kulit & 4 bahan alami pilihan.</p>
+                                <h3>Manfaat & Bahan</h3>
+                                <p>6 khasiat lengkap kulit & 4 bahan alami pilihan untuk perawatan lembut.</p>
                             </div>
                             <span class="link-text">Buka →</span>
                         </div>
@@ -820,7 +1244,7 @@
                             <div>
                                 <div class="menu-card-icon"><i class="fa-solid fa-tags"></i></div>
                                 <h3>Harga Promo</h3>
-                                <p>Mulai Rp 8.000/pcs & Big Size Rp 13.500/pcs.</p>
+                                <p>Daftar harga promo Tahun Baru Reguler & Big Size serta harga reseller.</p>
                             </div>
                             <span class="link-text">Buka →</span>
                         </div>
@@ -829,16 +1253,65 @@
                             <div>
                                 <div class="menu-card-icon"><i class="fa-brands fa-whatsapp"></i></div>
                                 <h3>Halaman Pesan</h3>
-                                <p>Formulir cepat langsung ke WhatsApp.</p>
+                                <p>Formulir pemesanan cepat yang langsung terhubung ke WhatsApp.</p>
                             </div>
                             <span class="link-text">Buka →</span>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- 3 KEUNGGULAN -->
+            <div class="section-dark-deco">
+                <div class="container">
+                    <div class="section-header reveal">
+                        <span class="kicker" style="background:var(--gold); color:var(--green-deep);">Kenapa Sabun Noni?</span>
+                        <h2>Perawatan Alami untuk Kulit Sehat</h2>
+                        <p>Tidak hanya wangi dan bersih, tetapi menutrisi kulit dari dalam.</p>
+                    </div>
+
+                    <div class="why-grid">
+                        <div class="why-card reveal delay-1">
+                            <div class="why-icon"><i class="fa-solid fa-mortar-pestle"></i></div>
+                            <h3>Metode Cold-Process</h3>
+                            <p>Dibuat tanpa pemanasan tinggi sehingga kandungan alami ecoenzyme, mengkudu, kelor, dan minyak kelapa tetap terjaga.</p>
+                        </div>
+                        <div class="why-card reveal delay-2">
+                            <div class="why-icon"><i class="fa-solid fa-droplet"></i></div>
+                            <h3>Lembut di Kulit</h3>
+                            <p>Busa halus dan mudah dibilas, meninggalkan kulit terasa bersih, kenyal, dan terhidrasi sepanjang hari.</p>
+                        </div>
+                        <div class="why-card reveal delay-3">
+                            <div class="why-icon"><i class="fa-solid fa-heart"></i></div>
+                            <h3>Bebas Bahan Kimia Keras</h3>
+                            <p>Tanpa pewarna sintetis atau deterjen keras yang berisiko membuat kulit kering dan iritasi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA BAWAH BERANDA -->
+            <div class="section-light">
+                <div class="container">
+                    <div class="cta-banner reveal">
+                        <h3>🔥 Stok Promo Awal Tahun Terbatas!</h3>
+                        <p>Dapatkan harga spesial mulai Rp 8.000/pcs atau Big Size Rp 13.500/pcs sebelum promo berakhir.</p>
+                        <div class="cta-banner-btns">
+                            <button onclick="bukaHalaman('harga')" class="btn-gold">
+                                <i class="fa-solid fa-tags"></i> Cek Daftar Harga
+                            </button>
+                            <button onclick="bukaHalaman('pesan')" class="btn-red-outline">
+                                <i class="fa-brands fa-whatsapp"></i> Pesan via WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
-        <!-- ================= HALAMAN 2: BENTUK SABUN (PAKAI BANNER1.PNG & BANNER2.PNG 16:9) ================= -->
+        <!-- =========================================================
+             HALAMAN 2: BENTUK SABUN (BANNER1.PNG & BANNER2.PNG 16:9)
+        ========================================================== -->
         <section id="page-bentuk" class="page-view">
             <div class="section-light">
                 <div class="container">
@@ -899,69 +1372,204 @@
             </div>
         </section>
 
-        <!-- ================= HALAMAN 3: MANFAAT & BAHAN ================= -->
+        <!-- =========================================================
+             HALAMAN 3: MANFAAT & BAHAN (DETAIL, LENGKAP & MENARIK)
+        ========================================================== -->
         <section id="page-manfaat" class="page-view">
+            <!-- Bagian 1: 6 Manfaat Utama -->
             <div class="section-cream">
                 <div class="container">
                     <div class="section-header reveal">
-                        <span class="kicker">Manfaat & Bahan</span>
-                        <h2>Khasiat Eco Enzyme Noni</h2>
-                        <p>Cold-process alami untuk menjaga kandungan tetap aktif dan lembut di kulit.</p>
+                        <span class="kicker">Khasiat Lengkap</span>
+                        <h2>6 Manfaat Utama Eco Enzyme Noni</h2>
+                        <p>Dibuat melalui proses cold-process agar kandungan aktif bahan alami bekerja maksimal dan lembut di kulit.</p>
                     </div>
 
-                    <div class="grid-4">
-                        <div class="manfaat-card reveal delay-1">
-                            <div class="manfaat-icon"><i class="fa-solid fa-droplet"></i></div>
-                            <h3>Lembut & Melembapkan</h3>
-                            <p>Minyak kelapa menjaga kelembapan tanpa kulit terasa kering.</p>
+                    <div class="benefit-grid-6">
+                        <!-- 1 -->
+                        <div class="benefit-detail-card reveal delay-1">
+                            <span class="benefit-num">01</span>
+                            <div class="benefit-icon-box"><i class="fa-solid fa-droplet"></i></div>
+                            <h3>Melembapkan Mendalam</h3>
+                            <p>Coconut oil alami kaya asam lemak yang membantu mengunci kelembapan kulit setelah mandi. Kulit terasa kenyal, lembut, dan tidak tertarik atau kering meski digunakan setiap hari.</p>
+                            <span class="benefit-tag">Hidrasi Alami</span>
                         </div>
-                        <div class="manfaat-card reveal delay-2">
-                            <div class="manfaat-icon"><i class="fa-solid fa-spa"></i></div>
-                            <h3>Merawat Kulit Alami</h3>
-                            <p>Buah mengkudu & daun kelor menutrisi kulit tampak sehat.</p>
+
+                        <!-- 2 -->
+                        <div class="benefit-detail-card reveal delay-2">
+                            <span class="benefit-num">02</span>
+                            <div class="benefit-icon-box"><i class="fa-solid fa-spa"></i></div>
+                            <h3>Menghaluskan & Menutrisi</h3>
+                            <p>Ekstrak buah mengkudu (noni) dan daun kelor mengandung nutrisi serta antioksidan alami yang membantu merawat tekstur kulit agar tampak lebih halus, segar, dan sehat bercahaya.</p>
+                            <span class="benefit-tag">Nutrisi Noni & Kelor</span>
                         </div>
-                        <div class="manfaat-card reveal delay-3">
-                            <div class="manfaat-icon"><i class="fa-solid fa-flask-vial"></i></div>
-                            <h3>Eco Enzyme Fermentasi</h3>
-                            <p>Membersihkan kulit lembut dari kotoran & minyak berlebih.</p>
+
+                        <!-- 3 -->
+                        <div class="benefit-detail-card reveal delay-3">
+                            <span class="benefit-num">03</span>
+                            <div class="benefit-icon-box"><i class="fa-solid fa-flask-vial"></i></div>
+                            <h3>Membersihkan Lembut</h3>
+                            <p>Ecoenzyme hasil fermentasi membantu membersihkan kotoran, keringat, dan minyak berlebih secara lembut tanpa menggesek skin barrier atau menghilangkan minyak alami pelindung kulit.</p>
+                            <span class="benefit-tag">Pembersihan Lembut</span>
                         </div>
-                        <div class="manfaat-card reveal delay-4">
-                            <div class="manfaat-icon"><i class="fa-solid fa-shield-heart"></i></div>
-                            <h3>100% Aman Keluarga</h3>
-                            <p>Tanpa bahan kimia berbahaya untuk pemakaian harian.</p>
+
+                        <!-- 4 -->
+                        <div class="benefit-detail-card reveal delay-4">
+                            <span class="benefit-num">04</span>
+                            <div class="benefit-icon-box"><i class="fa-solid fa-feather-pointed"></i></div>
+                            <h3>Menenangkan Kulit</h3>
+                            <p>Formulasi 100% bahan alami tanpa bahan kimia keras membantu mengurangi rasa tidak nyaman pada kulit sensitif, sehingga lebih nyaman dipakai untuk mandi harian.</p>
+                            <span class="benefit-tag">Ramah Kulit Sensitif</span>
+                        </div>
+
+                        <!-- 5 -->
+                        <div class="benefit-detail-card reveal delay-5">
+                            <span class="benefit-num">05</span>
+                            <div class="benefit-icon-box"><i class="fa-solid fa-shield-heart"></i></div>
+                            <h3>Aman untuk Keluarga</h3>
+                            <p>Bebas pewarna sintetis dan deterjen keras. Cocok dijadikan stok perawatan harian seluruh anggota keluarga di rumah maupun ide kado sehat untuk orang terdekat.</p>
+                            <span class="benefit-tag">Aman Harian</span>
+                        </div>
+
+                        <!-- 6 -->
+                        <div class="benefit-detail-card reveal delay-6">
+                            <span class="benefit-num">06</span>
+                            <div class="benefit-icon-box"><i class="fa-solid fa-seedling"></i></div>
+                            <h3>Lebih Awet & Ramah Lingkungan</h3>
+                            <p>Sabun batang cold-process Big Size lebih tahan lama dibanding sabun cair. Kemasan kertas kraft & bahan biodegradable membuatnya lebih ramah lingkungan.</p>
+                            <span class="benefit-tag">Eco Friendly</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian 2: 4 Bahan Alami Detail -->
+            <div class="section-dark-deco">
+                <div class="container">
+                    <div class="section-header reveal">
+                        <span class="kicker" style="background:var(--gold); color:var(--green-deep);">Formulasi Alami</span>
+                        <h2>4 Perpaduan Bahan Utama Pilihan</h2>
+                        <p>Setiap bahan dipilih dengan manfaat spesifik untuk membersihkan sekaligus merawat kulit.</p>
+                    </div>
+
+                    <div class="ingredients-detail-grid">
+                        <div class="ingredient-card reveal delay-1">
+                            <div class="ingredient-badge"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                            <div class="ingredient-info">
+                                <h4>1. Eco Enzyme Fermentasi</h4>
+                                <p>Hasil fermentasi alami organik yang kaya enzim aktif. Membantu mengangkat kotoran dan minyak berlebih di permukaan kulit secara lembut serta menjaga kesegaran kulit setelah mandi.</p>
+                            </div>
+                        </div>
+
+                        <div class="ingredient-card reveal delay-2">
+                            <div class="ingredient-badge"><i class="fa-solid fa-lemon"></i></div>
+                            <div class="ingredient-info">
+                                <h4>2. Buah Mengkudu (Noni)</h4>
+                                <p>Buah legendaris yang kaya senyawa bermanfaat dan antioksidan untuk membantu merawat kesehatan kulit, menutrisi, serta menjaga penampilan kulit tampak lebih halus dan segar.</p>
+                            </div>
+                        </div>
+
+                        <div class="ingredient-card reveal delay-3">
+                            <div class="ingredient-badge"><i class="fa-solid fa-leaf"></i></div>
+                            <div class="ingredient-info">
+                                <h4>3. Daun Kelor (Moringa)</h4>
+                                <p>Mengandung antioksidan, vitamin, dan mineral alami yang membantu melindungi kulit dari radikal bebas serta mendukung kulit tetap tampak sehat dan bercahaya.</p>
+                            </div>
+                        </div>
+
+                        <div class="ingredient-card reveal delay-4">
+                            <div class="ingredient-badge"><i class="fa-solid fa-seedling"></i></div>
+                            <div class="ingredient-info">
+                                <h4>4. Coconut Oil (Minyak Kelapa)</h4>
+                                <p>Memberikan busa lembut alami sekaligus melembapkan intensif. Melapisi kulit dengan kelembapan alami agar tidak kering atau pecah-pecah setelah pemakaian rutin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian 3: Tabel Perbandingan & Cara Pakai -->
+            <div class="section-light">
+                <div class="container">
+                    <div class="compare-box reveal">
+                        <h3>Kenapa Memilih Sabun Cold-Process Alami?</h3>
+                        <table class="compare-table">
+                            <thead>
+                                <tr>
+                                    <th>Aspek</th>
+                                    <th>Eco Enzyme Noni (Cold-Process)</th>
+                                    <th>Sabun Pabrik / Detergen Biasa</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Bahan Utama</td>
+                                    <td class="good">Ecoenzyme, Mengkudu, Kelor & Coconut Oil</td>
+                                    <td class="bad">Deterjen keras & bahan kimia sintetis</td>
+                                </tr>
+                                <tr>
+                                    <td>Kelembapan Kulit</td>
+                                    <td class="good">Melembapkan, tidak membuat kering</td>
+                                    <td class="bad">Sering membuat kulit kering/kusam</td>
+                                </tr>
+                                <tr>
+                                    <td>Kandungan Glycerin</td>
+                                    <td class="good">Terjaga alami (tidak diekstrak keluar)</td>
+                                    <td class="bad">Glycerin biasanya diambil untuk industri</td>
+                                </tr>
+                                <tr>
+                                    <td>Kemasan & Lingkungan</td>
+                                    <td class="good">Kertas kraft ramah lingkungan & awet</td>
+                                    <td class="bad">Plastik sekali pakai</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 3 Langkah Pemakaian -->
+                    <div class="section-header reveal" style="margin-top: 2rem; margin-bottom: 0.5rem;">
+                        <span class="kicker">Tips Pemakaian</span>
+                        <h2>Cara Pakai Agar Hasil Maksimal</h2>
+                    </div>
+
+                    <div class="steps-use-grid">
+                        <div class="use-step reveal delay-1">
+                            <div class="use-step-num">1</div>
+                            <h4>Basahi & Busakan</h4>
+                            <p>Basahi sabun dengan air, gosok lembut di telapak tangan hingga muncul busa halus alami.</p>
+                        </div>
+                        <div class="use-step reveal delay-2">
+                            <div class="use-step-num">2</div>
+                            <h4>Pijat Lembut ke Kulit</h4>
+                            <p>Usapkan ke seluruh tubuh secara merata, diamkan sebentar agar nutrisi alami meresap.</p>
+                        </div>
+                        <div class="use-step reveal delay-3">
+                            <div class="use-step-num">3</div>
+                            <h4>Bilas & Simpan Kering</h4>
+                            <p>Bilas dengan air bersih. Simpan sabun di tempat kering berlubang agar lebih awet.</p>
                         </div>
                     </div>
 
-                    <div class="bahan-strip reveal delay-2">
-                        <h3>🌿 4 Perpaduan Bahan Alami</h3>
-                        <div class="bahan-grid">
-                            <div class="bahan-pill">
-                                <i class="fa-solid fa-prescription-bottle-medical"></i>
-                                <h4>Eco Enzyme</h4>
-                                <p>Fermentasi alami kulit bersih & segar</p>
-                            </div>
-                            <div class="bahan-pill">
-                                <i class="fa-solid fa-lemon"></i>
-                                <h4>Buah Mengkudu</h4>
-                                <p>Nutrisi alami kulit sehat terawat</p>
-                            </div>
-                            <div class="bahan-pill">
-                                <i class="fa-solid fa-leaf"></i>
-                                <h4>Daun Kelor</h4>
-                                <p>Antioksidan alami kulit halus</p>
-                            </div>
-                            <div class="bahan-pill">
-                                <i class="fa-solid fa-seedling"></i>
-                                <h4>Coconut Oil</h4>
-                                <p>Melembapkan sepanjang hari</p>
-                            </div>
+                    <!-- CTA bawah halaman manfaat -->
+                    <div class="cta-banner reveal" style="margin-top: 1.8rem;">
+                        <h3>Ingin Kulit Lebih Lembut & Terawat Alami?</h3>
+                        <p>Pesan varian Reguler atau Big Size sekarang dengan harga Promo Tahun Baru.</p>
+                        <div class="cta-banner-btns">
+                            <button onclick="bukaHalaman('harga')" class="btn-gold">
+                                <i class="fa-solid fa-tags"></i> Lihat Harga Promo
+                            </button>
+                            <button onclick="bukaHalaman('pesan')" class="btn-red-outline">
+                                <i class="fa-brands fa-whatsapp"></i> Pesan Sekarang
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ================= HALAMAN 4: DAFTAR HARGA PROMO ================= -->
+        <!-- =========================================================
+             HALAMAN 4: DAFTAR HARGA PROMO
+        ========================================================== -->
         <section id="page-harga" class="page-view">
             <div class="section-light">
                 <div class="container">
@@ -1026,7 +1634,9 @@
             </div>
         </section>
 
-        <!-- ================= HALAMAN 5: PESAN SAJA ================= -->
+        <!-- =========================================================
+             HALAMAN 5: PESAN SAJA
+        ========================================================== -->
         <section id="page-pesan" class="page-view">
             <div class="section-cream">
                 <div class="container">
@@ -1273,7 +1883,7 @@
             if (!activePage) return;
             activePage.querySelectorAll(".reveal").forEach((el, index) => {
                 el.classList.remove("visible");
-                setTimeout(() => el.classList.add("visible"), 60 + index * 55);
+                setTimeout(() => el.classList.add("visible"), 55 + index * 45);
             });
         }
 
