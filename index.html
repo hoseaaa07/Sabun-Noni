@@ -61,13 +61,8 @@
         /* ================= LAMPU HIAS ATAS ================= */
         .fairy-lights {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 26px;
-            z-index: 1100;
-            pointer-events: none;
-            overflow: hidden;
+            top: 0; left: 0; width: 100%; height: 26px;
+            z-index: 1100; pointer-events: none; overflow: hidden;
             background: #04190e;
         }
         .fairy-lights svg { width: 100%; height: 100%; }
@@ -83,176 +78,99 @@
         /* ================= NAVBAR ================= */
         nav {
             position: fixed;
-            top: 26px;
-            width: 100%;
+            top: 26px; width: 100%;
             background: rgba(6, 36, 20, 0.94);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(243, 198, 99, 0.35);
             padding: 0.45rem 4%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            display: flex; justify-content: space-between; align-items: center;
             z-index: 1000;
         }
 
         .logo {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Cinzel', serif;
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--gold);
-            text-decoration: none;
-            cursor: pointer;
+            display: flex; align-items: center; gap: 8px;
+            font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700;
+            color: var(--gold); text-decoration: none; cursor: pointer;
         }
 
         .logo-icon {
-            width: 42px;
-            height: 42px;
-            background: transparent !important;
-            border: none !important;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+            width: 42px; height: 42px;
+            background: transparent !important; border: none !important;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
         .logo-icon img.logo-real-img,
         .logo-icon svg {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
+            width: 100%; height: 100%; object-fit: contain;
             filter: drop-shadow(0 2px 8px rgba(243, 198, 99, 0.55)) brightness(1.12);
         }
 
-        .nav-links {
-            display: flex;
-            gap: 0.9rem;
-            list-style: none;
-        }
-
+        .nav-links { display: flex; gap: 0.9rem; list-style: none; }
         .nav-links a {
-            text-decoration: none;
-            color: #e6f2eb;
-            font-weight: 500;
-            font-size: 0.82rem;
-            padding: 0.28rem 0.65rem;
-            border-radius: 8px;
-            cursor: pointer;
+            text-decoration: none; color: #e6f2eb; font-weight: 500; font-size: 0.82rem;
+            padding: 0.28rem 0.65rem; border-radius: 8px; cursor: pointer;
             transition: all 0.25s ease;
         }
-
         .nav-links a:hover,
         .nav-links a.active {
-            color: var(--gold);
-            background: rgba(243, 198, 99, 0.15);
-            font-weight: 600;
+            color: var(--gold); background: rgba(243, 198, 99, 0.15); font-weight: 600;
         }
 
         .btn-nav-wa {
             background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-            color: var(--bg-dark);
-            padding: 0.42rem 0.95rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-size: 0.78rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
+            color: var(--bg-dark); padding: 0.42rem 0.95rem; border-radius: 50px;
+            text-decoration: none; font-size: 0.78rem; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
         }
 
         .hamburger {
-            display: none;
-            background: rgba(243, 198, 99, 0.15);
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            font-size: 1.05rem;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
+            display: none; background: rgba(243, 198, 99, 0.15);
+            border: 1px solid var(--gold); color: var(--gold);
+            width: 36px; height: 36px; border-radius: 10px; font-size: 1.05rem;
+            align-items: center; justify-content: center; cursor: pointer;
         }
 
         /* MOBILE MENU DRAWER */
         .mobile-menu {
-            position: fixed;
-            top: 72px;
-            left: 0;
-            width: 100%;
-            background: rgba(7, 42, 24, 0.98);
-            backdrop-filter: blur(12px);
-            border-bottom: 2px solid var(--gold);
-            padding: 0 4%;
-            z-index: 999;
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            pointer-events: none;
+            position: fixed; top: 72px; left: 0; width: 100%;
+            background: rgba(7, 42, 24, 0.98); backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--gold); padding: 0 4%;
+            z-index: 999; display: flex; flex-direction: column; gap: 0.3rem;
+            max-height: 0; opacity: 0; overflow: hidden; pointer-events: none;
             transition: max-height 0.4s var(--ease-smooth), opacity 0.3s ease, padding 0.3s ease;
         }
-
         .mobile-menu.open {
-            max-height: 340px;
-            opacity: 1;
-            padding: 0.65rem 4% 1rem;
-            pointer-events: auto;
+            max-height: 340px; opacity: 1; padding: 0.65rem 4% 1rem; pointer-events: auto;
         }
-
         .mobile-menu a {
-            text-decoration: none;
-            color: #e6f2eb;
-            font-size: 0.86rem;
-            font-weight: 500;
-            padding: 0.58rem 0.75rem;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            text-decoration: none; color: #e6f2eb; font-size: 0.86rem; font-weight: 500;
+            padding: 0.58rem 0.75rem; border-radius: 10px;
+            display: flex; align-items: center; gap: 8px;
         }
-
         .mobile-menu a.active,
         .mobile-menu a:hover {
-            background: rgba(243, 198, 99, 0.16);
-            color: var(--gold);
-            font-weight: 600;
+            background: rgba(243, 198, 99, 0.16); color: var(--gold); font-weight: 600;
         }
-
         .mobile-menu a.mobile-wa-link {
             margin-top: 0.25rem;
             background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-            color: var(--bg-dark);
-            font-weight: 700;
-            justify-content: center;
+            color: var(--bg-dark); font-weight: 700; justify-content: center;
         }
 
         /* ================= MAIN & PAGE VIEW ================= */
-        main {
-            margin-top: 72px;
-            flex: 1;
-        }
-
+        main { margin-top: 72px; flex: 1; }
         .page-view { display: none; }
         .page-view.active {
             display: block;
             animation: pageEnter 0.48s var(--ease-smooth) forwards;
         }
-
         @keyframes pageEnter {
             from { opacity: 0; transform: translateY(14px) scale(0.992); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .reveal {
-            opacity: 0;
-            transform: translateY(18px);
+            opacity: 0; transform: translateY(18px);
             transition: opacity 0.55s var(--ease-smooth), transform 0.55s var(--ease-smooth);
         }
         .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -266,12 +184,9 @@
         /* ================= BERANDA: HERO ================= */
         .hero {
             position: relative;
-            background: 
-                radial-gradient(circle at 50% 28%, rgba(246, 211, 101, 0.36) 0%, rgba(25, 112, 68, 0.72) 38%, var(--green-deep) 72%, var(--bg-dark) 100%);
+            background: radial-gradient(circle at 50% 28%, rgba(246, 211, 101, 0.36) 0%, rgba(25, 112, 68, 0.72) 38%, var(--green-deep) 72%, var(--bg-dark) 100%);
             padding: 2.4rem 4% 2.8rem;
-            text-align: center;
-            color: var(--white);
-            overflow: hidden;
+            text-align: center; color: var(--white); overflow: hidden;
             border-bottom: 2.5px solid var(--gold);
         }
 
@@ -293,40 +208,25 @@
         .newyear-ribbon-wrap { display: inline-block; margin-bottom: 0.65rem; position: relative; z-index: 2; }
         .ribbon-top {
             background: linear-gradient(180deg, #e02222 0%, #960e0e 100%);
-            color: var(--gold-light);
-            font-family: 'Cinzel', serif;
-            font-size: clamp(0.95rem, 3.8vw, 1.45rem);
-            font-weight: 800;
-            padding: 0.32rem 1.25rem;
-            border-radius: 7px;
-            border: 2px solid var(--gold);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.45);
-            letter-spacing: 1px;
-            display: inline-block;
-            position: relative;
-            overflow: hidden;
+            color: var(--gold-light); font-family: 'Cinzel', serif;
+            font-size: clamp(0.95rem, 3.8vw, 1.45rem); font-weight: 800;
+            padding: 0.32rem 1.25rem; border-radius: 7px; border: 2px solid var(--gold);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.45); letter-spacing: 1px;
+            display: inline-block; position: relative; overflow: hidden;
         }
         .ribbon-top::after {
-            content: "";
-            position: absolute;
-            top: 0; left: -120%; width: 60%; height: 100%;
+            content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
             background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
             animation: shimmer 3s infinite;
         }
         @keyframes shimmer { 0% { left: -120%; } 60%, 100% { left: 140%; } }
 
         .ribbon-sub {
-            background: var(--green-mid);
-            color: var(--gold-light);
-            font-size: clamp(0.62rem, 2.2vw, 0.82rem);
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            padding: 0.15rem 1rem;
-            border-radius: 0 0 14px 14px;
-            border: 1px solid var(--gold);
-            border-top: none;
-            display: inline-block;
-            margin-top: -2px;
+            background: var(--green-mid); color: var(--gold-light);
+            font-size: clamp(0.62rem, 2.2vw, 0.82rem); font-weight: 600;
+            letter-spacing: 1.5px; padding: 0.15rem 1rem;
+            border-radius: 0 0 14px 14px; border: 1px solid var(--gold);
+            border-top: none; display: inline-block; margin-top: -2px;
         }
 
         .hero-logo-badge {
@@ -348,15 +248,13 @@
         .hero h1 {
             font-family: 'Playfair Display', serif;
             font-size: clamp(1.5rem, 5.5vw, 2.75rem);
-            text-shadow: 0 3px 14px rgba(0,0,0,0.45);
-            line-height: 1.18;
+            text-shadow: 0 3px 14px rgba(0,0,0,0.45); line-height: 1.18;
             position: relative; z-index: 2;
         }
         .hero .subtitle {
             font-family: 'Playfair Display', serif; font-style: italic;
-            font-size: clamp(0.82rem, 2.6vw, 1.12rem);
-            color: var(--gold-light); margin-bottom: 0.75rem;
-            position: relative; z-index: 2;
+            font-size: clamp(0.82rem, 2.6vw, 1.12rem); color: var(--gold-light);
+            margin-bottom: 0.75rem; position: relative; z-index: 2;
         }
         .hero p.desc {
             max-width: 580px; margin: 0 auto 1.2rem;
@@ -369,10 +267,8 @@
             margin-bottom: 1.3rem; position: relative; z-index: 2;
         }
         .trust-pill {
-            background: rgba(6, 36, 20, 0.72);
-            border: 1px solid rgba(243, 198, 99, 0.65);
-            color: var(--gold-light);
-            padding: 0.25rem 0.75rem; border-radius: 50px;
+            background: rgba(6, 36, 20, 0.72); border: 1px solid rgba(243, 198, 99, 0.65);
+            color: var(--gold-light); padding: 0.25rem 0.75rem; border-radius: 50px;
             font-size: 0.72rem; font-weight: 500;
             display: inline-flex; align-items: center; gap: 5px;
         }
@@ -407,11 +303,9 @@
         /* ================= PROMO TICKER STRIP ================= */
         .promo-strip {
             background: linear-gradient(90deg, #8f0f0f 0%, #c91818 50%, #8f0f0f 100%);
-            color: var(--gold-light);
-            border-top: 1.5px solid var(--gold);
-            border-bottom: 1.5px solid var(--gold);
-            padding: 0.55rem 4%; text-align: center;
-            font-size: clamp(0.72rem, 2.2vw, 0.85rem); font-weight: 600;
+            color: var(--gold-light); border-top: 1.5px solid var(--gold);
+            border-bottom: 1.5px solid var(--gold); padding: 0.55rem 4%;
+            text-align: center; font-size: clamp(0.72rem, 2.2vw, 0.85rem); font-weight: 600;
         }
         .promo-strip i { color: var(--gold); margin: 0 5px; }
 
@@ -439,8 +333,7 @@
         }
         .section-dark-deco .section-header h2 { color: var(--gold); }
         .section-header p {
-            color: var(--text-muted);
-            font-size: clamp(0.78rem, 2.3vw, 0.92rem);
+            color: var(--text-muted); font-size: clamp(0.78rem, 2.3vw, 0.92rem);
             max-width: 560px; margin: 0.35rem auto 0;
         }
         .section-dark-deco .section-header p { color: #d5e6dc; }
@@ -448,19 +341,13 @@
         /* ================= BERANDA: BENTUK SABUN (BANNER 16:9) ================= */
         .shape-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
         .shape-card {
-            background: var(--white);
-            border-radius: 18px;
-            padding: 1.1rem;
-            border: 1.5px solid #e5dec9;
-            box-shadow: 0 10px 24px rgba(11, 61, 36, 0.08);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            background: var(--white); border-radius: 18px; padding: 1.1rem;
+            border: 1.5px solid #e5dec9; box-shadow: 0 10px 24px rgba(11, 61, 36, 0.08);
+            display: flex; flex-direction: column; justify-content: space-between;
             transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s;
         }
         .shape-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 14px 30px rgba(11, 61, 36, 0.14);
+            transform: translateY(-4px); box-shadow: 0 14px 30px rgba(11, 61, 36, 0.14);
         }
         .shape-card.big-highlight { border-color: var(--gold-dark); }
 
@@ -473,17 +360,10 @@
         .tag-big { background: #fde8e8; color: var(--red-bright); }
 
         .soap-stage {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border-radius: 14px;
-            margin: 0.7rem 0;
-            border: 2px solid var(--gold);
-            overflow: hidden;
+            width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; margin: 0.7rem 0;
+            border: 2px solid var(--gold); overflow: hidden;
             background: radial-gradient(circle, #f5e7be 0%, #c9ae72 60%, #1b4d31 100%);
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            position: relative; display: flex; align-items: center; justify-content: center;
         }
         .soap-stage img.banner-img {
             width: 100%; height: 100%; object-fit: cover; display: block;
@@ -491,100 +371,36 @@
         }
         .shape-card:hover .soap-stage img.banner-img { transform: scale(1.04); }
 
-        /* Fallback tampilan rapi jika gambar gagal total */
         .soap-fallback {
-            display: none;
-            width: 100%; height: 100%;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            display: none; width: 100%; height: 100%;
+            flex-direction: column; align-items: center; justify-content: center;
             background: radial-gradient(circle at 50% 40%, #f4e6bc 0%, #cbb176 55%, #15492e 100%);
-            color: var(--green-deep);
-            text-align: center;
-            padding: 0.8rem;
+            color: var(--green-deep); text-align: center; padding: 0.8rem;
         }
-        .soap-fallback i {
-            font-size: 2rem;
-            color: var(--green-deep);
-            margin-bottom: 0.3rem;
-        }
-        .soap-fallback strong {
-            font-family: 'Playfair Display', serif;
-            font-size: 0.95rem;
-        }
-        .soap-fallback small {
-            font-size: 0.72rem;
-            color: #2b4638;
-        }
+        .soap-fallback i { font-size: 2rem; color: var(--green-deep); margin-bottom: 0.3rem; }
+        .soap-fallback strong { font-family: 'Playfair Display', serif; font-size: 0.95rem; }
+        .soap-fallback small { font-size: 0.72rem; color: #2b4638; }
 
         .shape-card h3 {
             font-family: 'Playfair Display', serif;
             font-size: clamp(1rem, 2.5vw, 1.22rem);
-            color: var(--green-deep);
-            margin-bottom: 0.25rem;
+            color: var(--green-deep); margin-bottom: 0.25rem;
         }
         .shape-card p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.6rem; }
         .shape-specs {
-            list-style: none;
-            background: #faf6ea;
-            padding: 0.7rem 0.8rem;
-            border-radius: 10px;
-            font-size: 0.76rem;
-            margin-bottom: 0.8rem;
+            list-style: none; background: #faf6ea; padding: 0.7rem 0.8rem;
+            border-radius: 10px; font-size: 0.76rem; margin-bottom: 0.8rem;
             border-left: 3px solid var(--gold-dark);
         }
         .shape-specs li { margin-bottom: 0.28rem; display: flex; gap: 6px; }
         .shape-specs li:last-child { margin-bottom: 0; }
-
-        /* ================= BERANDA: 4 KARTU MENU MEWAH ================= */
-        .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
-        .menu-card {
-            background: var(--white);
-            border-radius: 18px;
-            padding: 1.25rem 0.95rem;
-            text-align: center;
-            border: 1.5px solid #e6dec8;
-            box-shadow: 0 8px 22px rgba(11,61,36,0.07);
-            transition: transform 0.3s var(--ease-smooth), border-color 0.25s, box-shadow 0.3s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-        .menu-card::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 4px;
-            background: linear-gradient(90deg, var(--green-mid), var(--gold));
-        }
-        .menu-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--green-mid);
-            box-shadow: 0 16px 30px rgba(11,61,36,0.14);
-        }
-        .menu-card-icon {
-            width: 48px; height: 48px; margin: 0 auto 0.7rem; border-radius: 14px;
-            background: linear-gradient(135deg, #e6f4ea, #d2ebd9);
-            color: var(--green-deep);
-            display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
-        }
-        .menu-card h3 { font-family: 'Playfair Display', serif; font-size: 1.02rem; color: var(--green-deep); margin-bottom: 0.3rem; }
-        .menu-card p { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem; line-height: 1.42; }
-        .menu-card span.link-text {
-            color: var(--red-ribbon); font-weight: 700; font-size: 0.76rem;
-            display: inline-block; padding: 0.25rem 0.7rem; background: #fdf0f0; border-radius: 50px;
-        }
 
         /* ================= BERANDA: 3 KEUNGGULAN ================= */
         .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
         .why-card {
             background: rgba(255,255,255,0.07);
             border: 1px solid rgba(243, 198, 99, 0.35);
-            border-radius: 16px;
-            padding: 1.2rem 1rem;
-            text-align: center;
+            border-radius: 16px; padding: 1.2rem 1rem; text-align: center;
             transition: transform 0.25s ease, background 0.25s;
         }
         .why-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.12); }
@@ -600,49 +416,35 @@
         /* ================= BANNER CTA BAWAH ================= */
         .cta-banner {
             background: linear-gradient(135deg, #9e1414 0%, #c91818 55%, #7d0d0d 100%);
-            border: 2px solid var(--gold);
-            border-radius: 20px;
-            padding: 1.5rem 1.2rem;
-            text-align: center;
-            color: var(--white);
+            border: 2px solid var(--gold); border-radius: 20px;
+            padding: 1.5rem 1.2rem; text-align: center; color: var(--white);
             box-shadow: 0 12px 30px rgba(0,0,0,0.22);
         }
         .cta-banner h3 {
             font-family: 'Playfair Display', serif;
             font-size: clamp(1.15rem, 3.5vw, 1.6rem);
-            color: var(--gold-light);
-            margin-bottom: 0.35rem;
+            color: var(--gold-light); margin-bottom: 0.35rem;
         }
         .cta-banner p { font-size: 0.82rem; color: #ffe8e8; margin-bottom: 1rem; }
         .cta-banner-btns { display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap; }
 
-        /* ================= HALAMAN MANFAAT: DETAIL & MENARIK ================= */
+        /* ================= HALAMAN MANFAAT ================= */
         .benefit-grid-6 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.15rem;
-            margin-bottom: 2rem;
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem; margin-bottom: 2rem;
         }
         .benefit-detail-card {
-            background: var(--white);
-            border-radius: 18px;
-            padding: 1.3rem 1.15rem;
+            background: var(--white); border-radius: 18px; padding: 1.3rem 1.15rem;
             box-shadow: 0 8px 22px rgba(11, 61, 36, 0.07);
-            border: 1px solid #e6dec8;
-            border-top: 4px solid var(--green-mid);
-            position: relative;
-            transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s;
+            border: 1px solid #e6dec8; border-top: 4px solid var(--green-mid);
+            position: relative; transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s;
         }
         .benefit-detail-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 14px 28px rgba(11, 61, 36, 0.13);
+            transform: translateY(-5px); box-shadow: 0 14px 28px rgba(11, 61, 36, 0.13);
         }
         .benefit-num {
-            position: absolute;
-            top: 12px; right: 14px;
-            font-family: 'Cinzel', serif;
-            font-size: 1.35rem;
-            font-weight: 800;
+            position: absolute; top: 12px; right: 14px;
+            font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 800;
             color: rgba(20, 92, 56, 0.14);
         }
         .benefit-icon-box {
@@ -652,127 +454,72 @@
             font-size: 1.25rem; margin-bottom: 0.75rem;
         }
         .benefit-detail-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.05rem;
-            color: var(--green-deep);
-            margin-bottom: 0.45rem;
+            font-family: 'Playfair Display', serif; font-size: 1.05rem;
+            color: var(--green-deep); margin-bottom: 0.45rem;
         }
-        .benefit-detail-card p {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            line-height: 1.58;
-        }
+        .benefit-detail-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.58; }
         .benefit-tag {
-            display: inline-block;
-            margin-top: 0.65rem;
-            background: #f4efe0;
-            color: var(--green-deep);
-            font-size: 0.69rem;
-            font-weight: 600;
-            padding: 0.2rem 0.65rem;
-            border-radius: 50px;
+            display: inline-block; margin-top: 0.65rem; background: #f4efe0;
+            color: var(--green-deep); font-size: 0.69rem; font-weight: 600;
+            padding: 0.2rem 0.65rem; border-radius: 50px;
         }
 
-        /* ================= BAHAN ALAMI DETAIL ================= */
         .ingredients-detail-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.2rem;
-            margin-top: 1.4rem;
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem; margin-top: 1.4rem;
         }
         .ingredient-card {
             background: rgba(255,255,255,0.07);
             border: 1px solid rgba(243, 198, 99, 0.4);
-            border-radius: 18px;
-            padding: 1.25rem;
-            display: flex;
-            gap: 1rem;
-            align-items: flex-start;
+            border-radius: 18px; padding: 1.25rem;
+            display: flex; gap: 1rem; align-items: flex-start;
             transition: transform 0.25s ease, background 0.25s;
         }
-        .ingredient-card:hover {
-            transform: translateY(-4px);
-            background: rgba(255,255,255,0.12);
-        }
+        .ingredient-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.12); }
         .ingredient-badge {
             width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
             background: linear-gradient(135deg, rgba(243,198,99,0.25), rgba(243,198,99,0.08));
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.35rem;
+            border: 1px solid var(--gold); color: var(--gold);
+            display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
         }
         .ingredient-info h4 {
-            font-family: 'Playfair Display', serif;
-            color: var(--gold-light);
-            font-size: 1.02rem;
-            margin-bottom: 0.3rem;
+            font-family: 'Playfair Display', serif; color: var(--gold-light);
+            font-size: 1.02rem; margin-bottom: 0.3rem;
         }
-        .ingredient-info p {
-            font-size: 0.8rem;
-            color: #d5e6dc;
-            line-height: 1.5;
-        }
+        .ingredient-info p { font-size: 0.8rem; color: #d5e6dc; line-height: 1.5; }
 
-        /* ================= TABEL PERBANDINGAN ================= */
         .compare-box {
-            background: var(--white);
-            border-radius: 18px;
-            padding: 1.3rem;
-            border: 1.5px solid #e4dac0;
-            box-shadow: 0 10px 24px rgba(11, 61, 36, 0.07);
-            margin-top: 1.6rem;
-            overflow-x: auto;
+            background: var(--white); border-radius: 18px; padding: 1.3rem;
+            border: 1.5px solid #e4dac0; box-shadow: 0 10px 24px rgba(11, 61, 36, 0.07);
+            margin-top: 1.6rem; overflow-x: auto;
         }
         .compare-box h3 {
-            font-family: 'Playfair Display', serif;
-            color: var(--green-deep);
-            font-size: 1.15rem;
-            text-align: center;
-            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif; color: var(--green-deep);
+            font-size: 1.15rem; text-align: center; margin-bottom: 1rem;
         }
         .compare-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.82rem;
-            min-width: 480px;
+            width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 480px;
         }
         .compare-table th, .compare-table td {
-            padding: 0.7rem 0.85rem;
-            border-bottom: 1px solid #ece4cf;
-            text-align: left;
+            padding: 0.7rem 0.85rem; border-bottom: 1px solid #ece4cf; text-align: left;
         }
-        .compare-table th {
-            background: var(--green-deep);
-            color: var(--gold-light);
-            font-weight: 600;
-        }
+        .compare-table th { background: var(--green-deep); color: var(--gold-light); font-weight: 600; }
         .compare-table tr:nth-child(even) td { background: #faf6ea; }
         .compare-table td.good { color: var(--green-mid); font-weight: 700; }
         .compare-table td.bad { color: #888; }
 
-        /* ================= 3 LANGKAH PEMAKAIAN ================= */
         .steps-use-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-            margin-top: 1.3rem;
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 1rem; margin-top: 1.3rem;
         }
         .use-step {
-            background: var(--white);
-            border-radius: 16px;
-            padding: 1.15rem;
-            text-align: center;
-            border: 1px solid #e6dec8;
+            background: var(--white); border-radius: 16px; padding: 1.15rem;
+            text-align: center; border: 1px solid #e6dec8;
         }
         .use-step-num {
-            width: 34px; height: 34px;
-            margin: 0 auto 0.55rem;
-            border-radius: 50%;
-            background: var(--green-deep);
-            color: var(--gold);
-            font-weight: 700;
-            font-size: 0.9rem;
+            width: 34px; height: 34px; margin: 0 auto 0.55rem; border-radius: 50%;
+            background: var(--green-deep); color: var(--gold);
+            font-weight: 700; font-size: 0.9rem;
             display: flex; align-items: center; justify-content: center;
         }
         .use-step h4 { color: var(--green-deep); font-size: 0.92rem; margin-bottom: 0.25rem; }
@@ -902,12 +649,6 @@
             .hero-logo-badge { width: 88px; height: 88px; }
             .logo-icon { width: 36px; height: 36px; }
 
-            .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-            .menu-card { padding: 0.95rem 0.7rem; border-radius: 14px; }
-            .menu-card-icon { width: 38px; height: 38px; font-size: 1rem; margin-bottom: 0.45rem; }
-            .menu-card h3 { font-size: 0.88rem; }
-            .menu-card p { font-size: 0.7rem; margin-bottom: 0.5rem; }
-
             .why-grid { grid-template-columns: 1fr; gap: 0.75rem; }
             .benefit-grid-6 { grid-template-columns: 1fr; gap: 0.85rem; }
             .benefit-detail-card { padding: 1rem 0.9rem; }
@@ -940,7 +681,7 @@
         </svg>
     </div>
 
-    <!-- NAVBAR (HANYA 4 MENU: BERANDA, MANFAAT, HARGA PROMO, PESAN) -->
+    <!-- NAVBAR -->
     <nav>
         <a class="logo" onclick="bukaHalaman('beranda')">
             <div class="logo-icon">
@@ -988,7 +729,7 @@
         </button>
     </nav>
 
-    <!-- MOBILE MENU (4 MENU SAJA) -->
+    <!-- MOBILE MENU -->
     <div class="mobile-menu" id="mobileMenu">
         <a data-page="beranda" onclick="bukaHalaman('beranda')" class="active"><i class="fa-solid fa-house"></i> Beranda</a>
         <a data-page="manfaat" onclick="bukaHalaman('manfaat')"><i class="fa-solid fa-spa"></i> Manfaat & Bahan</a>
@@ -999,7 +740,7 @@
 
     <main>
         <!-- =========================================================
-             HALAMAN 1: BERANDA (BERISI BENTUK SABUN BANNER1 & BANNER2)
+             HALAMAN 1: BERANDA (TANPA JELAJAHI HALAMAN)
         ========================================================== -->
         <section id="page-beranda" class="page-view active">
             <header class="hero">
@@ -1071,7 +812,7 @@
                 <i class="fa-solid fa-bolt"></i>
             </div>
 
-            <!-- BENTUK & VARIAN SABUN LANGSUNG DI BERANDA (BANNER1 & BANNER2 16:9) -->
+            <!-- BENTUK & VARIAN SABUN DI BERANDA -->
             <div class="section-light">
                 <div class="container">
                     <div class="section-header reveal">
@@ -1152,46 +893,6 @@
                 </div>
             </div>
 
-            <!-- NAVIGASI MENU UTAMA (3 KARTU: MANFAAT, HARGA, PESAN) -->
-            <div class="section-cream">
-                <div class="container">
-                    <div class="section-header reveal">
-                        <span class="kicker">Jelajahi Halaman</span>
-                        <h2>Pilih Menu yang Ingin Dibuka</h2>
-                        <p>Setiap menu tampil sendiri agar ringkas, fokus, dan mudah dipahami di HP.</p>
-                    </div>
-
-                    <div class="menu-grid" style="grid-template-columns: repeat(3, 1fr);">
-                        <div onclick="bukaHalaman('manfaat')" class="menu-card reveal delay-1">
-                            <div>
-                                <div class="menu-card-icon"><i class="fa-solid fa-spa"></i></div>
-                                <h3>Manfaat & Bahan</h3>
-                                <p>6 khasiat lengkap kulit & 4 bahan alami pilihan untuk perawatan lembut.</p>
-                            </div>
-                            <span class="link-text">Buka →</span>
-                        </div>
-
-                        <div onclick="bukaHalaman('harga')" class="menu-card reveal delay-2">
-                            <div>
-                                <div class="menu-card-icon"><i class="fa-solid fa-tags"></i></div>
-                                <h3>Harga Promo</h3>
-                                <p>Daftar harga promo Tahun Baru Reguler & Big Size serta harga reseller.</p>
-                            </div>
-                            <span class="link-text">Buka →</span>
-                        </div>
-
-                        <div onclick="bukaHalaman('pesan')" class="menu-card reveal delay-3">
-                            <div>
-                                <div class="menu-card-icon"><i class="fa-brands fa-whatsapp"></i></div>
-                                <h3>Halaman Pesan</h3>
-                                <p>Formulir pemesanan cepat yang langsung terhubung ke WhatsApp.</p>
-                            </div>
-                            <span class="link-text">Buka →</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <!-- 3 KEUNGGULAN -->
             <div class="section-dark-deco">
                 <div class="container">
@@ -1241,7 +942,7 @@
         </section>
 
         <!-- =========================================================
-             HALAMAN 2: MANFAAT & BAHAN (DETAIL, LENGKAP & MENARIK)
+             HALAMAN 2: MANFAAT & BAHAN
         ========================================================== -->
         <section id="page-manfaat" class="page-view">
             <div class="section-cream">
@@ -1626,8 +1327,25 @@
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
+    <!-- SUPABASE JS SDK v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <script>
+        // ============================================================
+        // KONFIGURASI WHATSAPP
+        // ============================================================
         const NOMOR_WA = "6285237379538";
+
+        // ============================================================
+        // KONFIGURASI SUPABASE (GANTI DENGAN MILIK PROJECT ANDA)
+        // ============================================================
+        const SUPABASE_URL = "https://ghqcvhphaqfjsdrbymte.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_C-wDW3963P1EF76Rzh0Eiw_ZLGVGc1j";
+
+        let supabaseClient = null;
+        if (window.supabase && SUPABASE_URL && SUPABASE_URL.indexOf("MASUKKAN_") === -1) {
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
 
         document.getElementById("tahun").innerText = new Date().getFullYear();
 
@@ -1637,7 +1355,100 @@
         document.getElementById("linkReseller").href = `https://wa.me/${NOMOR_WA}?text=${pesanReseller}`;
 
         // ============================================================
-        // FALLBACK BANNER1.PNG & BANNER2.PNG (ANTI GAGAL MUAT / BROKEN)
+        // VISITOR LOG TRACKER (SILENT / TIDAK TAMPIL DI LAYAR USER)
+        // ============================================================
+        function getVisitorId() {
+            let vid = localStorage.getItem("sabun_noni_visitor_id");
+            if (!vid) {
+                vid = "vis-" + Date.now().toString(36) + "-" + Math.random().toString(36).substring(2, 10);
+                localStorage.setItem("sabun_noni_visitor_id", vid);
+            }
+            return vid;
+        }
+
+        function deteksiPerangkat() {
+            const ua = navigator.userAgent || "";
+            let device = "Desktop";
+            if (/tablet|ipad|playbook|silk/i.test(ua)) device = "Tablet";
+            else if (/mobile|iphone|ipod|android|blackberry|opera mini|iemobile/i.test(ua)) device = "Mobile";
+
+            let os = "Lainnya";
+            if (/windows/i.test(ua)) os = "Windows";
+            else if (/android/i.test(ua)) os = "Android";
+            else if (/iphone|ipad|ipod/i.test(ua)) os = "iOS";
+            else if (/mac os/i.test(ua)) os = "macOS";
+            else if (/linux/i.test(ua)) os = "Linux";
+
+            let browser = "Lainnya";
+            if (/edg\//i.test(ua)) browser = "Microsoft Edge";
+            else if (/opr\//i.test(ua) || /opera/i.test(ua)) browser = "Opera";
+            else if (/chrome|crios/i.test(ua)) browser = "Chrome";
+            else if (/firefox|fxios/i.test(ua)) browser = "Firefox";
+            else if (/safari/i.test(ua)) browser = "Safari";
+
+            return { device, os, browser, ua };
+        }
+
+        async function ambilInfoLokasi() {
+            try {
+                const res = await fetch("https://ipapi.co/json/");
+                if (res.ok) {
+                    const d = await res.json();
+                    return {
+                        ip_address: d.ip || null,
+                        city: d.city || null,
+                        region: d.region || null,
+                        country: d.country_name || null,
+                        latitude: d.latitude || null,
+                        longitude: d.longitude || null,
+                        timezone: d.timezone || null,
+                        isp: d.org || null
+                    };
+                }
+            } catch (e) {}
+            return {};
+        }
+
+        async function catatVisitorLog(halaman) {
+            if (!supabaseClient) return;
+            try {
+                const info = deteksiPerangkat();
+                const lokasi = await ambilInfoLokasi();
+                const now = new Date();
+                const waktuLokal = now.toLocaleString("id-ID", {
+                    weekday: "long", year: "numeric", month: "long", day: "numeric",
+                    hour: "2-digit", minute: "2-digit", second: "2-digit"
+                });
+
+                const payload = {
+                    visitor_id: getVisitorId(),
+                    page_viewed: halaman || "beranda",
+                    visit_time_local: waktuLokal,
+                    referrer: document.referrer || "langsung",
+                    device_type: info.device,
+                    os_name: info.os,
+                    browser_name: info.browser,
+                    platform: navigator.platform || "-",
+                    screen_resolution: `${window.screen.width}x${window.screen.height}`,
+                    language: navigator.language || "-",
+                    user_agent: info.ua,
+                    ...lokasi
+                };
+
+                const { error } = await supabaseClient.from("visitor_logs").insert(payload);
+                if (error) console.warn("Supabase log note:", error.message);
+            } catch (err) {
+                console.warn("Visitor tracker silent skip:", err);
+            }
+        }
+
+        // Panggil sekali saat halaman pertama dimuat
+        window.addEventListener("load", () => {
+            catatVisitorLog("beranda");
+        });
+
+        // ============================================================
+        // FALLBACK BANNER1.PNG & BANNER2.PNG
         // ============================================================
         function cobaFallbackGambar(imgEl) {
             const listStr = imgEl.getAttribute("data-fallback-list") || "";
@@ -1652,7 +1463,6 @@
                 imgEl.src = list[idx];
                 imgEl.dataset.fallbackIndex = idx + 1;
             } else {
-                // Jika semua URL gagal, sembunyikan img & tampilkan fallback rapi
                 imgEl.style.display = "none";
                 const fb = imgEl.parentElement.querySelector(".soap-fallback");
                 if (fb) fb.style.display = "flex";
@@ -1754,6 +1564,9 @@
 
         muatDanHapusBackgroundLogo();
 
+        // ============================================================
+        // NAVIGASI & INTERAKSI
+        // ============================================================
         function toggleMenu() {
             const menu = document.getElementById("mobileMenu");
             const icon = document.getElementById("hamburgerIcon");
@@ -1776,6 +1589,8 @@
             });
         }
 
+        let halamanTerakhir = "beranda";
+
         function bukaHalaman(namaHalaman, varianOpsional = null) {
             document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
             const target = document.getElementById("page-" + namaHalaman);
@@ -1791,6 +1606,12 @@
                     radio.checked = true;
                     updatePilihan();
                 }
+            }
+
+            // Catat perpindahan halaman ke Supabase jika berbeda dari sebelumnya
+            if (namaHalaman !== halamanTerakhir) {
+                halamanTerakhir = namaHalaman;
+                catatVisitorLog(namaHalaman);
             }
 
             tutupMenu();
