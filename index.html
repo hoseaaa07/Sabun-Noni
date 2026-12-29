@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
+
     <style>
         :root {
             --bg-dark: #062414;
@@ -85,6 +85,7 @@
             border-bottom: 1px solid rgba(243, 198, 99, 0.35);
             padding: 0.45rem 4%;
             display: flex; justify-content: space-between; align-items: center;
+            gap: 0.5rem;
             z-index: 1000;
         }
 
@@ -116,6 +117,26 @@
             color: var(--gold); background: rgba(243, 198, 99, 0.15); font-weight: 600;
         }
 
+        /* ================= LANGUAGE TOGGLE ================= */
+        .lang-toggle {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: rgba(243, 198, 99, 0.14);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.36rem 0.72rem;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.74rem; font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+        .lang-toggle:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+        .lang-toggle i { font-size: 0.8rem; }
+
         .btn-nav-wa {
             background: linear-gradient(135deg, var(--gold), var(--gold-dark));
             color: var(--bg-dark); padding: 0.42rem 0.95rem; border-radius: 50px;
@@ -140,7 +161,7 @@
             transition: max-height 0.4s var(--ease-smooth), opacity 0.3s ease, padding 0.3s ease;
         }
         .mobile-menu.open {
-            max-height: 340px; opacity: 1; padding: 0.65rem 4% 1rem; pointer-events: auto;
+            max-height: 420px; opacity: 1; padding: 0.65rem 4% 1rem; pointer-events: auto;
         }
         .mobile-menu a {
             text-decoration: none; color: #e6f2eb; font-size: 0.86rem; font-weight: 500;
@@ -155,6 +176,27 @@
             margin-top: 0.25rem;
             background: linear-gradient(135deg, var(--gold), var(--gold-dark));
             color: var(--bg-dark); font-weight: 700; justify-content: center;
+        }
+        .mobile-lang-row {
+            display: flex; gap: 0.4rem; margin-top: 0.35rem;
+        }
+        .mobile-lang-row button {
+            flex: 1;
+            background: rgba(243, 198, 99, 0.12);
+            border: 1px solid rgba(243, 198, 99, 0.55);
+            color: #e6f2eb;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem; font-weight: 600;
+            padding: 0.5rem 0.4rem;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .mobile-lang-row button.active {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--bg-dark);
+            border-color: var(--gold);
+            font-weight: 700;
         }
 
         /* ================= MAIN & PAGE VIEW ================= */
@@ -286,6 +328,7 @@
             display: inline-flex; align-items: center; gap: 7px;
             cursor: pointer; border: none; box-shadow: 0 5px 18px rgba(243, 198, 99, 0.4);
             transition: transform 0.25s ease;
+            font-family: 'Poppins', sans-serif;
         }
         .btn-gold:hover { transform: translateY(-2px); }
 
@@ -297,6 +340,7 @@
             border: 1.5px solid var(--gold); cursor: pointer;
             box-shadow: 0 5px 16px rgba(158, 20, 20, 0.35);
             transition: transform 0.25s ease;
+            font-family: 'Poppins', sans-serif;
         }
         .btn-red-outline:hover { transform: translateY(-2px); }
 
@@ -964,6 +1008,7 @@
             color: var(--green-deep);
             cursor: pointer;
             transition: all 0.2s;
+            font-family: 'Poppins', sans-serif;
         }
         .qty-chip:hover,
         .qty-chip.active {
@@ -1114,6 +1159,7 @@
             gap: 9px;
             box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
             transition: transform 0.2s, filter 0.2s;
+            font-family: 'Poppins', sans-serif;
         }
         .btn-wa-big:hover {
             transform: translateY(-2px);
@@ -1187,6 +1233,7 @@
             color: var(--gold-light); border: 1.5px solid var(--gold); padding: 0.6rem 0.9rem;
             border-radius: 50px; font-weight: 700; width: 100%; cursor: pointer; font-size: 0.78rem;
             display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            font-family: 'Poppins', sans-serif;
         }
 
         /* ================= FOOTER & FLOATING WA ================= */
@@ -1221,6 +1268,8 @@
         @media (max-width: 820px) {
             .nav-links, .btn-nav-wa { display: none; }
             .hamburger { display: flex; }
+            .lang-toggle span.lang-code { display: none; }
+            .lang-toggle { padding: 0.36rem 0.55rem; }
             .benefit-grid-6 { grid-template-columns: repeat(2, 1fr); }
             .howto-strip { grid-template-columns: 1fr; }
         }
@@ -1298,14 +1347,18 @@
         </a>
 
         <ul class="nav-links">
-            <li><a data-page="beranda" onclick="bukaHalaman('beranda')" class="active">Beranda</a></li>
-            <li><a data-page="manfaat" onclick="bukaHalaman('manfaat')">Manfaat</a></li>
-            <li><a data-page="harga" onclick="bukaHalaman('harga')">Harga Promo</a></li>
-            <li><a data-page="pesan" onclick="bukaHalaman('pesan')">Pesan</a></li>
+            <li><a data-page="beranda" onclick="bukaHalaman('beranda')" class="active" data-i18n="nav.home">Beranda</a></li>
+            <li><a data-page="manfaat" onclick="bukaHalaman('manfaat')" data-i18n="nav.benefits">Manfaat</a></li>
+            <li><a data-page="harga" onclick="bukaHalaman('harga')" data-i18n="nav.price">Harga Promo</a></li>
+            <li><a data-page="pesan" onclick="bukaHalaman('pesan')" data-i18n="nav.order">Pesan</a></li>
         </ul>
 
+        <button class="lang-toggle" id="langToggle" onclick="toggleLang()" aria-label="Ganti Bahasa / Change Language">
+            <i class="fa-solid fa-globe"></i> <span class="lang-code" id="langCode">ID</span>
+        </button>
+
         <a onclick="bukaHalaman('pesan')" class="btn-nav-wa">
-            <i class="fa-brands fa-whatsapp"></i> Pesan WA
+            <i class="fa-brands fa-whatsapp"></i> <span data-i18n="nav.orderWa">Pesan WA</span>
         </a>
 
         <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()" aria-label="Menu">
@@ -1315,11 +1368,15 @@
 
     <!-- MOBILE MENU -->
     <div class="mobile-menu" id="mobileMenu">
-        <a data-page="beranda" onclick="bukaHalaman('beranda')" class="active"><i class="fa-solid fa-house"></i> Beranda</a>
-        <a data-page="manfaat" onclick="bukaHalaman('manfaat')"><i class="fa-solid fa-spa"></i> Manfaat & Bahan</a>
-        <a data-page="harga" onclick="bukaHalaman('harga')"><i class="fa-solid fa-tags"></i> Harga Promo</a>
-        <a data-page="pesan" onclick="bukaHalaman('pesan')"><i class="fa-brands fa-whatsapp"></i> Halaman Pesan</a>
-        <a onclick="bukaHalaman('pesan')" class="mobile-wa-link"><i class="fa-brands fa-whatsapp"></i> Pesan Sekarang via WA</a>
+        <a data-page="beranda" onclick="bukaHalaman('beranda')" class="active"><i class="fa-solid fa-house"></i> <span data-i18n="nav.home">Beranda</span></a>
+        <a data-page="manfaat" onclick="bukaHalaman('manfaat')"><i class="fa-solid fa-spa"></i> <span data-i18n="nav.mobileBenefits">Manfaat &amp; Bahan</span></a>
+        <a data-page="harga" onclick="bukaHalaman('harga')"><i class="fa-solid fa-tags"></i> <span data-i18n="nav.price">Harga Promo</span></a>
+        <a data-page="pesan" onclick="bukaHalaman('pesan')"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="nav.mobileOrder">Halaman Pesan</span></a>
+        <a onclick="bukaHalaman('pesan')" class="mobile-wa-link"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="nav.mobileWa">Pesan Sekarang via WA</span></a>
+        <div class="mobile-lang-row">
+            <button type="button" id="mobLangID" onclick="applyLang('id')"><i class="fa-solid fa-globe"></i> Indonesia</button>
+            <button type="button" id="mobLangEN" onclick="applyLang('en')"><i class="fa-solid fa-globe"></i> English</button>
+        </div>
     </div>
 
     <main>
@@ -1336,8 +1393,8 @@
                 </div>
 
                 <div class="newyear-ribbon-wrap reveal visible">
-                    <div class="ribbon-top">PROMO TAHUN BARU</div><br>
-                    <div class="ribbon-sub">SPESIAL AWAL TAHUN</div>
+                    <div class="ribbon-top" data-i18n="hero.ribbonTop">PROMO TAHUN BARU</div><br>
+                    <div class="ribbon-sub" data-i18n="hero.ribbonSub">SPESIAL AWAL TAHUN</div>
                 </div>
 
                 <div class="hero-logo-badge">
@@ -1368,29 +1425,29 @@
                 </div>
 
                 <h1>ECO ENZYME NONI</h1>
-                <div class="subtitle">Sabun Alami • Cold Process Soap Bar</div>
-                <p class="desc">
+                <div class="subtitle" data-i18n="hero.subtitle">Sabun Alami • Cold Process Soap Bar</div>
+                <p class="desc" data-i18n="hero.desc">
                     Awali tahun baru dengan kulit lebih terawat secara alami! Perpaduan Ecoenzyme, Buah Mengkudu, Daun Kelor & Coconut Oil yang lembut, melembapkan, dan bebas bahan kimia berbahaya.
                 </p>
 
                 <div class="hero-trust-row">
-                    <span class="trust-pill"><i class="fa-solid fa-leaf"></i> 100% Bahan Alami</span>
-                    <span class="trust-pill"><i class="fa-solid fa-flask"></i> Cold-Process</span>
-                    <span class="trust-pill"><i class="fa-solid fa-shield-heart"></i> Aman Keluarga</span>
+                    <span class="trust-pill"><i class="fa-solid fa-leaf"></i> <span data-i18n="hero.trust1">100% Bahan Alami</span></span>
+                    <span class="trust-pill"><i class="fa-solid fa-flask"></i> <span data-i18n="hero.trust2">Cold-Process</span></span>
+                    <span class="trust-pill"><i class="fa-solid fa-shield-heart"></i> <span data-i18n="hero.trust3">Aman Keluarga</span></span>
                 </div>
 
                 <div class="hero-cta-group">
                     <button onclick="bukaHalaman('harga')" class="btn-gold">
-                        <i class="fa-solid fa-fire"></i> Lihat Harga Promo
+                        <i class="fa-solid fa-fire"></i> <span data-i18n="hero.btnPrice">Lihat Harga Promo</span>
                     </button>
                     <button onclick="bukaHalaman('pesan')" class="btn-red-outline">
-                        <i class="fa-brands fa-whatsapp"></i> Pesan Sekarang
+                        <i class="fa-brands fa-whatsapp"></i> <span data-i18n="hero.btnOrder">Pesan Sekarang</span>
                     </button>
                 </div>
             </header>
 
             <!-- STRIP PROMO -->
-            <div class="promo-strip">
+            <div class="promo-strip" data-i18n-html="strip.text">
                 <i class="fa-solid fa-bolt"></i>
                 PROMO AWAL TAHUN: Reguler mulai <strong>Rp 8.000/pcs</strong> (beli ≥10 pcs) • Big Size <strong>Rp 13.500/pcs</strong> (Hemat Rp 1.500)
                 <i class="fa-solid fa-bolt"></i>
@@ -1400,18 +1457,18 @@
             <div class="section-light">
                 <div class="container">
                     <div class="section-header reveal">
-                        <span class="kicker">Bentuk & Varian Sabun</span>
-                        <h2>2 Pilihan Bentuk Sabun Asli</h2>
-                        <p>Perhatikan perbedaan bentuk fisik Reguler (bulat klasik) dan Big Size (ukiran motif bunga) sebelum memesan.</p>
+                        <span class="kicker" data-i18n="shape.kicker">Bentuk &amp; Varian Sabun</span>
+                        <h2 data-i18n="shape.h2">2 Pilihan Bentuk Sabun Asli</h2>
+                        <p data-i18n="shape.p">Perhatikan perbedaan bentuk fisik Reguler (bulat klasik) dan Big Size (ukiran motif bunga) sebelum memesan.</p>
                     </div>
 
                     <div class="shape-grid">
                         <!-- VARIAN REGULER: banner1.png -->
                         <div class="shape-card reveal delay-1">
                             <div>
-                                <span class="shape-tag tag-reguler"><i class="fa-solid fa-circle"></i> Varian Reguler</span>
-                                <h3>Eco Enzyme Noni — Reguler</h3>
-                                <p>Bentuk <strong>bulat klasik</strong> dengan bintik serat alami, dikemas kotak kertas kraft berjendela transparan & pita hijau NONI.</p>
+                                <span class="shape-tag tag-reguler" data-i18n-html="shape.reg.tag"><i class="fa-solid fa-circle"></i> Varian Reguler</span>
+                                <h3 data-i18n="shape.reg.h3">Eco Enzyme Noni — Reguler</h3>
+                                <p data-i18n-html="shape.reg.p">Bentuk <strong>bulat klasik</strong> dengan bintik serat alami, dikemas kotak kertas kraft berjendela transparan &amp; pita hijau NONI.</p>
                             </div>
 
                             <div class="soap-stage">
@@ -1424,28 +1481,28 @@
                                 >
                                 <div class="soap-fallback">
                                     <i class="fa-solid fa-soap"></i>
-                                    <strong>Eco Enzyme Noni — Reguler</strong>
-                                    <small>Sabun bulat klasik dengan bintik serat alami</small>
+                                    <strong data-i18n="shape.reg.fbTitle">Eco Enzyme Noni — Reguler</strong>
+                                    <small data-i18n="shape.reg.fbSub">Sabun bulat klasik dengan bintik serat alami</small>
                                 </div>
                             </div>
 
                             <ul class="shape-specs">
-                                <li><i class="fa-solid fa-shapes"></i> <span><strong>Bentuk:</strong> Bulat klasik dengan bintik serat alami</span></li>
-                                <li><i class="fa-solid fa-box-open"></i> <span><strong>Kemasan:</strong> Box kertas kraft + jendela transparan & label hijau NONI</span></li>
-                                <li><i class="fa-solid fa-tag"></i> <span><strong>Harga:</strong> 1–2 pcs Rp 10.000 • 3–9 pcs Rp 8.500 • ≥10 pcs Rp 8.000</span></li>
+                                <li><i class="fa-solid fa-shapes"></i> <span data-i18n-html="shape.reg.spec1"><strong>Bentuk:</strong> Bulat klasik dengan bintik serat alami</span></li>
+                                <li><i class="fa-solid fa-box-open"></i> <span data-i18n-html="shape.reg.spec2"><strong>Kemasan:</strong> Box kertas kraft + jendela transparan &amp; label hijau NONI</span></li>
+                                <li><i class="fa-solid fa-tag"></i> <span data-i18n-html="shape.reg.spec3"><strong>Harga:</strong> 1–2 pcs Rp 10.000 • 3–9 pcs Rp 8.500 • ≥10 pcs Rp 8.000</span></li>
                             </ul>
 
                             <button onclick="bukaHalaman('pesan', 'Reguler')" class="btn-poster-order">
-                                <i class="fa-brands fa-whatsapp"></i> Pesan Varian Reguler
+                                <i class="fa-brands fa-whatsapp"></i> <span data-i18n="shape.reg.btn">Pesan Varian Reguler</span>
                             </button>
                         </div>
 
                         <!-- VARIAN BIG SIZE: banner2.png (MOTIF BUNGA & DAUN) -->
                         <div class="shape-card big-highlight reveal delay-2">
                             <div>
-                                <span class="shape-tag tag-big"><i class="fa-solid fa-star"></i> Ukuran Besar • Best Seller</span>
-                                <h3>Eco Enzyme Noni — Big Size</h3>
-                                <p>Ukuran lebih besar dengan <strong>ukiran motif bunga & daun</strong> yang cantik di permukaan sabun. Lebih awet & hemat!</p>
+                                <span class="shape-tag tag-big" data-i18n-html="shape.big.tag"><i class="fa-solid fa-star"></i> Ukuran Besar • Best Seller</span>
+                                <h3 data-i18n="shape.big.h3">Eco Enzyme Noni — Big Size</h3>
+                                <p data-i18n-html="shape.big.p">Ukuran lebih besar dengan <strong>ukiran motif bunga &amp; daun</strong> yang cantik di permukaan sabun. Lebih awet &amp; hemat!</p>
                             </div>
 
                             <div class="soap-stage">
@@ -1458,19 +1515,19 @@
                                 >
                                 <div class="soap-fallback">
                                     <i class="fa-solid fa-soap"></i>
-                                    <strong>Eco Enzyme Noni — Big Size</strong>
-                                    <small>Ukiran motif bunga & daun</small>
+                                    <strong data-i18n="shape.big.fbTitle">Eco Enzyme Noni — Big Size</strong>
+                                    <small data-i18n="shape.big.fbSub">Ukiran motif bunga &amp; daun</small>
                                 </div>
                             </div>
 
                             <ul class="shape-specs">
-                                <li><i class="fa-solid fa-shapes"></i> <span><strong>Bentuk:</strong> Ukuran besar dengan ukiran motif bunga & daun</span></li>
-                                <li><i class="fa-solid fa-box-open"></i> <span><strong>Kemasan:</strong> Box kertas kraft + jendela transparan & label hijau NONI</span></li>
-                                <li><i class="fa-solid fa-users"></i> <span><strong>Cocok untuk:</strong> Pemakaian rutin seluruh keluarga (lebih awet)</span></li>
+                                <li><i class="fa-solid fa-shapes"></i> <span data-i18n-html="shape.big.spec1"><strong>Bentuk:</strong> Ukuran besar dengan ukiran motif bunga &amp; daun</span></li>
+                                <li><i class="fa-solid fa-box-open"></i> <span data-i18n-html="shape.big.spec2"><strong>Kemasan:</strong> Box kertas kraft + jendela transparan &amp; label hijau NONI</span></li>
+                                <li><i class="fa-solid fa-users"></i> <span data-i18n-html="shape.big.spec3"><strong>Cocok untuk:</strong> Pemakaian rutin seluruh keluarga (lebih awet)</span></li>
                             </ul>
 
                             <button onclick="bukaHalaman('pesan', 'Big Size')" class="btn-poster-order">
-                                <i class="fa-brands fa-whatsapp"></i> Pesan Varian Big Size
+                                <i class="fa-brands fa-whatsapp"></i> <span data-i18n="shape.big.btn">Pesan Varian Big Size</span>
                             </button>
                         </div>
                     </div>
@@ -1481,14 +1538,14 @@
             <div class="section-light" style="padding-top: 0;">
                 <div class="container">
                     <div class="cta-banner reveal">
-                        <h3>🔥 Stok Promo Awal Tahun Terbatas!</h3>
-                        <p>Dapatkan harga spesial mulai Rp 8.000/pcs atau Big Size Rp 13.500/pcs sebelum promo berakhir.</p>
+                        <h3 data-i18n="cta1.h3">🔥 Stok Promo Awal Tahun Terbatas!</h3>
+                        <p data-i18n="cta1.p">Dapatkan harga spesial mulai Rp 8.000/pcs atau Big Size Rp 13.500/pcs sebelum promo berakhir.</p>
                         <div class="cta-banner-btns">
                             <button onclick="bukaHalaman('harga')" class="btn-gold">
-                                <i class="fa-solid fa-tags"></i> Cek Daftar Harga
+                                <i class="fa-solid fa-tags"></i> <span data-i18n="cta1.btn1">Cek Daftar Harga</span>
                             </button>
                             <button onclick="bukaHalaman('pesan')" class="btn-red-outline">
-                                <i class="fa-brands fa-whatsapp"></i> Pesan via WhatsApp
+                                <i class="fa-brands fa-whatsapp"></i> <span data-i18n="cta1.btn2">Pesan via WhatsApp</span>
                             </button>
                         </div>
                     </div>
@@ -1501,13 +1558,13 @@
         ========================================================== -->
         <section id="page-manfaat" class="page-view">
             <div class="manfaat-hero-banner">
-                <div class="m-badge"><i class="fa-solid fa-seedling"></i> Khasiat Lengkap & Teruji Alami</div>
-                <h2>6 Manfaat Utama Eco Enzyme Noni</h2>
-                <p>Dibuat melalui proses cold-process agar kandungan aktif bahan alami bekerja maksimal, lembut, dan nyaman di kulit setiap hari.</p>
+                <div class="m-badge"><i class="fa-solid fa-seedling"></i> <span data-i18n="m.badge">Khasiat Lengkap &amp; Teruji Alami</span></div>
+                <h2 data-i18n="m.h2">6 Manfaat Utama Eco Enzyme Noni</h2>
+                <p data-i18n="m.p">Dibuat melalui proses cold-process agar kandungan aktif bahan alami bekerja maksimal, lembut, dan nyaman di kulit setiap hari.</p>
                 <div class="manfaat-quick-pills">
-                    <span><i class="fa-solid fa-droplet"></i> Hidrasi Alami</span>
-                    <span><i class="fa-solid fa-spa"></i> Menutrisi Kulit</span>
-                    <span><i class="fa-solid fa-shield-heart"></i> Bebas Kimia Keras</span>
+                    <span><i class="fa-solid fa-droplet"></i> <span data-i18n="m.pill1">Hidrasi Alami</span></span>
+                    <span><i class="fa-solid fa-spa"></i> <span data-i18n="m.pill2">Menutrisi Kulit</span></span>
+                    <span><i class="fa-solid fa-shield-heart"></i> <span data-i18n="m.pill3">Bebas Kimia Keras</span></span>
                 </div>
             </div>
 
@@ -1519,9 +1576,9 @@
                                 <div class="benefit-icon-box"><i class="fa-solid fa-droplet"></i></div>
                                 <span class="benefit-num">01</span>
                             </div>
-                            <h3>Melembapkan Mendalam</h3>
-                            <p>Coconut oil alami kaya asam lemak yang membantu mengunci kelembapan kulit setelah mandi. Kulit terasa kenyal, lembut, dan tidak tertarik atau kering meski dipakai setiap hari.</p>
-                            <span class="benefit-tag"><i class="fa-solid fa-check"></i> Hidrasi Alami</span>
+                            <h3 data-i18n="m.b1.h3">Melembapkan Mendalam</h3>
+                            <p data-i18n="m.b1.p">Coconut oil alami kaya asam lemak yang membantu mengunci kelembapan kulit setelah mandi. Kulit terasa kenyal, lembut, dan tidak tertarik atau kering meski dipakai setiap hari.</p>
+                            <span class="benefit-tag"><i class="fa-solid fa-check"></i> <span data-i18n="m.b1.tag">Hidrasi Alami</span></span>
                         </div>
 
                         <div class="benefit-detail-card theme-amber reveal delay-2">
@@ -1529,9 +1586,9 @@
                                 <div class="benefit-icon-box"><i class="fa-solid fa-spa"></i></div>
                                 <span class="benefit-num">02</span>
                             </div>
-                            <h3>Menghaluskan & Menutrisi</h3>
-                            <p>Ekstrak buah mengkudu (noni) dan daun kelor mengandung nutrisi serta antioksidan alami yang membantu merawat tekstur kulit agar tampak lebih halus, segar, dan sehat bercahaya.</p>
-                            <span class="benefit-tag"><i class="fa-solid fa-check"></i> Nutrisi Noni & Kelor</span>
+                            <h3 data-i18n="m.b2.h3">Menghaluskan &amp; Menutrisi</h3>
+                            <p data-i18n="m.b2.p">Ekstrak buah mengkudu (noni) dan daun kelor mengandung nutrisi serta antioksidan alami yang membantu merawat tekstur kulit agar tampak lebih halus, segar, dan sehat bercahaya.</p>
+                            <span class="benefit-tag"><i class="fa-solid fa-check"></i> <span data-i18n="m.b2.tag">Nutrisi Noni &amp; Kelor</span></span>
                         </div>
 
                         <div class="benefit-detail-card theme-emerald reveal delay-3">
@@ -1539,9 +1596,9 @@
                                 <div class="benefit-icon-box"><i class="fa-solid fa-flask-vial"></i></div>
                                 <span class="benefit-num">03</span>
                             </div>
-                            <h3>Membersihkan Lembut</h3>
-                            <p>Ecoenzyme hasil fermentasi membantu membersihkan kotoran, keringat, dan minyak berlebih secara lembut tanpa merusak skin barrier atau menghilangkan minyak pelindung alami kulit.</p>
-                            <span class="benefit-tag"><i class="fa-solid fa-check"></i> Pembersihan Lembut</span>
+                            <h3 data-i18n="m.b3.h3">Membersihkan Lembut</h3>
+                            <p data-i18n="m.b3.p">Ecoenzyme hasil fermentasi membantu membersihkan kotoran, keringat, dan minyak berlebih secara lembut tanpa merusak skin barrier atau menghilangkan minyak pelindung alami kulit.</p>
+                            <span class="benefit-tag"><i class="fa-solid fa-check"></i> <span data-i18n="m.b3.tag">Pembersihan Lembut</span></span>
                         </div>
 
                         <div class="benefit-detail-card theme-rose reveal delay-4">
@@ -1549,9 +1606,9 @@
                                 <div class="benefit-icon-box"><i class="fa-solid fa-feather-pointed"></i></div>
                                 <span class="benefit-num">04</span>
                             </div>
-                            <h3>Menenangkan Kulit</h3>
-                            <p>Formulasi 100% bahan alami tanpa bahan kimia keras membantu mengurangi rasa tidak nyaman pada kulit sensitif, sehingga lebih nyaman dan aman dipakai untuk mandi harian.</p>
-                            <span class="benefit-tag"><i class="fa-solid fa-check"></i> Ramah Kulit Sensitif</span>
+                            <h3 data-i18n="m.b4.h3">Menenangkan Kulit</h3>
+                            <p data-i18n="m.b4.p">Formulasi 100% bahan alami tanpa bahan kimia keras membantu mengurangi rasa tidak nyaman pada kulit sensitif, sehingga lebih nyaman dan aman dipakai untuk mandi harian.</p>
+                            <span class="benefit-tag"><i class="fa-solid fa-check"></i> <span data-i18n="m.b4.tag">Ramah Kulit Sensitif</span></span>
                         </div>
 
                         <div class="benefit-detail-card theme-indigo reveal delay-5">
@@ -1559,9 +1616,9 @@
                                 <div class="benefit-icon-box"><i class="fa-solid fa-shield-heart"></i></div>
                                 <span class="benefit-num">05</span>
                             </div>
-                            <h3>Aman untuk Keluarga</h3>
-                            <p>Bebas pewarna sintetis dan deterjen keras. Cocok dijadikan stok perawatan harian seluruh anggota keluarga di rumah maupun ide kado sehat untuk orang terdekat.</p>
-                            <span class="benefit-tag"><i class="fa-solid fa-check"></i> Aman Harian</span>
+                            <h3 data-i18n="m.b5.h3">Aman untuk Keluarga</h3>
+                            <p data-i18n="m.b5.p">Bebas pewarna sintetis dan deterjen keras. Cocok dijadikan stok perawatan harian seluruh anggota keluarga di rumah maupun ide kado sehat untuk orang terdekat.</p>
+                            <span class="benefit-tag"><i class="fa-solid fa-check"></i> <span data-i18n="m.b5.tag">Aman Harian</span></span>
                         </div>
 
                         <div class="benefit-detail-card theme-lime reveal delay-6">
@@ -1569,111 +1626,111 @@
                                 <div class="benefit-icon-box"><i class="fa-solid fa-seedling"></i></div>
                                 <span class="benefit-num">06</span>
                             </div>
-                            <h3>Lebih Awet & Ramah Lingkungan</h3>
-                            <p>Sabun batang cold-process Big Size lebih tahan lama dibanding sabun cair. Kemasan kertas kraft & bahan biodegradable membuatnya lebih ramah lingkungan.</p>
-                            <span class="benefit-tag"><i class="fa-solid fa-check"></i> Eco Friendly</span>
+                            <h3 data-i18n="m.b6.h3">Lebih Awet &amp; Ramah Lingkungan</h3>
+                            <p data-i18n="m.b6.p">Sabun batang cold-process Big Size lebih tahan lama dibanding sabun cair. Kemasan kertas kraft &amp; bahan biodegradable membuatnya lebih ramah lingkungan.</p>
+                            <span class="benefit-tag"><i class="fa-solid fa-check"></i> <span data-i18n="m.b6.tag">Eco Friendly</span></span>
                         </div>
                     </div>
 
                     <div class="bahan-wrapper-dark reveal">
                         <div class="section-header" style="margin-bottom: 0.6rem;">
-                            <span class="kicker" style="background:var(--gold); color:var(--green-deep);">Formulasi Alami</span>
-                            <h2>4 Perpaduan Bahan Utama Pilihan</h2>
-                            <p>Setiap bahan dipilih dengan peran spesifik untuk membersihkan sekaligus merawat kulit.</p>
+                            <span class="kicker" style="background:var(--gold); color:var(--green-deep);" data-i18n="m.bahan.kicker">Formulasi Alami</span>
+                            <h2 data-i18n="m.bahan.h2">4 Perpaduan Bahan Utama Pilihan</h2>
+                            <p data-i18n="m.bahan.p">Setiap bahan dipilih dengan peran spesifik untuk membersihkan sekaligus merawat kulit.</p>
                         </div>
 
                         <div class="ingredients-detail-grid">
                             <div class="ingredient-card">
                                 <div class="ingredient-badge"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
                                 <div class="ingredient-info">
-                                    <h4>1. Eco Enzyme Fermentasi <span class="ingredient-role">Pembersih Lembut</span></h4>
-                                    <p>Hasil fermentasi alami organik yang kaya enzim aktif. Membantu mengangkat kotoran dan minyak berlebih di permukaan kulit secara lembut serta menjaga kesegaran kulit setelah mandi.</p>
+                                    <h4><span data-i18n="m.ing1.name">1. Eco Enzyme Fermentasi</span> <span class="ingredient-role" data-i18n="m.ing1.role">Pembersih Lembut</span></h4>
+                                    <p data-i18n="m.ing1.p">Hasil fermentasi alami organik yang kaya enzim aktif. Membantu mengangkat kotoran dan minyak berlebih di permukaan kulit secara lembut serta menjaga kesegaran kulit setelah mandi.</p>
                                 </div>
                             </div>
 
                             <div class="ingredient-card">
                                 <div class="ingredient-badge"><i class="fa-solid fa-lemon"></i></div>
                                 <div class="ingredient-info">
-                                    <h4>2. Buah Mengkudu (Noni) <span class="ingredient-role">Menutrisi</span></h4>
-                                    <p>Buah legendaris yang kaya senyawa bermanfaat dan antioksidan untuk membantu merawat kesehatan kulit, menutrisi, serta menjaga penampilan kulit tampak lebih halus dan segar.</p>
+                                    <h4><span data-i18n="m.ing2.name">2. Buah Mengkudu (Noni)</span> <span class="ingredient-role" data-i18n="m.ing2.role">Menutrisi</span></h4>
+                                    <p data-i18n="m.ing2.p">Buah legendaris yang kaya senyawa bermanfaat dan antioksidan untuk membantu merawat kesehatan kulit, menutrisi, serta menjaga penampilan kulit tampak lebih halus dan segar.</p>
                                 </div>
                             </div>
 
                             <div class="ingredient-card">
                                 <div class="ingredient-badge"><i class="fa-solid fa-leaf"></i></div>
                                 <div class="ingredient-info">
-                                    <h4>3. Daun Kelor (Moringa) <span class="ingredient-role">Antioksidan</span></h4>
-                                    <p>Mengandung antioksidan, vitamin, dan mineral alami yang membantu melindungi kulit dari radikal bebas serta mendukung kulit tetap tampak sehat dan bercahaya.</p>
+                                    <h4><span data-i18n="m.ing3.name">3. Daun Kelor (Moringa)</span> <span class="ingredient-role" data-i18n="m.ing3.role">Antioksidan</span></h4>
+                                    <p data-i18n="m.ing3.p">Mengandung antioksidan, vitamin, dan mineral alami yang membantu melindungi kulit dari radikal bebas serta mendukung kulit tetap tampak sehat dan bercahaya.</p>
                                 </div>
                             </div>
 
                             <div class="ingredient-card">
                                 <div class="ingredient-badge"><i class="fa-solid fa-seedling"></i></div>
                                 <div class="ingredient-info">
-                                    <h4>4. Coconut Oil (Minyak Kelapa) <span class="ingredient-role">Pelembap</span></h4>
-                                    <p>Memberikan busa lembut alami sekaligus melembapkan intensif. Melapisi kulit dengan kelembapan alami agar tidak kering atau pecah-pecah setelah pemakaian rutin.</p>
+                                    <h4><span data-i18n="m.ing4.name">4. Coconut Oil (Minyak Kelapa)</span> <span class="ingredient-role" data-i18n="m.ing4.role">Pelembap</span></h4>
+                                    <p data-i18n="m.ing4.p">Memberikan busa lembut alami sekaligus melembapkan intensif. Melapisi kulit dengan kelembapan alami agar tidak kering atau pecah-pecah setelah pemakaian rutin.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="compare-modern reveal">
-                        <h3>Kenapa Memilih Sabun Cold-Process Alami?</h3>
+                        <h3 data-i18n="m.cmp.h3">Kenapa Memilih Sabun Cold-Process Alami?</h3>
                         <div class="compare-rows">
                             <div class="compare-col ours">
-                                <h4><i class="fa-solid fa-leaf"></i> Eco Enzyme Noni</h4>
+                                <h4><i class="fa-solid fa-leaf"></i> <span data-i18n="m.cmp.ours.h4">Eco Enzyme Noni</span></h4>
                                 <ul class="compare-list">
-                                    <li><i class="fa-solid fa-circle-check"></i> <span>Ecoenzyme, Mengkudu, Kelor & Coconut Oil asli</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span>Melembapkan, kulit tidak kering setelah mandi</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span>Glycerin alami terjaga (tidak diekstrak keluar)</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span>Kemasan kertas kraft ramah lingkungan & awet</span></li>
+                                    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="m.cmp.ours1">Ecoenzyme, Mengkudu, Kelor &amp; Coconut Oil asli</span></li>
+                                    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="m.cmp.ours2">Melembapkan, kulit tidak kering setelah mandi</span></li>
+                                    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="m.cmp.ours3">Glycerin alami terjaga (tidak diekstrak keluar)</span></li>
+                                    <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="m.cmp.ours4">Kemasan kertas kraft ramah lingkungan &amp; awet</span></li>
                                 </ul>
                             </div>
                             <div class="compare-col others">
-                                <h4><i class="fa-solid fa-triangle-exclamation"></i> Sabun Pabrik / Detergen Biasa</h4>
+                                <h4><i class="fa-solid fa-triangle-exclamation"></i> <span data-i18n="m.cmp.others.h4">Sabun Pabrik / Detergen Biasa</span></h4>
                                 <ul class="compare-list">
-                                    <li><i class="fa-solid fa-circle-xmark"></i> <span>Deterjen keras & bahan kimia sintetis</span></li>
-                                    <li><i class="fa-solid fa-circle-xmark"></i> <span>Sering membuat kulit kering atau kusam</span></li>
-                                    <li><i class="fa-solid fa-circle-xmark"></i> <span>Glycerin biasanya diambil untuk industri</span></li>
-                                    <li><i class="fa-solid fa-circle-xmark"></i> <span>Kemasan plastik sekali pakai</span></li>
+                                    <li><i class="fa-solid fa-circle-xmark"></i> <span data-i18n="m.cmp.others1">Deterjen keras &amp; bahan kimia sintetis</span></li>
+                                    <li><i class="fa-solid fa-circle-xmark"></i> <span data-i18n="m.cmp.others2">Sering membuat kulit kering atau kusam</span></li>
+                                    <li><i class="fa-solid fa-circle-xmark"></i> <span data-i18n="m.cmp.others3">Glycerin biasanya diambil untuk industri</span></li>
+                                    <li><i class="fa-solid fa-circle-xmark"></i> <span data-i18n="m.cmp.others4">Kemasan plastik sekali pakai</span></li>
                                 </ul>
                             </div>
                         </div>
                     </div>
 
                     <div class="section-header reveal" style="margin-bottom: 0.9rem;">
-                        <span class="kicker">Tips Pemakaian</span>
-                        <h2>Cara Pakai Agar Hasil Maksimal</h2>
-                        <p>Cukup 3 langkah sederhana saat mandi sehari-hari.</p>
+                        <span class="kicker" data-i18n="m.step.kicker">Tips Pemakaian</span>
+                        <h2 data-i18n="m.step.h2">Cara Pakai Agar Hasil Maksimal</h2>
+                        <p data-i18n="m.step.p">Cukup 3 langkah sederhana saat mandi sehari-hari.</p>
                     </div>
 
                     <div class="steps-use-grid">
                         <div class="use-step reveal delay-1">
                             <div class="use-step-num">1</div>
-                            <h4>Basahi & Busakan</h4>
-                            <p>Basahi sabun dengan air, gosok lembut di telapak tangan hingga muncul busa halus alami.</p>
+                            <h4 data-i18n="m.step1.h4">Basahi &amp; Busakan</h4>
+                            <p data-i18n="m.step1.p">Basahi sabun dengan air, gosok lembut di telapak tangan hingga muncul busa halus alami.</p>
                         </div>
                         <div class="use-step reveal delay-2">
                             <div class="use-step-num">2</div>
-                            <h4>Pijat Lembut ke Kulit</h4>
-                            <p>Usapkan ke seluruh tubuh secara merata, diamkan sebentar agar nutrisi alami meresap.</p>
+                            <h4 data-i18n="m.step2.h4">Pijat Lembut ke Kulit</h4>
+                            <p data-i18n="m.step2.p">Usapkan ke seluruh tubuh secara merata, diamkan sebentar agar nutrisi alami meresap.</p>
                         </div>
                         <div class="use-step reveal delay-3">
                             <div class="use-step-num">3</div>
-                            <h4>Bilas & Simpan Kering</h4>
-                            <p>Bilas dengan air bersih. Simpan sabun di tempat kering berlubang agar lebih awet.</p>
+                            <h4 data-i18n="m.step3.h4">Bilas &amp; Simpan Kering</h4>
+                            <p data-i18n="m.step3.p">Bilas dengan air bersih. Simpan sabun di tempat kering berlubang agar lebih awet.</p>
                         </div>
                     </div>
 
                     <div class="cta-banner reveal" style="margin-top: 1.8rem;">
-                        <h3>Ingin Kulit Lebih Lembut & Terawat Alami?</h3>
-                        <p>Pesan varian Reguler atau Big Size sekarang dengan harga Promo Tahun Baru.</p>
+                        <h3 data-i18n="cta2.h3">Ingin Kulit Lebih Lembut &amp; Terawat Alami?</h3>
+                        <p data-i18n="cta2.p">Pesan varian Reguler atau Big Size sekarang dengan harga Promo Tahun Baru.</p>
                         <div class="cta-banner-btns">
                             <button onclick="bukaHalaman('harga')" class="btn-gold">
-                                <i class="fa-solid fa-tags"></i> Lihat Harga Promo
+                                <i class="fa-solid fa-tags"></i> <span data-i18n="cta2.btn1">Lihat Harga Promo</span>
                             </button>
                             <button onclick="bukaHalaman('pesan')" class="btn-red-outline">
-                                <i class="fa-brands fa-whatsapp"></i> Pesan Sekarang
+                                <i class="fa-brands fa-whatsapp"></i> <span data-i18n="cta2.btn2">Pesan Sekarang</span>
                             </button>
                         </div>
                     </div>
@@ -1688,9 +1745,9 @@
             <div class="section-light">
                 <div class="container">
                     <div class="section-header reveal">
-                        <span class="kicker">Promo Awal Tahun</span>
-                        <h2>Daftar Harga Promo Tahun Baru</h2>
-                        <p>Klik tombol pesan untuk langsung membuka halaman formulir pesanan.</p>
+                        <span class="kicker" data-i18n="pr.kicker">Promo Awal Tahun</span>
+                        <h2 data-i18n="pr.h2">Daftar Harga Promo Tahun Baru</h2>
+                        <p data-i18n="pr.p">Klik tombol pesan untuk langsung membuka halaman formulir pesanan.</p>
                     </div>
 
                     <div class="price-cards-wrap">
@@ -1698,23 +1755,23 @@
                             <div class="poster-card-inner">
                                 <div>
                                     <div class="poster-title">ECO ENZYME NONI</div>
-                                    <div class="poster-subtitle">Cold Process Soap Bar (Reguler)</div>
+                                    <div class="poster-subtitle" data-i18n="pr.card1.sub">Cold Process Soap Bar (Reguler)</div>
 
                                     <div class="price-frame">
-                                        <div class="price-frame-header">DAFTAR HARGA PROMO</div>
+                                        <div class="price-frame-header" data-i18n="pr.card1.header">DAFTAR HARGA PROMO</div>
                                         <ul class="price-frame-body">
-                                            <li><span>• 1 - 2 Pcs</span> <strong>Rp 10.000 / pcs</strong></li>
-                                            <li><span>• 3 - 9 Pcs (&gt;3 &lt;10)</span> <strong>Rp 8.500 / pcs</strong></li>
-                                            <li><span>• ≥ 10 Pcs</span> <strong>Rp 8.000 / pcs</strong></li>
-                                            <li><span>• Harga Reseller</span> <strong>Hubungi Pribadi</strong></li>
+                                            <li><span data-i18n="pr.card1.r1">• 1 - 2 Pcs</span> <strong>Rp 10.000 / pcs</strong></li>
+                                            <li><span data-i18n="pr.card1.r2">• 3 - 9 Pcs (&gt;3 &lt;10)</span> <strong>Rp 8.500 / pcs</strong></li>
+                                            <li><span data-i18n="pr.card1.r3">• ≥ 10 Pcs</span> <strong>Rp 8.000 / pcs</strong></li>
+                                            <li><span data-i18n="pr.rReseller">• Harga Reseller</span> <strong data-i18n="pr.rResellerVal">Hubungi Pribadi</strong></li>
                                         </ul>
                                     </div>
 
-                                    <div class="poster-footer-badge">100% Alami • Tanpa Bahan Kimia</div>
+                                    <div class="poster-footer-badge" data-i18n="pr.badge">100% Alami • Tanpa Bahan Kimia</div>
                                 </div>
 
                                 <button onclick="bukaHalaman('pesan', 'Reguler')" class="btn-poster-order">
-                                    <i class="fa-brands fa-whatsapp"></i> PESAN REGULER
+                                    <i class="fa-brands fa-whatsapp"></i> <span data-i18n="pr.card1.btn">PESAN REGULER</span>
                                 </button>
                             </div>
                         </div>
@@ -1723,23 +1780,23 @@
                             <div class="poster-card-inner">
                                 <div>
                                     <div class="poster-title">ECO ENZYME NONI</div>
-                                    <div class="poster-subtitle">Ukuran Besar • Big Size (Ukiran Motif Bunga)</div>
+                                    <div class="poster-subtitle" data-i18n="pr.card2.sub">Ukuran Besar • Big Size (Ukiran Motif Bunga)</div>
 
                                     <div class="price-frame">
-                                        <div class="price-frame-header">DAFTAR HARGA PROMO (BIG SIZE)</div>
+                                        <div class="price-frame-header" data-i18n="pr.card2.header">DAFTAR HARGA PROMO (BIG SIZE)</div>
                                         <ul class="price-frame-body">
-                                            <li><span>• Harga Normal</span> <strong style="text-decoration:line-through; color:#777;">Rp 15.000 / pcs</strong></li>
-                                            <li><span>• HARGA PROMO</span> <strong>Rp 13.500 / pcs</strong></li>
-                                            <li><span>• Harga Reseller</span> <strong>Hubungi Pribadi</strong></li>
-                                            <li><span>• Keunggulan</span> <strong>Lebih Besar & Awet</strong></li>
+                                            <li><span data-i18n="pr.card2.r1">• Harga Normal</span> <strong style="text-decoration:line-through; color:#777;">Rp 15.000 / pcs</strong></li>
+                                            <li><span data-i18n="pr.card2.r2">• HARGA PROMO</span> <strong>Rp 13.500 / pcs</strong></li>
+                                            <li><span data-i18n="pr.rReseller">• Harga Reseller</span> <strong data-i18n="pr.rResellerVal">Hubungi Pribadi</strong></li>
+                                            <li><span data-i18n="pr.card2.r4">• Keunggulan</span> <strong data-i18n="pr.card2.r4v">Lebih Besar &amp; Awet</strong></li>
                                         </ul>
                                     </div>
 
-                                    <div class="poster-footer-badge">100% Alami • Tanpa Bahan Kimia</div>
+                                    <div class="poster-footer-badge" data-i18n="pr.badge">100% Alami • Tanpa Bahan Kimia</div>
                                 </div>
 
                                 <button onclick="bukaHalaman('pesan', 'Big Size')" class="btn-poster-order">
-                                    <i class="fa-brands fa-whatsapp"></i> PESAN BIG SIZE
+                                    <i class="fa-brands fa-whatsapp"></i> <span data-i18n="pr.card2.btn">PESAN BIG SIZE</span>
                                 </button>
                             </div>
                         </div>
@@ -1753,9 +1810,9 @@
         ========================================================== -->
         <section id="page-pesan" class="page-view">
             <div class="pesan-top-banner">
-                <span class="kicker"><i class="fa-solid fa-wand-magic-sparkles"></i> Pemesanan Mudah 3 Langkah</span>
-                <h2>Formulir Pesan WhatsApp</h2>
-                <p>Pilih varian, atur jumlah, lalu klik tombol hijau di Ringkasan Pesanan. Pesan otomatis terisi rapi di WhatsApp.</p>
+                <span class="kicker"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="o.kicker">Pemesanan Mudah 3 Langkah</span></span>
+                <h2 data-i18n="o.h2">Formulir Pesan WhatsApp</h2>
+                <p data-i18n="o.p">Pilih varian, atur jumlah, lalu klik tombol hijau di Ringkasan Pesanan. Pesan otomatis terisi rapi di WhatsApp.</p>
             </div>
 
             <div class="section-cream" style="padding-top: 1rem;">
@@ -1764,22 +1821,22 @@
                         <div class="howto-item">
                             <div class="howto-num">1</div>
                             <div>
-                                <strong>Pilih Varian Sabun</strong>
-                                <small>Reguler (bulat) atau Big Size (motif bunga)</small>
+                                <strong data-i18n="o.how1.t">Pilih Varian Sabun</strong>
+                                <small data-i18n="o.how1.d">Reguler (bulat) atau Big Size (motif bunga)</small>
                             </div>
                         </div>
                         <div class="howto-item">
                             <div class="howto-num">2</div>
                             <div>
-                                <strong>Atur Jumlah & Isi Nama</strong>
-                                <small>Harga total & diskon langsung terhitung otomatis</small>
+                                <strong data-i18n="o.how2.t">Atur Jumlah &amp; Isi Nama</strong>
+                                <small data-i18n="o.how2.d">Harga total &amp; diskon langsung terhitung otomatis</small>
                             </div>
                         </div>
                         <div class="howto-item">
                             <div class="howto-num">3</div>
                             <div>
-                                <strong>Kirim ke WhatsApp</strong>
-                                <small>Tekan tombol hijau, lalu kirim chat ke admin</small>
+                                <strong data-i18n="o.how3.t">Kirim ke WhatsApp</strong>
+                                <small data-i18n="o.how3.d">Tekan tombol hijau, lalu kirim chat ke admin</small>
                             </div>
                         </div>
                     </div>
@@ -1790,20 +1847,20 @@
                             <div class="step-section">
                                 <div class="step-title-row">
                                     <div class="step-title-num">1</div>
-                                    <span class="step-heading">Pilih Varian Sabun</span>
+                                    <span class="step-heading" data-i18n="o.step1">Pilih Varian Sabun</span>
                                 </div>
-                                <div class="step-subhint">Klik salah satu kotak varian di bawah ini.</div>
+                                <div class="step-subhint" data-i18n="o.step1.sub">Klik salah satu kotak varian di bawah ini.</div>
 
                                 <div class="variant-radio-grid">
                                     <label class="radio-card active" id="cardReguler">
                                         <div class="radio-top">
                                             <div class="radio-top-left">
                                                 <input type="radio" name="varian" value="Reguler" checked onchange="updatePilihan()">
-                                                <strong>Reguler (Bulat)</strong>
+                                                <strong data-i18n="o.varReg.title">Reguler (Bulat)</strong>
                                             </div>
                                             <span class="radio-price">Rp 10.000</span>
                                         </div>
-                                        <div class="radio-desc">
+                                        <div class="radio-desc" data-i18n="o.varReg.desc">
                                             1–2 pcs Rp 10.000 • 3–9 pcs Rp 8.500 • ≥10 pcs Rp 8.000.
                                         </div>
                                     </label>
@@ -1812,12 +1869,12 @@
                                         <div class="radio-top">
                                             <div class="radio-top-left">
                                                 <input type="radio" name="varian" value="Big Size" onchange="updatePilihan()">
-                                                <strong>Big Size (Ukiran Bunga)</strong>
+                                                <strong data-i18n="o.varBig.title">Big Size (Ukiran Bunga)</strong>
                                             </div>
                                             <span class="radio-price">Rp 13.500</span>
                                         </div>
-                                        <div class="radio-desc">
-                                            Ukuran lebih besar & tebal dengan ukiran motif bunga & daun. Hemat Rp 1.500/pcs (normal Rp 15.000).
+                                        <div class="radio-desc" data-i18n="o.varBig.desc">
+                                            Ukuran lebih besar &amp; tebal dengan ukiran motif bunga &amp; daun. Hemat Rp 1.500/pcs (normal Rp 15.000).
                                         </div>
                                     </label>
                                 </div>
@@ -1827,7 +1884,7 @@
                             <div class="step-section">
                                 <div class="step-title-row">
                                     <div class="step-title-num">2</div>
-                                    <label for="jumlah" class="step-heading">Tentukan Jumlah Pesanan (Pcs)</label>
+                                    <label for="jumlah" class="step-heading" data-i18n="o.step2">Tentukan Jumlah Pesanan (Pcs)</label>
                                 </div>
 
                                 <div class="qty-stepper-wrap">
@@ -1837,10 +1894,10 @@
                                         <button type="button" class="qty-btn" onclick="ubahQty(1)" aria-label="Tambah jumlah">+</button>
                                     </div>
                                     <div class="quick-qty-btns">
-                                        <button type="button" class="qty-chip" onclick="setQty(1)">1 pcs</button>
-                                        <button type="button" class="qty-chip" onclick="setQty(3)">3 pcs</button>
-                                        <button type="button" class="qty-chip" onclick="setQty(10)">10 pcs (Grosir)</button>
-                                        <button type="button" class="qty-chip" onclick="setQty(12)">12 pcs (Grosir)</button>
+                                        <button type="button" class="qty-chip" onclick="setQty(1)" data-i18n="o.chip1">1 pcs</button>
+                                        <button type="button" class="qty-chip" onclick="setQty(3)" data-i18n="o.chip3">3 pcs</button>
+                                        <button type="button" class="qty-chip" onclick="setQty(10)" data-i18n="o.chip10">10 pcs (Grosir)</button>
+                                        <button type="button" class="qty-chip" onclick="setQty(12)" data-i18n="o.chip12">12 pcs (Grosir)</button>
                                     </div>
                                 </div>
 
@@ -1853,18 +1910,18 @@
                             <div class="step-section">
                                 <div class="step-title-row">
                                     <div class="step-title-num">3</div>
-                                    <span class="step-heading">Isi Nama & Alamat Pengiriman</span>
+                                    <span class="step-heading" data-i18n="o.step3">Isi Nama &amp; Alamat Pengiriman</span>
                                 </div>
-                                <div class="step-subhint">Opsional, membantu admin menyiapkan pengiriman lebih cepat.</div>
+                                <div class="step-subhint" data-i18n="o.step3.sub">Opsional, membantu admin menyiapkan pengiriman lebih cepat.</div>
 
                                 <div class="input-row-2">
                                     <div class="field-group">
-                                        <label for="nama">Nama Pemesan</label>
-                                        <input type="text" id="nama" class="input-field" placeholder="Contoh: Ibu Sari / Kak Budi">
+                                        <label for="nama" data-i18n="o.nama.label">Nama Pemesan</label>
+                                        <input type="text" id="nama" class="input-field" placeholder="Contoh: Ibu Sari / Kak Budi" data-i18n-placeholder="o.nama.ph">
                                     </div>
                                     <div class="field-group">
-                                        <label for="catatan">Kota / Alamat / Catatan</label>
-                                        <input type="text" id="catatan" class="input-field" placeholder="Contoh: Bandung, minta info ongkir">
+                                        <label for="catatan" data-i18n="o.catatan.label">Kota / Alamat / Catatan</label>
+                                        <input type="text" id="catatan" class="input-field" placeholder="Contoh: Bandung, minta info ongkir" data-i18n-placeholder="o.catatan.ph">
                                     </div>
                                 </div>
                             </div>
@@ -1873,43 +1930,44 @@
                         <!-- KOLOM KANAN: RINGKASAN PESANAN -->
                         <div class="summary-card" id="receiptBox">
                             <div class="summary-header">
-                                <h3><i class="fa-solid fa-receipt"></i> Ringkasan Pesanan</h3>
-                                <span class="summary-badge-live">OTOMATIS</span>
+                                <h3><i class="fa-solid fa-receipt"></i> <span data-i18n="o.sum.title">Ringkasan Pesanan</span></h3>
+                                <span class="summary-badge-live" data-i18n="o.sum.badge">OTOMATIS</span>
                             </div>
 
                             <div class="summary-body">
                                 <div class="receipt-row">
-                                    <span>Varian Dipilih</span>
+                                    <span data-i18n="o.sum.varian">Varian Dipilih</span>
                                     <strong id="ringkasVarian">Eco Enzyme Noni (Reguler)</strong>
                                 </div>
                                 <div class="receipt-row">
-                                    <span>Jumlah</span>
+                                    <span data-i18n="o.sum.jumlah">Jumlah</span>
                                     <strong id="ringkasJumlah">1 pcs</strong>
                                 </div>
                                 <div class="receipt-row">
-                                    <span>Harga Satuan</span>
+                                    <span data-i18n="o.sum.satuan">Harga Satuan</span>
                                     <strong id="ringkasSatuan">Rp 10.000 / pcs</strong>
                                 </div>
 
                                 <div class="receipt-total-box">
-                                    <small>Estimasi Total Harga (Belum termasuk ongkir)</small>
+                                    <small data-i18n="o.sum.totalSmall">Estimasi Total Harga (Belum termasuk ongkir)</small>
                                     <div class="total-amount" id="ringkasTotal">Rp 10.000</div>
-                                    <div class="total-note">Total akhir + ongkir akan dikonfirmasi admin via WhatsApp.</div>
+                                    <div class="total-note" data-i18n="o.sum.note">Total akhir + ongkir akan dikonfirmasi admin via WhatsApp.</div>
                                 </div>
                             </div>
 
                             <div class="summary-action-area">
                                 <button type="button" class="btn-wa-big" onclick="kirimKeWA()">
-                                    <i class="fa-brands fa-whatsapp"></i> Kirim Pesanan ke WhatsApp
+                                    <i class="fa-brands fa-whatsapp"></i> <span data-i18n="o.btnWa">Kirim Pesanan ke WhatsApp</span>
                                 </button>
 
                                 <div class="wa-helper-text">
                                     <i class="fa-solid fa-circle-info"></i>
-                                    <span>Setelah tombol diklik, aplikasi WhatsApp akan terbuka dengan pesan yang sudah terisi otomatis. Anda tinggal menekan tombol <strong>Kirim</strong>.</span>
+                                    <span data-i18n-html="o.helper">Setelah tombol diklik, aplikasi WhatsApp akan terbuka dengan pesan yang sudah terisi otomatis. Anda tinggal menekan tombol <strong>Kirim</strong>.</span>
                                 </div>
 
                                 <div class="reseller-box">
-                                    Mau beli banyak untuk dijual lagi? <a href="#" id="linkReseller">Chat Harga Reseller</a>
+                                    <span data-i18n="o.resellerText">Mau beli banyak untuk dijual lagi?</span>
+                                    <a href="#" id="linkReseller" data-i18n="o.resellerLink">Chat Harga Reseller</a>
                                 </div>
                             </div>
                         </div>
@@ -1948,7 +2006,7 @@
             </svg>
         </div>
         <div class="footer-brand">SABUN NONI</div>
-        <p>Eco Enzyme Noni — Sabun Alami Cold-Process</p>
+        <p data-i18n="f.tag">Eco Enzyme Noni — Sabun Alami Cold-Process</p>
         <p style="margin-top:0.4rem; font-size:0.7rem; opacity:0.65;">&copy; <span id="tahun"></span> Sabun Noni.</p>
     </footer>
 
@@ -1961,10 +2019,497 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script>
+        /* ============================================================
+           KAMUS BAHASA / TRANSLATION DICTIONARY
+        ============================================================ */
+        const I18N = {
+            id: {
+                "meta.title": "Sabun Noni - Promo Tahun Baru | Eco Enzyme Noni 100% Alami",
+
+                "nav.home": "Beranda",
+                "nav.benefits": "Manfaat",
+                "nav.price": "Harga Promo",
+                "nav.order": "Pesan",
+                "nav.orderWa": "Pesan WA",
+                "nav.mobileBenefits": "Manfaat & Bahan",
+                "nav.mobileOrder": "Halaman Pesan",
+                "nav.mobileWa": "Pesan Sekarang via WA",
+
+                "hero.ribbonTop": "PROMO TAHUN BARU",
+                "hero.ribbonSub": "SPESIAL AWAL TAHUN",
+                "hero.subtitle": "Sabun Alami • Cold Process Soap Bar",
+                "hero.desc": "Awali tahun baru dengan kulit lebih terawat secara alami! Perpaduan Ecoenzyme, Buah Mengkudu, Daun Kelor & Coconut Oil yang lembut, melembapkan, dan bebas bahan kimia berbahaya.",
+                "hero.trust1": "100% Bahan Alami",
+                "hero.trust2": "Cold-Process",
+                "hero.trust3": "Aman Keluarga",
+                "hero.btnPrice": "Lihat Harga Promo",
+                "hero.btnOrder": "Pesan Sekarang",
+
+                "strip.text": "<i class=\"fa-solid fa-bolt\"></i> PROMO AWAL TAHUN: Reguler mulai <strong>Rp 8.000/pcs</strong> (beli ≥10 pcs) • Big Size <strong>Rp 13.500/pcs</strong> (Hemat Rp 1.500) <i class=\"fa-solid fa-bolt\"></i>",
+
+                "shape.kicker": "Bentuk & Varian Sabun",
+                "shape.h2": "2 Pilihan Bentuk Sabun Asli",
+                "shape.p": "Perhatikan perbedaan bentuk fisik Reguler (bulat klasik) dan Big Size (ukiran motif bunga) sebelum memesan.",
+
+                "shape.reg.tag": "<i class=\"fa-solid fa-circle\"></i> Varian Reguler",
+                "shape.reg.h3": "Eco Enzyme Noni — Reguler",
+                "shape.reg.p": "Bentuk <strong>bulat klasik</strong> dengan bintik serat alami, dikemas kotak kertas kraft berjendela transparan & pita hijau NONI.",
+                "shape.reg.fbTitle": "Eco Enzyme Noni — Reguler",
+                "shape.reg.fbSub": "Sabun bulat klasik dengan bintik serat alami",
+                "shape.reg.spec1": "<strong>Bentuk:</strong> Bulat klasik dengan bintik serat alami",
+                "shape.reg.spec2": "<strong>Kemasan:</strong> Box kertas kraft + jendela transparan & label hijau NONI",
+                "shape.reg.spec3": "<strong>Harga:</strong> 1–2 pcs Rp 10.000 • 3–9 pcs Rp 8.500 • ≥10 pcs Rp 8.000",
+                "shape.reg.btn": "Pesan Varian Reguler",
+
+                "shape.big.tag": "<i class=\"fa-solid fa-star\"></i> Ukuran Besar • Best Seller",
+                "shape.big.h3": "Eco Enzyme Noni — Big Size",
+                "shape.big.p": "Ukuran lebih besar dengan <strong>ukiran motif bunga & daun</strong> yang cantik di permukaan sabun. Lebih awet & hemat!",
+                "shape.big.fbTitle": "Eco Enzyme Noni — Big Size",
+                "shape.big.fbSub": "Ukiran motif bunga & daun",
+                "shape.big.spec1": "<strong>Bentuk:</strong> Ukuran besar dengan ukiran motif bunga & daun",
+                "shape.big.spec2": "<strong>Kemasan:</strong> Box kertas kraft + jendela transparan & label hijau NONI",
+                "shape.big.spec3": "<strong>Cocok untuk:</strong> Pemakaian rutin seluruh keluarga (lebih awet)",
+                "shape.big.btn": "Pesan Varian Big Size",
+
+                "cta1.h3": "🔥 Stok Promo Awal Tahun Terbatas!",
+                "cta1.p": "Dapatkan harga spesial mulai Rp 8.000/pcs atau Big Size Rp 13.500/pcs sebelum promo berakhir.",
+                "cta1.btn1": "Cek Daftar Harga",
+                "cta1.btn2": "Pesan via WhatsApp",
+
+                "m.badge": "Khasiat Lengkap & Teruji Alami",
+                "m.h2": "6 Manfaat Utama Eco Enzyme Noni",
+                "m.p": "Dibuat melalui proses cold-process agar kandungan aktif bahan alami bekerja maksimal, lembut, dan nyaman di kulit setiap hari.",
+                "m.pill1": "Hidrasi Alami",
+                "m.pill2": "Menutrisi Kulit",
+                "m.pill3": "Bebas Kimia Keras",
+
+                "m.b1.h3": "Melembapkan Mendalam",
+                "m.b1.p": "Coconut oil alami kaya asam lemak yang membantu mengunci kelembapan kulit setelah mandi. Kulit terasa kenyal, lembut, dan tidak tertarik atau kering meski dipakai setiap hari.",
+                "m.b1.tag": "Hidrasi Alami",
+
+                "m.b2.h3": "Menghaluskan & Menutrisi",
+                "m.b2.p": "Ekstrak buah mengkudu (noni) dan daun kelor mengandung nutrisi serta antioksidan alami yang membantu merawat tekstur kulit agar tampak lebih halus, segar, dan sehat bercahaya.",
+                "m.b2.tag": "Nutrisi Noni & Kelor",
+
+                "m.b3.h3": "Membersihkan Lembut",
+                "m.b3.p": "Ecoenzyme hasil fermentasi membantu membersihkan kotoran, keringat, dan minyak berlebih secara lembut tanpa merusak skin barrier atau menghilangkan minyak pelindung alami kulit.",
+                "m.b3.tag": "Pembersihan Lembut",
+
+                "m.b4.h3": "Menenangkan Kulit",
+                "m.b4.p": "Formulasi 100% bahan alami tanpa bahan kimia keras membantu mengurangi rasa tidak nyaman pada kulit sensitif, sehingga lebih nyaman dan aman dipakai untuk mandi harian.",
+                "m.b4.tag": "Ramah Kulit Sensitif",
+
+                "m.b5.h3": "Aman untuk Keluarga",
+                "m.b5.p": "Bebas pewarna sintetis dan deterjen keras. Cocok dijadikan stok perawatan harian seluruh anggota keluarga di rumah maupun ide kado sehat untuk orang terdekat.",
+                "m.b5.tag": "Aman Harian",
+
+                "m.b6.h3": "Lebih Awet & Ramah Lingkungan",
+                "m.b6.p": "Sabun batang cold-process Big Size lebih tahan lama dibanding sabun cair. Kemasan kertas kraft & bahan biodegradable membuatnya lebih ramah lingkungan.",
+                "m.b6.tag": "Eco Friendly",
+
+                "m.bahan.kicker": "Formulasi Alami",
+                "m.bahan.h2": "4 Perpaduan Bahan Utama Pilihan",
+                "m.bahan.p": "Setiap bahan dipilih dengan peran spesifik untuk membersihkan sekaligus merawat kulit.",
+
+                "m.ing1.name": "1. Eco Enzyme Fermentasi",
+                "m.ing1.role": "Pembersih Lembut",
+                "m.ing1.p": "Hasil fermentasi alami organik yang kaya enzim aktif. Membantu mengangkat kotoran dan minyak berlebih di permukaan kulit secara lembut serta menjaga kesegaran kulit setelah mandi.",
+
+                "m.ing2.name": "2. Buah Mengkudu (Noni)",
+                "m.ing2.role": "Menutrisi",
+                "m.ing2.p": "Buah legendaris yang kaya senyawa bermanfaat dan antioksidan untuk membantu merawat kesehatan kulit, menutrisi, serta menjaga penampilan kulit tampak lebih halus dan segar.",
+
+                "m.ing3.name": "3. Daun Kelor (Moringa)",
+                "m.ing3.role": "Antioksidan",
+                "m.ing3.p": "Mengandung antioksidan, vitamin, dan mineral alami yang membantu melindungi kulit dari radikal bebas serta mendukung kulit tetap tampak sehat dan bercahaya.",
+
+                "m.ing4.name": "4. Coconut Oil (Minyak Kelapa)",
+                "m.ing4.role": "Pelembap",
+                "m.ing4.p": "Memberikan busa lembut alami sekaligus melembapkan intensif. Melapisi kulit dengan kelembapan alami agar tidak kering atau pecah-pecah setelah pemakaian rutin.",
+
+                "m.cmp.h3": "Kenapa Memilih Sabun Cold-Process Alami?",
+                "m.cmp.ours.h4": "Eco Enzyme Noni",
+                "m.cmp.others.h4": "Sabun Pabrik / Detergen Biasa",
+                "m.cmp.ours1": "Ecoenzyme, Mengkudu, Kelor & Coconut Oil asli",
+                "m.cmp.ours2": "Melembapkan, kulit tidak kering setelah mandi",
+                "m.cmp.ours3": "Glycerin alami terjaga (tidak diekstrak keluar)",
+                "m.cmp.ours4": "Kemasan kertas kraft ramah lingkungan & awet",
+                "m.cmp.others1": "Deterjen keras & bahan kimia sintetis",
+                "m.cmp.others2": "Sering membuat kulit kering atau kusam",
+                "m.cmp.others3": "Glycerin biasanya diambil untuk industri",
+                "m.cmp.others4": "Kemasan plastik sekali pakai",
+
+                "m.step.kicker": "Tips Pemakaian",
+                "m.step.h2": "Cara Pakai Agar Hasil Maksimal",
+                "m.step.p": "Cukup 3 langkah sederhana saat mandi sehari-hari.",
+                "m.step1.h4": "Basahi & Busakan",
+                "m.step1.p": "Basahi sabun dengan air, gosok lembut di telapak tangan hingga muncul busa halus alami.",
+                "m.step2.h4": "Pijat Lembut ke Kulit",
+                "m.step2.p": "Usapkan ke seluruh tubuh secara merata, diamkan sebentar agar nutrisi alami meresap.",
+                "m.step3.h4": "Bilas & Simpan Kering",
+                "m.step3.p": "Bilas dengan air bersih. Simpan sabun di tempat kering berlubang agar lebih awet.",
+
+                "cta2.h3": "Ingin Kulit Lebih Lembut & Terawat Alami?",
+                "cta2.p": "Pesan varian Reguler atau Big Size sekarang dengan harga Promo Tahun Baru.",
+                "cta2.btn1": "Lihat Harga Promo",
+                "cta2.btn2": "Pesan Sekarang",
+
+                "pr.kicker": "Promo Awal Tahun",
+                "pr.h2": "Daftar Harga Promo Tahun Baru",
+                "pr.p": "Klik tombol pesan untuk langsung membuka halaman formulir pesanan.",
+                "pr.card1.sub": "Cold Process Soap Bar (Reguler)",
+                "pr.card1.header": "DAFTAR HARGA PROMO",
+                "pr.card1.r1": "• 1 - 2 Pcs",
+                "pr.card1.r2": "• 3 - 9 Pcs (>3 <10)",
+                "pr.card1.r3": "• ≥ 10 Pcs",
+                "pr.card1.btn": "PESAN REGULER",
+                "pr.card2.sub": "Ukuran Besar • Big Size (Ukiran Motif Bunga)",
+                "pr.card2.header": "DAFTAR HARGA PROMO (BIG SIZE)",
+                "pr.card2.r1": "• Harga Normal",
+                "pr.card2.r2": "• HARGA PROMO",
+                "pr.card2.r4": "• Keunggulan",
+                "pr.card2.r4v": "Lebih Besar & Awet",
+                "pr.card2.btn": "PESAN BIG SIZE",
+                "pr.rReseller": "• Harga Reseller",
+                "pr.rResellerVal": "Hubungi Pribadi",
+                "pr.badge": "100% Alami • Tanpa Bahan Kimia",
+
+                "o.kicker": "Pemesanan Mudah 3 Langkah",
+                "o.h2": "Formulir Pesan WhatsApp",
+                "o.p": "Pilih varian, atur jumlah, lalu klik tombol hijau di Ringkasan Pesanan. Pesan otomatis terisi rapi di WhatsApp.",
+                "o.how1.t": "Pilih Varian Sabun",
+                "o.how1.d": "Reguler (bulat) atau Big Size (motif bunga)",
+                "o.how2.t": "Atur Jumlah & Isi Nama",
+                "o.how2.d": "Harga total & diskon langsung terhitung otomatis",
+                "o.how3.t": "Kirim ke WhatsApp",
+                "o.how3.d": "Tekan tombol hijau, lalu kirim chat ke admin",
+
+                "o.step1": "Pilih Varian Sabun",
+                "o.step1.sub": "Klik salah satu kotak varian di bawah ini.",
+                "o.varReg.title": "Reguler (Bulat)",
+                "o.varReg.desc": "1–2 pcs Rp 10.000 • 3–9 pcs Rp 8.500 • ≥10 pcs Rp 8.000.",
+                "o.varBig.title": "Big Size (Ukiran Bunga)",
+                "o.varBig.desc": "Ukuran lebih besar & tebal dengan ukiran motif bunga & daun. Hemat Rp 1.500/pcs (normal Rp 15.000).",
+
+                "o.step2": "Tentukan Jumlah Pesanan (Pcs)",
+                "o.chip1": "1 pcs",
+                "o.chip3": "3 pcs",
+                "o.chip10": "10 pcs (Grosir)",
+                "o.chip12": "12 pcs (Grosir)",
+
+                "o.step3": "Isi Nama & Alamat Pengiriman",
+                "o.step3.sub": "Opsional, membantu admin menyiapkan pengiriman lebih cepat.",
+                "o.nama.label": "Nama Pemesan",
+                "o.nama.ph": "Contoh: Ibu Sari / Kak Budi",
+                "o.catatan.label": "Kota / Alamat / Catatan",
+                "o.catatan.ph": "Contoh: Bandung, minta info ongkir",
+
+                "o.sum.title": "Ringkasan Pesanan",
+                "o.sum.badge": "OTOMATIS",
+                "o.sum.varian": "Varian Dipilih",
+                "o.sum.jumlah": "Jumlah",
+                "o.sum.satuan": "Harga Satuan",
+                "o.sum.totalSmall": "Estimasi Total Harga (Belum termasuk ongkir)",
+                "o.sum.note": "Total akhir + ongkir akan dikonfirmasi admin via WhatsApp.",
+                "o.btnWa": "Kirim Pesanan ke WhatsApp",
+                "o.helper": "Setelah tombol diklik, aplikasi WhatsApp akan terbuka dengan pesan yang sudah terisi otomatis. Anda tinggal menekan tombol <strong>Kirim</strong>.",
+                "o.resellerText": "Mau beli banyak untuk dijual lagi?",
+                "o.resellerLink": "Chat Harga Reseller",
+
+                "f.tag": "Eco Enzyme Noni — Sabun Alami Cold-Process",
+
+                "js.tierReg12": "Harga Reguler 1-2 pcs: Rp 10.000 / pcs",
+                "js.tierReg39": "Diskon Reguler 3-9 pcs: Rp 8.500 / pcs",
+                "js.tierReg10": "Diskon Grosir Reguler ≥ 10 pcs: Rp 8.000 / pcs",
+                "js.tierBig": "Promo Big Size: Rp 13.500 / pcs (Hemat Rp 1.500/pcs)",
+                "js.varReg": "Eco Enzyme Noni (Reguler)",
+                "js.varBig": "Eco Enzyme Noni (Big Size - Motif Bunga)",
+                "js.waIntro": "Halo *Sabun Noni*, saya mau pesan dari Website Promo Tahun Baru:",
+                "js.waVarian": "🛒 *Varian:*",
+                "js.waJumlah": "🔢 *Jumlah:*",
+                "js.waSatuan": "🏷️ *Harga Satuan:*",
+                "js.waTotal": "💰 *Estimasi Total:*",
+                "js.waNama": "👤 *Nama Pemesan:*",
+                "js.waAlamat": "📍 *Alamat / Catatan:*",
+                "js.waClosing": "Mohon konfirmasi stok dan ongkirnya ya. Terima kasih! 🌿✨",
+                "js.pesanUmum": "Halo Sabun Noni, saya ingin bertanya tentang Eco Enzyme Noni (Promo Tahun Baru).",
+                "js.pesanReseller": "Halo Sabun Noni, saya tertarik menjadi Reseller Eco Enzyme Noni. Mohon info harga reseller."
+            },
+
+            en: {
+                "meta.title": "Sabun Noni - New Year Promo | Eco Enzyme Noni 100% Natural",
+
+                "nav.home": "Home",
+                "nav.benefits": "Benefits",
+                "nav.price": "Promo Price",
+                "nav.order": "Order",
+                "nav.orderWa": "Order via WA",
+                "nav.mobileBenefits": "Benefits & Ingredients",
+                "nav.mobileOrder": "Order Page",
+                "nav.mobileWa": "Order Now via WA",
+
+                "hero.ribbonTop": "NEW YEAR PROMO",
+                "hero.ribbonSub": "EARLY YEAR SPECIAL",
+                "hero.subtitle": "Natural Soap • Cold Process Soap Bar",
+                "hero.desc": "Start the new year with naturally cared-for skin! A blend of Eco-enzyme, Noni Fruit, Moringa Leaves & Coconut Oil that is gentle, moisturizing, and free from harmful chemicals.",
+                "hero.trust1": "100% Natural Ingredients",
+                "hero.trust2": "Cold-Process",
+                "hero.trust3": "Family Safe",
+                "hero.btnPrice": "See Promo Prices",
+                "hero.btnOrder": "Order Now",
+
+                "strip.text": "<i class=\"fa-solid fa-bolt\"></i> NEW YEAR PROMO: Regular from <strong>Rp 8.000/pcs</strong> (buy ≥10 pcs) • Big Size <strong>Rp 13.500/pcs</strong> (Save Rp 1.500) <i class=\"fa-solid fa-bolt\"></i>",
+
+                "shape.kicker": "Soap Shape & Variants",
+                "shape.h2": "2 Original Soap Shapes",
+                "shape.p": "Note the physical difference between Regular (classic round) and Big Size (floral carving) before ordering.",
+
+                "shape.reg.tag": "<i class=\"fa-solid fa-circle\"></i> Regular Variant",
+                "shape.reg.h3": "Eco Enzyme Noni — Regular",
+                "shape.reg.p": "A <strong>classic round</strong> shape with natural fiber specks, packed in a kraft paper box with a transparent window & green NONI ribbon.",
+                "shape.reg.fbTitle": "Eco Enzyme Noni — Regular",
+                "shape.reg.fbSub": "Classic round soap with natural fiber specks",
+                "shape.reg.spec1": "<strong>Shape:</strong> Classic round with natural fiber specks",
+                "shape.reg.spec2": "<strong>Packaging:</strong> Kraft paper box + transparent window & green NONI label",
+                "shape.reg.spec3": "<strong>Price:</strong> 1–2 pcs Rp 10.000 • 3–9 pcs Rp 8.500 • ≥10 pcs Rp 8.000",
+                "shape.reg.btn": "Order Regular Variant",
+
+                "shape.big.tag": "<i class=\"fa-solid fa-star\"></i> Large Size • Best Seller",
+                "shape.big.h3": "Eco Enzyme Noni — Big Size",
+                "shape.big.p": "Larger size with beautiful <strong>floral & leaf carving</strong> on the soap surface. Longer lasting & more economical!",
+                "shape.big.fbTitle": "Eco Enzyme Noni — Big Size",
+                "shape.big.fbSub": "Floral & leaf carving",
+                "shape.big.spec1": "<strong>Shape:</strong> Large size with floral & leaf carving",
+                "shape.big.spec2": "<strong>Packaging:</strong> Kraft paper box + transparent window & green NONI label",
+                "shape.big.spec3": "<strong>Great for:</strong> Daily use for the whole family (lasts longer)",
+                "shape.big.btn": "Order Big Size Variant",
+
+                "cta1.h3": "🔥 Limited New Year Promo Stock!",
+                "cta1.p": "Get special prices from Rp 8.000/pcs or Big Size Rp 13.500/pcs before the promo ends.",
+                "cta1.btn1": "View Price List",
+                "cta1.btn2": "Order via WhatsApp",
+
+                "m.badge": "Complete & Naturally Tested Benefits",
+                "m.h2": "6 Main Benefits of Eco Enzyme Noni",
+                "m.p": "Made through a cold-process method so the active natural ingredients work at their best, gentle and comfortable on the skin every day.",
+                "m.pill1": "Natural Hydration",
+                "m.pill2": "Nourishes Skin",
+                "m.pill3": "Free from Harsh Chemicals",
+
+                "m.b1.h3": "Deep Moisturizing",
+                "m.b1.p": "Natural coconut oil is rich in fatty acids that help lock in skin moisture after bathing. Skin feels supple, soft, and never tight or dry even with daily use.",
+                "m.b1.tag": "Natural Hydration",
+
+                "m.b2.h3": "Smooths & Nourishes",
+                "m.b2.p": "Noni fruit extract and moringa leaves contain natural nutrients and antioxidants that help care for skin texture so it looks smoother, fresher, and healthy-radiant.",
+                "m.b2.tag": "Noni & Moringa Nutrition",
+
+                "m.b3.h3": "Gentle Cleansing",
+                "m.b3.p": "Fermented eco-enzyme helps gently cleanse dirt, sweat, and excess oil without damaging the skin barrier or stripping the skin's natural protective oils.",
+                "m.b3.tag": "Gentle Cleansing",
+
+                "m.b4.h3": "Soothes Skin",
+                "m.b4.p": "A 100% natural formula without harsh chemicals helps reduce discomfort on sensitive skin, making it more comfortable and safe for daily bathing.",
+                "m.b4.tag": "Sensitive Skin Friendly",
+
+                "m.b5.h3": "Safe for the Family",
+                "m.b5.p": "Free from synthetic dyes and harsh detergents. Great as a daily care stock for the whole family at home or as a healthy gift for loved ones.",
+                "m.b5.tag": "Daily Safe",
+
+                "m.b6.h3": "Longer Lasting & Eco Friendly",
+                "m.b6.p": "Cold-process bar soap in Big Size lasts longer than liquid soap. Kraft paper packaging & biodegradable ingredients make it more environmentally friendly.",
+                "m.b6.tag": "Eco Friendly",
+
+                "m.bahan.kicker": "Natural Formula",
+                "m.bahan.h2": "4 Selected Main Ingredient Blends",
+                "m.bahan.p": "Each ingredient is chosen for a specific role to cleanse while caring for the skin.",
+
+                "m.ing1.name": "1. Fermented Eco Enzyme",
+                "m.ing1.role": "Gentle Cleanser",
+                "m.ing1.p": "A natural organic fermentation product rich in active enzymes. Helps lift dirt and excess oil from the skin surface gently while keeping the skin fresh after bathing.",
+
+                "m.ing2.name": "2. Noni Fruit",
+                "m.ing2.role": "Nourishing",
+                "m.ing2.p": "A legendary fruit rich in beneficial compounds and antioxidants to help care for skin health, nourish, and keep skin looking smoother and fresher.",
+
+                "m.ing3.name": "3. Moringa Leaves",
+                "m.ing3.role": "Antioxidant",
+                "m.ing3.p": "Contains natural antioxidants, vitamins, and minerals that help protect skin from free radicals and support healthy, radiant-looking skin.",
+
+                "m.ing4.name": "4. Coconut Oil",
+                "m.ing4.role": "Moisturizer",
+                "m.ing4.p": "Provides a gentle natural lather while deeply moisturizing. Coats the skin with natural moisture so it doesn't dry out or crack after regular use.",
+
+                "m.cmp.h3": "Why Choose Natural Cold-Process Soap?",
+                "m.cmp.ours.h4": "Eco Enzyme Noni",
+                "m.cmp.others.h4": "Factory Soap / Regular Detergent",
+                "m.cmp.ours1": "Real eco-enzyme, noni, moringa & coconut oil",
+                "m.cmp.ours2": "Moisturizes, skin doesn't feel dry after bathing",
+                "m.cmp.ours3": "Natural glycerin preserved (not extracted)",
+                "m.cmp.ours4": "Eco-friendly & durable kraft paper packaging",
+                "m.cmp.others1": "Harsh detergent & synthetic chemicals",
+                "m.cmp.others2": "Often leaves skin dry or dull",
+                "m.cmp.others3": "Glycerin is usually removed for industry",
+                "m.cmp.others4": "Single-use plastic packaging",
+
+                "m.step.kicker": "Usage Tips",
+                "m.step.h2": "How to Use for Best Results",
+                "m.step.p": "Just 3 simple steps during your daily shower.",
+                "m.step1.h4": "Wet & Lather",
+                "m.step1.p": "Wet the soap with water, rub gently in your palms until a fine natural lather appears.",
+                "m.step2.h4": "Massage Gently onto Skin",
+                "m.step2.p": "Apply evenly over the body, let it sit briefly so the natural nutrients absorb.",
+                "m.step3.h4": "Rinse & Store Dry",
+                "m.step3.p": "Rinse with clean water. Store the soap in a dry, perforated place so it lasts longer.",
+
+                "cta2.h3": "Want Softer, Naturally Cared-For Skin?",
+                "cta2.p": "Order the Regular or Big Size variant now at the New Year Promo price.",
+                "cta2.btn1": "See Promo Prices",
+                "cta2.btn2": "Order Now",
+
+                "pr.kicker": "New Year Promo",
+                "pr.h2": "New Year Promo Price List",
+                "pr.p": "Click the order button to open the order form page directly.",
+                "pr.card1.sub": "Cold Process Soap Bar (Regular)",
+                "pr.card1.header": "PROMO PRICE LIST",
+                "pr.card1.r1": "• 1 - 2 Pcs",
+                "pr.card1.r2": "• 3 - 9 Pcs (>3 <10)",
+                "pr.card1.r3": "• ≥ 10 Pcs",
+                "pr.card1.btn": "ORDER REGULAR",
+                "pr.card2.sub": "Large Size • Big Size (Floral Carving)",
+                "pr.card2.header": "PROMO PRICE LIST (BIG SIZE)",
+                "pr.card2.r1": "• Normal Price",
+                "pr.card2.r2": "• PROMO PRICE",
+                "pr.card2.r4": "• Advantage",
+                "pr.card2.r4v": "Bigger & Longer Lasting",
+                "pr.card2.btn": "ORDER BIG SIZE",
+                "pr.rReseller": "• Reseller Price",
+                "pr.rResellerVal": "Contact us privately",
+                "pr.badge": "100% Natural • No Harmful Chemicals",
+
+                "o.kicker": "Easy 3-Step Ordering",
+                "o.h2": "WhatsApp Order Form",
+                "o.p": "Choose a variant, set the quantity, then click the green button in the Order Summary. Your message will be auto-filled neatly in WhatsApp.",
+                "o.how1.t": "Choose Soap Variant",
+                "o.how1.d": "Regular (round) or Big Size (floral carving)",
+                "o.how2.t": "Set Quantity & Enter Name",
+                "o.how2.d": "Total price & discount calculated automatically",
+                "o.how3.t": "Send to WhatsApp",
+                "o.how3.d": "Press the green button, then send the chat to admin",
+
+                "o.step1": "Choose Soap Variant",
+                "o.step1.sub": "Click one of the variant boxes below.",
+                "o.varReg.title": "Regular (Round)",
+                "o.varReg.desc": "1–2 pcs Rp 10.000 • 3–9 pcs Rp 8.500 • ≥10 pcs Rp 8.000.",
+                "o.varBig.title": "Big Size (Floral Carving)",
+                "o.varBig.desc": "Larger & thicker with floral & leaf carving. Save Rp 1.500/pcs (normal Rp 15.000).",
+
+                "o.step2": "Set Order Quantity (Pcs)",
+                "o.chip1": "1 pc",
+                "o.chip3": "3 pcs",
+                "o.chip10": "10 pcs (Wholesale)",
+                "o.chip12": "12 pcs (Wholesale)",
+
+                "o.step3": "Enter Name & Shipping Address",
+                "o.step3.sub": "Optional, helps admin prepare shipping faster.",
+                "o.nama.label": "Buyer Name",
+                "o.nama.ph": "e.g. Mrs. Sari / Mr. Budi",
+                "o.catatan.label": "City / Address / Notes",
+                "o.catatan.ph": "e.g. Bandung, please send shipping info",
+
+                "o.sum.title": "Order Summary",
+                "o.sum.badge": "AUTO",
+                "o.sum.varian": "Selected Variant",
+                "o.sum.jumlah": "Quantity",
+                "o.sum.satuan": "Unit Price",
+                "o.sum.totalSmall": "Estimated Total Price (excluding shipping)",
+                "o.sum.note": "Final total + shipping will be confirmed by admin via WhatsApp.",
+                "o.btnWa": "Send Order to WhatsApp",
+                "o.helper": "After clicking the button, WhatsApp will open with the message already filled in. You just need to press <strong>Send</strong>.",
+                "o.resellerText": "Want to buy in bulk to resell?",
+                "o.resellerLink": "Chat Reseller Price",
+
+                "f.tag": "Eco Enzyme Noni — Natural Cold-Process Soap",
+
+                "js.tierReg12": "Regular price 1-2 pcs: Rp 10.000 / pcs",
+                "js.tierReg39": "Regular discount 3-9 pcs: Rp 8.500 / pcs",
+                "js.tierReg10": "Regular wholesale ≥ 10 pcs: Rp 8.000 / pcs",
+                "js.tierBig": "Big Size promo: Rp 13.500 / pcs (Save Rp 1.500/pcs)",
+                "js.varReg": "Eco Enzyme Noni (Regular)",
+                "js.varBig": "Eco Enzyme Noni (Big Size - Floral Carving)",
+                "js.waIntro": "Hello *Sabun Noni*, I would like to order from the New Year Promo Website:",
+                "js.waVarian": "🛒 *Variant:*",
+                "js.waJumlah": "🔢 *Quantity:*",
+                "js.waSatuan": "🏷️ *Unit Price:*",
+                "js.waTotal": "💰 *Estimated Total:*",
+                "js.waNama": "👤 *Buyer Name:*",
+                "js.waAlamat": "📍 *Address / Notes:*",
+                "js.waClosing": "Please confirm stock and shipping cost. Thank you! 🌿✨",
+                "js.pesanUmum": "Hello Sabun Noni, I would like to ask about Eco Enzyme Noni (New Year Promo).",
+                "js.pesanReseller": "Hello Sabun Noni, I am interested in becoming a Reseller of Eco Enzyme Noni. Please send reseller price info."
+            }
+        };
+
+        let currentLang = "id";
+
+        /* ============================================================
+           TERAPKAN BAHASA / APPLY LANGUAGE
+        ============================================================ */
+        function t(key) {
+            const dict = I18N[currentLang] || I18N.id;
+            return dict[key] !== undefined ? dict[key] : (I18N.id[key] !== undefined ? I18N.id[key] : key);
+        }
+
+        function applyLang(lang) {
+            if (!I18N[lang]) lang = "id";
+            currentLang = lang;
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                const val = I18N[lang][key];
+                if (val !== undefined) el.textContent = val;
+            });
+
+            document.querySelectorAll("[data-i18n-html]").forEach(el => {
+                const key = el.getAttribute("data-i18n-html");
+                const val = I18N[lang][key];
+                if (val !== undefined) el.innerHTML = val;
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                const val = I18N[lang][key];
+                if (val !== undefined) el.setAttribute("placeholder", val);
+            });
+
+            document.documentElement.lang = lang;
+            document.title = t("meta.title");
+
+            const langCode = document.getElementById("langCode");
+            if (langCode) langCode.textContent = lang.toUpperCase();
+
+            const mobID = document.getElementById("mobLangID");
+            const mobEN = document.getElementById("mobLangEN");
+            if (mobID) mobID.classList.toggle("active", lang === "id");
+            if (mobEN) mobEN.classList.toggle("active", lang === "en");
+
+            try { localStorage.setItem("sabun_noni_lang", lang); } catch (e) {}
+
+            refreshLinks();
+            updatePilihan();
+        }
+
+        function toggleLang() {
+            applyLang(currentLang === "id" ? "en" : "id");
+        }
+
+        /* ============================================================
+           KONFIGURASI
+        ============================================================ */
         const NOMOR_WA = "6285237379538";
 
         // KONFIGURASI SUPABASE
-        const SUPABASE_URL = "https://ghqcvhphaqfjsdrbymte.supabase.co";
+        const SUPABASE_URL = "https://ghqvhphaqfjsdrbymte.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_C-wDW3963P1EF76Rzh0Eiw_ZLGVGc1j";
 
         let supabaseClient = null;
@@ -1974,14 +2519,18 @@
 
         document.getElementById("tahun").innerText = new Date().getFullYear();
 
-        const pesanUmum = encodeURIComponent("Halo Sabun Noni, saya ingin bertanya tentang Eco Enzyme Noni (Promo Tahun Baru).");
-        const pesanReseller = encodeURIComponent("Halo Sabun Noni, saya tertarik menjadi Reseller Eco Enzyme Noni. Mohon info harga reseller.");
-        document.getElementById("floatWA").href = `https://wa.me/${NOMOR_WA}?text=${pesanUmum}`;
-        document.getElementById("linkReseller").href = `https://wa.me/${NOMOR_WA}?text=${pesanReseller}`;
+        function refreshLinks() {
+            const pesanUmum = encodeURIComponent(t("js.pesanUmum"));
+            const pesanReseller = encodeURIComponent(t("js.pesanReseller"));
+            const fw = document.getElementById("floatWA");
+            if (fw) fw.href = `https://wa.me/${NOMOR_WA}?text=${pesanUmum}`;
+            const lr = document.getElementById("linkReseller");
+            if (lr) lr.href = `https://wa.me/${NOMOR_WA}?text=${pesanReseller}`;
+        }
 
-        // ============================================================
-        // VISITOR LOG TRACKER KE SUPABASE (SILENT)
-        // ============================================================
+        /* ============================================================
+           VISITOR LOG TRACKER KE SUPABASE (SILENT)
+        ============================================================ */
         function getVisitorId() {
             let vid = localStorage.getItem("sabun_noni_visitor_id");
             if (!vid) {
@@ -2069,9 +2618,9 @@
             catatVisitorLog("beranda");
         });
 
-        // ============================================================
-        // FALLBACK GAMBAR BANNER1 & BANNER2
-        // ============================================================
+        /* ============================================================
+           FALLBACK GAMBAR BANNER1 & BANNER2
+        ============================================================ */
         function cobaFallbackGambar(imgEl) {
             const listStr = imgEl.getAttribute("data-fallback-list") || "";
             const list = listStr.split(",").map(s => s.trim()).filter(Boolean);
@@ -2091,9 +2640,9 @@
             }
         }
 
-        // ============================================================
-        // AUTO LOAD LOGO ASLI + TRANSPARAN + FAVICON
-        // ============================================================
+        /* ============================================================
+           AUTO LOAD LOGO ASLI + TRANSPARAN + FAVICON
+        ============================================================ */
         const kandidatLogo = [
             "logo.png?v=2026",
             "logo.jpg?v=2026",
@@ -2186,9 +2735,9 @@
 
         muatDanHapusBackgroundLogo();
 
-        // ============================================================
-        // NAVIGASI & INTERAKSI
-        // ============================================================
+        /* ============================================================
+           NAVIGASI & INTERAKSI
+        ============================================================ */
         function toggleMenu() {
             const menu = document.getElementById("mobileMenu");
             const icon = document.getElementById("hamburgerIcon");
@@ -2276,21 +2825,21 @@
             let hargaSatuan = 0, infoTier = "", namaVarianLengkap = "";
 
             if (varian === "Reguler") {
-                namaVarianLengkap = "Eco Enzyme Noni (Reguler)";
+                namaVarianLengkap = t("js.varReg");
                 if (jumlah <= 2) {
                     hargaSatuan = 10000;
-                    infoTier = "Harga Reguler 1-2 pcs: Rp 10.000 / pcs";
+                    infoTier = t("js.tierReg12");
                 } else if (jumlah < 10) {
                     hargaSatuan = 8500;
-                    infoTier = "Diskon Reguler 3-9 pcs: Rp 8.500 / pcs";
+                    infoTier = t("js.tierReg39");
                 } else {
                     hargaSatuan = 8000;
-                    infoTier = "Diskon Grosir Reguler ≥ 10 pcs: Rp 8.000 / pcs";
+                    infoTier = t("js.tierReg10");
                 }
             } else {
-                namaVarianLengkap = "Eco Enzyme Noni (Big Size - Motif Bunga)";
+                namaVarianLengkap = t("js.varBig");
                 hargaSatuan = 13500;
-                infoTier = "Promo Big Size: Rp 13.500 / pcs (Hemat Rp 1.500/pcs)";
+                infoTier = t("js.tierBig");
             }
 
             const total = jumlah * hargaSatuan;
@@ -2316,22 +2865,30 @@
             const ringkasTotal = document.getElementById("ringkasTotal").innerText;
 
             const pesan =
-`Halo *Sabun Noni*, saya mau pesan dari Website Promo Tahun Baru:
+`${t("js.waIntro")}
 
-🛒 *Varian:* ${ringkasVarian}
-🔢 *Jumlah:* ${jumlah} pcs
-🏷️ *Harga Satuan:* ${ringkasSatuan}
-💰 *Estimasi Total:* ${ringkasTotal}
-👤 *Nama Pemesan:* ${nama}
-📍 *Alamat / Catatan:* ${catatan}
+${t("js.waVarian")} ${ringkasVarian}
+${t("js.waJumlah")} ${jumlah} pcs
+${t("js.waSatuan")} ${ringkasSatuan}
+${t("js.waTotal")} ${ringkasTotal}
+${t("js.waNama")} ${nama}
+${t("js.waAlamat")} ${catatan}
 
-Mohon konfirmasi stok dan ongkirnya ya. Terima kasih! 🌿✨`;
+${t("js.waClosing")}`;
 
             window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`, "_blank");
         }
 
-        updatePilihan();
-        aktifkanReveal();
+        /* ============================================================
+           INISIALISASI
+        ============================================================ */
+        (function init() {
+            let savedLang = "id";
+            try { savedLang = localStorage.getItem("sabun_noni_lang") || "id"; } catch (e) {}
+            if (!I18N[savedLang]) savedLang = "id";
+            applyLang(savedLang);
+            aktifkanReveal();
+        })();
     </script>
 </body>
 </html>
